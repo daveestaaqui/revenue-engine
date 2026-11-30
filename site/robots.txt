@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /welcome.html
 Disallow: /simulation.html
+Disallow: /slipnet-simulation.html
+Disallow: /urchinsil-simulation.html
 
 # Canonical Sitemap
 Sitemap: https://surplusdocket.com/sitemap.xml

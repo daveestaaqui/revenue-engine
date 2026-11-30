@@ -23,3 +23,12 @@
 /embed/*
   X-Frame-Options: ALLOWALL
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-ancestors *;
+
+/simulation.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/slipnet-simulation.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/urchinsil-simulation.html
+  X-Robots-Tag: noindex, nofollow, noarchive
