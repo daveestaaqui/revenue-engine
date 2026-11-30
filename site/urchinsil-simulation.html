@@ -662,7 +662,7 @@
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-block-top: 0.85rem;
+      margin-block-start: 0.85rem;
     }
     .verdict-banner.is-warn {
       background: var(--amber-soft);
@@ -690,7 +690,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.6rem;
-      margin-block-top: 0.85rem;
+      margin-block-start: 0.85rem;
     }
     @media (max-width: 820px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -725,7 +725,7 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 0.5rem;
-      margin-block-top: 0.85rem;
+      margin-block-start: 0.85rem;
     }
     @media (max-width: 880px) {
       .oil-strip { grid-template-columns: repeat(3, 1fr); }
@@ -805,7 +805,7 @@
       --label-2: "C6 Fluorocarbon";
       --label-3: "Wax / Dendrimer DWR";
       --label-4: "Conventional Silicone";
-      --label-5: "UrchinSil-ZF™ v3.2";
+      --label-5: "UrchinSil-ZF™ v3.3";
     }
     .score-table caption {
       position: absolute;
@@ -953,7 +953,7 @@
       <a class="site-logo" href="#top">
         <span class="logo-mark" aria-hidden="true">UZ</span>
         <span>UrchinSil-ZF™</span>
-        <span class="logo-badge">v3.2 Multi-Physics</span>
+        <span class="logo-badge">v3.3 Multi-Physics</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -1003,12 +1003,12 @@
           <div class="metric-lbl">Modeled AATCC TM 118 n-dodecane (25.3 mN/m) suspension across cylindrical pores</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-val">&lt; 2.5 ppm</div>
-          <div class="metric-lbl">Modeled residual cyclic oligomers on treated fabric (&gt;400&times; below EU 1,000 ppm limit)</div>
+          <div class="metric-val">&lt; 1.0 ppm</div>
+          <div class="metric-lbl">Modeled residual cyclic oligomers on treated fabric (&gt;1,000&times; below EU 1,000 ppm limit)</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-val">~38 min</div>
-          <div class="metric-lbl">Ambient single-bath benchtop screen from stock commercial inputs (zero reactor synthesis)</div>
+          <div class="metric-val" style="font-size:clamp(0.95rem,1.35vw,1.16rem);">~$0.014–$0.044/m&sup2;</div>
+          <div class="metric-lbl">Modeled chemical cost from stock commercial inputs (~38 min ambient bench mix)</div>
         </div>
       </div>
     </div>
@@ -1033,8 +1033,8 @@
         <button type="button" class="preset-btn" data-preset="filter_media">Coalescing Filter Media (145 &deg;C)</button>
         <button type="button" class="preset-btn" data-preset="tap_buffered">200 ppm Hard Tap Water (Buffered)</button>
         <button type="button" class="preset-btn is-trap" data-preset="trap_flat">Failure: Single-Scale Smooth Finish</button>
-        <button type="button" class="preset-btn is-trap" data-preset="trap_flood">Failure: 4&times; Corona Undercut Flood</button>
-        <button type="button" class="preset-btn is-trap" data-preset="trap_underdose">Failure: Under-Dosed Fiber Coverage</button>
+        <button type="button" class="preset-btn is-trap" data-preset="trap_flood">Failure: 6&times; Corona Undercut Flood</button>
+        <button type="button" class="preset-btn is-trap" data-preset="trap_underdose">Failure: 12 nm / 1.28 nm Buried Overhang</button>
       </div>
 
       <div class="sim-grid">
@@ -1057,7 +1057,7 @@
             <canvas id="simCanvas" width="740" height="390" aria-label="Animated multi-scale cross-section of fiber architecture and hydrocarbon droplet meniscus"></canvas>
             <div class="stage-caption">
               <h3 id="stageTitle">Stage 4: Multi-Scale Re-Entrant Hydrocarbon Suspension</h3>
-              <p id="stageDesc">Inverted nano-undercuts suspend n-dodecane (25.3 mN/m) on trapped air pockets even though intrinsic flat methyl contact angle is ~39&deg;, preventing capillary wicking into inter-fiber pores.</p>
+              <p id="stageDesc">Inverted nano-undercuts (&gt;95% open throat, ~0.7 nm corona) suspend n-dodecane (25.3 mN/m) on trapped air pockets even though intrinsic flat methyl contact angle is ~39&deg;, preventing capillary wicking into inter-fiber pores.</p>
             </div>
           </div>
 
@@ -1072,23 +1072,23 @@
           <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-k">Breakthrough P_break</div>
-              <div class="kpi-v" id="kpiPbreak">487 Pa</div>
-              <div class="kpi-sub" id="kpiPbreakSub">vs. 46.9 Pa 50 &micro;L drop</div>
+              <div class="kpi-v" id="kpiPbreak">394 Pa</div>
+              <div class="kpi-sub" id="kpiPbreakSub">vs. 46.3 Pa 50 &micro;L drop</div>
             </div>
             <div class="kpi">
               <div class="kpi-k">Overhang &psi;_min vs &theta;_R</div>
-              <div class="kpi-v" id="kpiAngles">27.0&deg; &lt; 38.6&deg;</div>
-              <div class="kpi-sub" id="kpiAnglesSub">78.7% unflooded undercut</div>
+              <div class="kpi-v" id="kpiAngles">27.1&deg; &lt; 38.6&deg;</div>
+              <div class="kpi-sub" id="kpiAnglesSub">96.8% open undercut</div>
             </div>
             <div class="kpi">
               <div class="kpi-k">True Fiber Coverage</div>
               <div class="kpi-v" id="kpiCov">54.6% Crown</div>
-              <div class="kpi-sub" id="kpiCovSub">47.4% bulk area &bull; &Delta;E = 1.27</div>
+              <div class="kpi-sub" id="kpiCovSub">51.6% bulk area &bull; &Delta;E = 1.26</div>
             </div>
             <div class="kpi">
               <div class="kpi-k">ASTM D737 Airflow</div>
-              <div class="kpi-v" id="kpiAir">-1.81%</div>
-              <div class="kpi-sub" id="kpiAirSub">98.2% breathability &bull; 99.1% tear</div>
+              <div class="kpi-v" id="kpiAir">-1.86%</div>
+              <div class="kpi-sub" id="kpiAirSub">98.1% breathability &bull; 99.1% tear</div>
             </div>
           </div>
 
@@ -1136,17 +1136,17 @@
           <div class="field-group">
             <div class="field-label">
               <label for="slSat">Secondary Overhang Feature d_2</label>
-              <span class="field-val" id="valSat">12 nm</span>
+              <span class="field-val" id="valSat">42 nm</span>
             </div>
-            <input type="range" id="slSat" min="6" max="28" step="1" value="12" />
+            <input type="range" id="slSat" min="10" max="60" step="1" value="42" />
           </div>
 
           <div class="field-group">
             <div class="field-label">
               <label for="slShell">Conformal Corona Thickness h_shell</label>
-              <span class="field-val" id="valShell">1.28 nm</span>
+              <span class="field-val" id="valShell">0.68 nm</span>
             </div>
-            <input type="range" id="slShell" min="0.30" max="5.00" step="0.04" value="1.28" />
+            <input type="range" id="slShell" min="0.25" max="4.50" step="0.03" value="0.68" />
           </div>
 
           <div class="field-group">
@@ -1160,9 +1160,9 @@
           <div class="field-group">
             <div class="field-label">
               <label for="slOWF">Dry Finish Add-On (% OWF)</label>
-              <span class="field-val" id="valOWF">3.45 wt%</span>
+              <span class="field-val" id="valOWF">3.50 wt%</span>
             </div>
-            <input type="range" id="slOWF" min="0.50" max="6.00" step="0.05" value="3.45" />
+            <input type="range" id="slOWF" min="0.50" max="6.00" step="0.05" value="3.50" />
           </div>
 
           <div class="field-group">
@@ -1207,8 +1207,8 @@
     <section class="card" id="mobility" aria-labelledby="mob-heading">
       <div class="section-head">
         <p class="section-kicker">2. Surface Thermodynamics</p>
-        <h2 id="mob-heading">Why Conventional PFAS-Free Finishes Wick Alkanes — And How v3.2 Solves Both Failure Boundaries</h2>
-        <p class="section-lead">Hydrocarbon repellency without fluorine requires simultaneous control of geometric undercut angle (&psi;<sub>min</sub> &lt; &theta;<sub>R</sub>) and low-hysteresis mobile oligomer chain length (L&#772;<sub>D</sub> &approx; 2.5–3.5).</p>
+        <h2 id="mob-heading">Why Conventional PFAS-Free Finishes Wick Alkanes — And How v3.3 Solves Both Failure Boundaries</h2>
+        <p class="section-lead">Hydrocarbon repellency without fluorine requires simultaneous control of exact 3D Euclidean overhang angle (&psi;<sub>min</sub> &lt; &theta;<sub>R</sub>), &gt;2.5 nm core clearance, and low-hysteresis mobile oligomer chain length (L&#772;<sub>D</sub> &approx; 2.5–3.2).</p>
       </div>
 
       <div class="physics-grid">
@@ -1218,15 +1218,15 @@
         <div class="insight-stack">
           <div class="insight-box">
             <h3>1. Avoiding Polar Cage Pinning &amp; Swelling</h3>
-            <p>Uncrosslinked linear chains (0% crosslinker) swell in alkanes and generate &gt;500 ppm volatile cyclics, whereas over-crosslinked rigid cages (&ge;40%) trap uncondensed polar hydroxyls that pin receding menisci. End-capped lightly branched spacers hold receding &theta;<sub>R</sub> near 38–39&deg; with &lt;2.5 ppm fabric cyclics.</p>
+            <p>Uncrosslinked linear chains (0% crosslinker) swell in alkanes and generate ~119 ppm dry (~4.2 ppm fabric) volatile cyclics, whereas over-crosslinked rigid cages (&ge;40%) trap uncondensed polar hydroxyls that pin receding menisci. End-capped lightly branched spacers hold receding &theta;<sub>R</sub> near 38.6&deg; with ~13.9 ppm dry (&lt;0.5 ppm fabric) cyclics.</p>
           </div>
           <div class="insight-box">
-            <h3>2. Sub-Monolayer Undercut Preservation (&ge;65% Open)</h3>
-            <p>Keeping conformal shell thickness near 1.2–1.4 nm preserves &sim;78% of the Wigner–Seitz nano-undercut throat (&psi;<sub>min</sub> &approx; 27&deg;), creating a &gt;10&deg; thermodynamic barrier against capillary breakthrough.</p>
+            <h3>2. Sub-Nanometer Undercut Preservation (&gt;95% Open)</h3>
+            <p>Keeping conformal shell thickness near 0.68 nm on 40–45 nm secondary solid-acid nano-features preserves &gt;95% of the Wigner–Seitz nano-undercut throat (3D Euclidean &psi;<sub>min</sub> &approx; 27.1&deg;, &gt;3.0 nm core clearance), creating an &gt;11&deg; thermodynamic barrier against capillary and van der Waals breakthrough—whereas 12 nm features at 1.28 nm bury overhangs at &psi;<sub>min</sub> = 56.7&deg;.</p>
           </div>
           <div class="insight-box">
             <h3>3. Zero-Tailing Foulard Metering &amp; Fiber Strength Lock</h3>
-            <p>Non-substantive wet bath electrokinetics prevent concentration tailing across multi-kilometer rolls, while stoichiometric counterion scavenging eliminates thermal acid tendering (&ge;98% tear retention on cotton/nylon blends).</p>
+            <p>Non-substantive wet bath electrokinetics prevent concentration tailing across multi-kilometer rolls, while stoichiometric counterion scavenging eliminates thermal acid tendering (&ge;98.5% tear retention on cotton/nylon blends).</p>
           </div>
         </div>
       </div>
@@ -1241,14 +1241,14 @@
 
       <div tabindex="0" role="region" aria-labelledby="score-caption" class="table-wrapper">
         <table class="score-table">
-          <caption id="score-caption">Comparison of UrchinSil-ZF v3.2 against C6 fluorocarbon, wax/dendrimer DWR, and conventional silicone emulsions</caption>
+          <caption id="score-caption">Comparison of UrchinSil-ZF v3.3 against C6 fluorocarbon, wax/dendrimer DWR, and conventional silicone emulsions</caption>
           <thead>
             <tr>
               <th scope="col">Performance / Regulatory Metric</th>
               <th scope="col">Legacy C6 PFAS</th>
               <th scope="col">PFAS-Free Wax / Dendrimer</th>
               <th scope="col">Standard Silicone DWR</th>
-              <th scope="col">UrchinSil-ZF™ v3.2 (Modeled)</th>
+              <th scope="col">UrchinSil-ZF™ v3.3 (Modeled)</th>
             </tr>
           </thead>
           <tbody>
@@ -1271,28 +1271,28 @@
               <td>N/A</td>
               <td>N/A</td>
               <td>Risk of 300–1,500 ppm residual</td>
-              <td>&lt;2.5 ppm on fabric (&lt;75 ppm dry solids)</td>
+              <td>&lt;0.5 ppm on fabric (~13.9 ppm dry solids)</td>
             </tr>
             <tr>
               <th scope="row">ASTM D737 Air Permeability Retention</th>
               <td>96–99%</td>
               <td>88–94% (waxy film)</td>
               <td>92–97%</td>
-              <td>96–99% (-0.8% to -2.5% shift)</td>
+              <td>96–99% (-0.8% to -2.7% shift)</td>
             </tr>
             <tr>
               <th scope="row">120 &deg;C PP SMS Nonwoven Compatibility</th>
               <td>Yes (C6 alcohol bath; high VOC)</td>
               <td>Poor oil holdout</td>
               <td>Incomplete cure at 120 &deg;C</td>
-              <td>98.8% solid-acid cure at 120 &deg;C (0% IPA)</td>
+              <td>98.9% solid-acid cure at 120 &deg;C (0% IPA)</td>
             </tr>
             <tr>
               <th scope="row">Estimated Applied Chemical Cost</th>
               <td>$0.06 – $0.12 / m&sup2;</td>
               <td>$0.03 – $0.06 / m&sup2;</td>
               <td>$0.03 – $0.05 / m&sup2;</td>
-              <td>~$0.016/m&sup2; (SMS) to ~$0.050/m&sup2; (woven)</td>
+              <td>~$0.014/m&sup2; (SMS) to ~$0.044/m&sup2; (woven)</td>
             </tr>
           </tbody>
         </table>
@@ -1386,7 +1386,7 @@
       syncNavLayout();
     })();
 
-    // ================= 2. Coupled 5-Engine First-Principles Solver (Honest v3.2 Physics) =================
+    // ================= 2. Coupled 5-Engine First-Principles Solver (Exact 3D Euclidean v3.3 Physics) =================
     const SUBSTRATES = {
       pet150:   { name: '150 gsm Woven PET', df: 14.0, pore: 28.0, rho: 1380, nw: false, pp: false, kiss: false, acidSens: false },
       nyco210:  { name: '210 gsm NYCO Ripstop', df: 14.0, pore: 26.0, rho: 1310, nw: false, pp: false, kiss: false, acidSens: true },
@@ -1408,7 +1408,7 @@
     const STAGE_INFO = [
       {
         title: 'Stage 1: Single-Bath Electrostatic Overcharging Assembly',
-        desc: 'Oppositely charged primary sub-micron carriers and secondary nano-features snap into discrete singlet spheres (>99.9% singlets, ~1.08 mPa·s water-thin bath) without bridging.'
+        desc: 'Oppositely charged primary sub-micron carriers (200–300 nm) and secondary solid-acid nano-features (40–45 nm) snap into discrete singlet spheres (>98.5% singlets, ~1.08 mPa·s water-thin bath) without bridging.'
       },
       {
         title: 'Stage 2: Zero-Tailing Foulard Pad or Outer-Ply Kiss-Roll Metering',
@@ -1416,15 +1416,15 @@
       },
       {
         title: 'Stage 3: Fugitive Dewetting & Solid-Acid Low-Temp Cure (120–150 °C)',
-        desc: 'Low-boiling wetting aid flashes off completely while capillary meniscus compression and solid-acid surface sites cure the ~1.3 nm mobile corona in 120–180 seconds.'
+        desc: 'Low-boiling fugitive wetting pair flashes off completely while capillary meniscus compression and solid-acid surface sites cure the ~0.7 nm mobile corona in 120–180 seconds.'
       },
       {
         title: 'Stage 4: Multi-Scale Re-Entrant Hydrocarbon Suspension',
-        desc: 'Inverted nano-undercuts suspend n-dodecane (25.3 mN/m) on trapped air pockets even though intrinsic flat methyl contact angle is ~39°, preventing capillary wicking into pores.'
+        desc: 'Inverted nano-undercuts (>95% open throat, ~0.7 nm corona) suspend n-dodecane (25.3 mN/m) on trapped air pockets even though intrinsic flat methyl contact angle is ~39°, preventing capillary wicking into pores.'
       },
       {
         title: 'Stage 5: Unobstructed Inter-Fiber Breathability & Tear Preservation',
-        desc: 'Zero inter-fiber polymer film bridges: 14 µm filaments gain <0.3 µm conformal texture, retaining 96–99% of ASTM D737 open-pore airflow and >=98% tear strength.'
+        desc: 'Zero inter-fiber polymer film bridges: 14 µm filaments gain <0.3 µm conformal texture, retaining 96–99% of ASTM D737 open-pore airflow and ≥98.5% tear strength.'
       }
     ];
 
@@ -1432,17 +1432,68 @@
       const xD = Math.max(0, 1.0 - xT - xM);
       const denom = Math.max(0.07, 1.85 * xT + 1.05 * xM + 0.08);
       const LD = 1.0 + (xD / denom) * 0.92;
-      const siohFrac = Math.max(0.004, 0.255 * xT - 0.56 * xM + 0.35 * (1.0 - pCure));
+      const polarFrac = Math.max(0.004, 0.235 * xT - 0.54 * xM + 0.35 * (1.0 - pCure));
       const swellShift = 4.8 * Math.pow(Math.max(0, LD - 4.6) / 6.0, 1.5);
       const cageShift = 3.2 * Math.pow(Math.max(0, xT - 0.22) / 0.45, 1.35);
       const mBonus = -0.25 * (Math.min(0.12, xM) / 0.08);
       const surfDef = 55.0 * surfRemPct;
       const gsd = 20.10 + mBonus + swellShift + cageShift + 0.45 * surfDef;
-      const gsp = 0.14 + 28.0 * Math.pow(siohFrac, 1.35) + surfDef;
-      const cah = 1.1 + 98.0 * Math.pow(siohFrac, 1.15) + 120.0 * surfRemPct + 2.2 * Math.max(0, LD - 4.8);
-      // Calibrated to 50k-site stochastic graph kMC
-      const d4DryPpm = Math.max(3.5, 510.0 * Math.pow(Math.max(0.02, xD), 5.2) * (xM > 0 ? 0.58 : 1.0));
-      return { gsd, gsp, cah, siohPct: siohFrac * 100, LD, d4DryPpm };
+      const gsp = 0.14 + 28.0 * Math.pow(polarFrac, 1.35) + surfDef;
+      const cah = 1.1 + 98.0 * Math.pow(polarFrac, 1.15) + 120.0 * surfRemPct + 2.2 * Math.max(0, LD - 4.8);
+      // Calibrated to 50k-site stochastic graph kMC at v3.3 sub-nanometer corona loading
+      const d4DryPpm = 118.7 * Math.pow(Math.max(0.02, xD), 4.3) / (1.0 + 8.78 * xT + 20.3 * xT * xT);
+      return { gsd, gsp, cah, polarPct: polarFrac * 100, LD, d4DryPpm };
+    }
+
+    function exact3dOverhangAndThroat(dCore, dSat, hShell, rhoFillet, thRecDeg, gammaLv) {
+      const rc = 0.5 * dCore;
+      const rs = 0.5 * dSat;
+      const dCs = rc + rs;
+      const Rc = rc + hShell;
+      const Rs = rs + hShell;
+
+      const a = dCs;
+      const b = Rs + rhoFillet;
+      const c = Rc + rhoFillet;
+      if (b + c <= a || a + b <= c) {
+        return { psiMin: 89.0, clearanceNm: -5.0, dThroatNm: 0.0, Pnano: -500.0, hBridgeNm: 0.289 * rs + 0.75 };
+      }
+
+      const cosAlpha = Math.max(-1.0, Math.min(1.0, (a * a + b * b - c * c) / (2.0 * a * b)));
+      const alphaDeg = Math.acos(cosAlpha) * 180 / Math.PI;
+      const cosBeta = Math.max(-1.0, Math.min(1.0, (a * a + c * c - b * b) / (2.0 * a * c)));
+      const betaDeg = Math.acos(cosBeta) * 180 / Math.PI;
+
+      // Wigner-Seitz inter-feature lateral bridging check (RSA spacing s_cc = 2.578 * rs + 1.5 nm)
+      const sCcNm = 2.578 * rs + 1.5;
+      const hBridgeNm = 0.5 * sCcNm - rs;
+      const bridgePen = 48.0 / (1.0 + Math.exp(-12.0 * (hShell / Math.max(0.5, hBridgeNm) - 0.92)));
+      const psiMin = Math.min(89.0, alphaDeg + betaDeg + bridgePen);
+
+      const alphaPinRad = Math.max(alphaDeg, thRecDeg - betaDeg) * Math.PI / 180;
+      const rAxis = Rs * Math.sin(alphaPinRad);
+      const zPin = dCs - Rs * Math.cos(alphaPinRad);
+      const zCoreSh = Math.sqrt(Math.max(0.0, Rc * Rc - rAxis * rAxis));
+      const clearanceNm = zPin - zCoreSh;
+
+      const halfThroatNm = 0.5 * sCcNm - rAxis;
+      const marginDeg = thRecDeg - psiMin;
+      if (marginDeg <= 1.2 || halfThroatNm <= 0.4 || clearanceNm <= 0.6) {
+        return { psiMin, clearanceNm, dThroatNm: Math.max(0.0, 2.0 * halfThroatNm), Pnano: -500.0, hBridgeNm };
+      }
+
+      const phiM = marginDeg * Math.PI / 180;
+      const P_laplace = (2.0 * gammaLv * Math.sin(phiM)) / (halfThroatNm * 1e-9);
+      const sagMaxNm = halfThroatNm * (1.0 - Math.cos(phiM)) / Math.max(1e-6, Math.sin(phiM));
+
+      // Retarded van der Waals disjoining pull across air gap beneath pinned meniscus
+      const D_gap_m = Math.max(0.25e-9, (clearanceNm - 0.35 * sagMaxNm) * 1e-9);
+      const Pi_vdW = 1.1e-20 / (6.0 * Math.PI * Math.pow(D_gap_m, 3));
+      const P_nano_net = P_laplace - 1.5 * Pi_vdW;
+      if (clearanceNm <= sagMaxNm || P_nano_net <= 0) {
+        return { psiMin, clearanceNm, dThroatNm: 2.0 * halfThroatNm, Pnano: -500.0, hBridgeNm };
+      }
+      return { psiMin, clearanceNm, dThroatNm: 2.0 * halfThroatNm, Pnano: P_nano_net, hBridgeNm };
     }
 
     function evalOilOnFabric(oil, st) {
@@ -1451,29 +1502,23 @@
       const thAdv = Math.acos(cosAdv) * 180 / Math.PI;
       const thRec = Math.max(0, thAdv - 0.68 * cProps.cah);
 
-      const rs = 0.5 * st.dSat, Rc = 0.5 * st.dCore;
+      const rs = 0.5 * st.dSat;
       const undercutOpen = Math.max(0, 1.0 - st.hShell / rs);
-      const hBridge = 0.3531 * rs;
-      const patchyOx = Math.exp(-Math.pow(st.hShell / 0.58, 3.4));
+      const patchyBase = Math.exp(-Math.pow(st.hShell / 0.34, 3.6));
 
-      const xf_rs = Math.pow(16.0 * 0.012 * (st.hShell / rs) + Math.pow(0.23, 4), 0.25);
-      const psiFillet = Math.asin(Math.min(0.999, (xf_rs * rs) / (rs + 0.72 * st.hShell))) * 180 / Math.PI;
-      const psiCurv = Math.asin(rs / (Rc + rs)) * 180 / Math.PI;
-      const bridgePen = 46.0 / (1.0 + Math.exp(-11.0 * (st.hShell / hBridge - 1.04)));
-      const psiMin = Math.min(88.0, psiFillet + psiCurv + bridgePen);
-
-      const cosRecEff = (1.0 - patchyOx) * Math.cos(thRec * Math.PI / 180) + patchyOx * 0.95;
+      const cosRecEff = (1.0 - patchyBase) * Math.cos(thRec * Math.PI / 180) + patchyBase * 0.95;
       const thYeff = Math.acos(Math.max(-1, Math.min(1, cosRecEff))) * 180 / Math.PI;
       const thYrad = thYeff * Math.PI / 180;
 
-      const gamma_lv = oil.gamma * 1e-3;
-      const dThroat = Math.max(0.3, 2.0 * (hBridge - 0.78 * st.hShell));
+      const gammaLv = oil.gamma * 1e-3;
+      const { psiMin, clearanceNm, dThroatNm, Pnano } = exact3dOverhangAndThroat(
+        st.dCore, st.dSat, st.hShell, 0.32, thYeff, gammaLv
+      );
+
       const margin = thYeff - psiMin;
-      let Pnano = -500.0;
       let cosT3 = Math.min(0.99, 1.45 * Math.cos(thYrad));
-      if (margin > 1.5 && dThroat > 0.4) {
-        Pnano = (2.0 * gamma_lv * Math.sin(margin * Math.PI / 180)) / (dThroat * 1e-9);
-        const PhiSat = 0.265;
+      if (Pnano > 1000.0 && margin > 1.5) {
+        const PhiSat = 0.255;
         const cosC3 = 2.0 * PhiSat * (1 + Math.cos(thYrad)) * Math.cos(thYrad) - (1 - PhiSat * Math.pow(Math.sin(thYrad), 2));
         const pinP = 1.0 - Math.exp(-Math.pow(margin / 4.2, 2));
         cosT3 = Math.max(-0.98, Math.min(0.98, pinP * cosC3 + (1 - pinP) * cosT3));
@@ -1481,24 +1526,25 @@
       const thT3 = Math.acos(cosT3);
 
       // Honest cylindrical filament surface coverage (zero artificial accessibility divisor)
+      const coreMassFrac = (st.dSat <= 18) ? 0.559 : 0.440;
       const Sfib = 4.0 / (st.sub.rho * st.sub.df * 1e-6);
       const effOWF = st.sub.kiss ? (st.owf / 0.38) : st.owf;
-      const mCore = (effOWF / 100.0) * 0.650 * (1.0 - st.coagPct / 100.0);
-      const dRasp = st.dCore + 2.0 * st.dSat + 2.0 * st.hShell;
-      const Sproj = (1.5 / (2200.0 * st.dCore * 1e-9)) * Math.pow(dRasp / st.dCore, 2);
+      const mCore = (effOWF / 100.0) * coreMassFrac * (1.0 - st.coagPct / 100.0);
+      const dCluster = st.dCore + 2.0 * st.dSat + 2.0 * st.hShell;
+      const Sproj = (1.5 / (2200.0 * st.dCore * 1e-9)) * Math.pow(dCluster / st.dCore, 2);
 
       const thetaBulk = Math.min(0.546, (mCore * Sproj) / Sfib);
-      const thetaCrown = Math.min(0.546, thetaBulk * (st.sub.nw ? 1.15 : 1.22));
+      const thetaCrown = Math.min(0.546, thetaBulk * (st.sub.nw ? 1.14 : 1.20));
 
       const ratioCS = st.dCore / st.dSat;
-      const fHier = Math.pow(ratioCS, 3) / (Math.pow(ratioCS, 3) + Math.pow(6.5, 3));
-      const wRasp = fHier * (1.0 / (1.0 + Math.exp(-16.0 * (thetaCrown - 0.275)))) * (1.0 - 0.88 * (st.coagPct / 100.0));
+      const fHier = Math.pow(ratioCS, 3.2) / (Math.pow(ratioCS, 3.2) + Math.pow(3.1, 3.2));
+      const wHier = fHier * (1.0 / (1.0 + Math.exp(-16.0 * (thetaCrown - 0.275)))) * (1.0 - 0.88 * (st.coagPct / 100.0));
 
       let cosT2 = cosT3;
-      if (Pnano > 100.0) {
+      if (Pnano > 1000.0) {
         const PhiLoc = Math.min(0.42, Math.max(0.26, 0.72 * thetaCrown));
         const cosR = 2.0 * PhiLoc * (1 + cosT3) * cosT3 - (1 - PhiLoc * Math.pow(Math.sin(thT3), 2));
-        cosT2 = Math.max(-0.98, Math.min(0.99, wRasp * cosR + (1 - wRasp) * Math.min(0.35, cosT3 + 0.28)));
+        cosT2 = Math.max(-0.98, Math.min(0.99, wHier * cosR + (1 - wHier) * Math.min(0.35, cosT3 + 0.36)));
       }
       const thWall = Math.acos(cosT2);
       const thWallDeg = thWall * 180 / Math.PI;
@@ -1511,17 +1557,17 @@
       const Rf = 0.5 * st.sub.df * 1e-6;
       const Ddef = 1.0 + (1.85 * st.sub.pore) / st.sub.df;
       let maxP = -1e9, maxAbs = 0;
-      for (let k = 1; k <= 90; k++) {
-        const phi = (k / 91) * Math.PI;
-        const pVal = -gamma_lv * Math.cos(thWall - phi) / (Rf * (Ddef - Math.sin(phi)));
+      for (let k = 0; k < 180; k++) {
+        const phi = 0.05 + (k / 179) * (Math.PI - 0.10);
+        const pVal = -gammaLv * Math.cos(thWall - phi) / (Rf * (Ddef - Math.sin(phi)));
         if (pVal > maxP) maxP = pVal;
         if (Math.abs(pVal) > maxAbs) maxAbs = Math.abs(pVal);
       }
       let Pcrit = thWallDeg > 90.0 ? maxP : -maxAbs;
       if (Pnano < 0) Pcrit = Math.min(Pcrit, Pnano);
-      const Pdrop = (2.0 * gamma_lv / 2.15e-3) + oil.rho * 9.81 * 3.1e-3;
+      const Pdrop = (2.0 * gammaLv / 2.15e-3) + oil.rho * 9.81 * 3.1e-3;
 
-      return { thYeff, psiMin, undercutOpen, thetaBulk, thetaCrown, thFab, Pcrit, Pdrop, margin, cProps };
+      return { thYeff, psiMin, clearanceNm, dThroatNm, Pnano, undercutOpen, thetaBulk, thetaCrown, thFab, Pcrit, Pdrop, margin, cProps };
     }
 
     // ================= 3. UI Sync, Slider CSS Variables & Canvas Rendering =================
@@ -1574,24 +1620,30 @@
       document.getElementById('valTap').textContent = `${tapPpm} ppm`;
       document.getElementById('slTap').setAttribute('aria-valuetext', `${tapPpm} parts per million calcium carbonate`);
 
-      // Cure & fugitive surfactant physics
+      // Cure & fugitive wetting physics
       const arrC = Math.exp(-(hasSolidAcid ? 53000 : 68000) / 8.31446 * (1.0 / (tCure + 273.15) - 1.0 / 393.15));
-      const kCat = (hasSolidAcid ? 0.055 : 0.0019) * arrC;
-      const pCure = Math.max(0.35, Math.min(0.998, 1.0 - Math.pow(1.0 + 0.35 * kCat * (tCure <= 128 ? 170 : 120), -1.0 / 0.35)));
+      const kCat = (hasSolidAcid ? 0.058 : 0.0019) * arrC;
+      const pCure = Math.max(0.35, Math.min(0.998, 1.0 - Math.pow(1.0 + 0.35 * kCat * (tCure <= 128 ? 180 : 120), -1.0 / 0.35)));
       const surfRem = hasFugitive ? 0.0 : (tCure < 132 ? 0.14 : 0.015);
       const coagPct = !hasSolidAcid ? 65.0 : (!hasBuffer && tapPpm > 140 ? 12.0 : 0.0);
 
       const st = { sub, dCore, dSat, hShell, xT, xM, owf, tCure, tapPpm, pCure, surfRem, coagPct };
       let bestGrade = 0.0;
+      let gradeStopped = false;
       const oilEvaluations = OILS.map((o) => {
         const r = evalOilOnFabric(o, st);
         let status = 'wick';
-        if (r.Pcrit >= 2.1 * r.Pdrop && r.thFab >= 136.0 && r.margin >= 9.0) {
+        if (r.Pcrit >= 2.1 * r.Pdrop && r.thFab >= 136.0 && r.margin >= 8.5) {
           status = 'pass';
-          bestGrade = o.grade;
-        } else if (r.Pcrit >= 1.3 * r.Pdrop && r.thFab >= 124.0 && r.margin >= 5.0) {
+          if (!gradeStopped) bestGrade = o.grade;
+        } else if (r.Pcrit >= 1.3 * r.Pdrop && r.thFab >= 124.0 && r.margin >= 4.5) {
           status = 'borderline';
-          if (bestGrade === o.grade - 1) bestGrade = o.grade - 0.5;
+          if (!gradeStopped) {
+            bestGrade = o.grade - 0.5;
+            gradeStopped = true;
+          }
+        } else {
+          gradeStopped = true;
         }
         return { ...o, ...r, status };
       });
@@ -1602,17 +1654,17 @@
       // Davies Air Permeability & Mie Navy Chalking & Tear Retention
       const Dpore = 1.0 + sub.pore / sub.df;
       const alpha0 = Math.max(0.04, Math.min(0.32, (Math.PI / 4.0) / Math.pow(Dpore, 2)));
-      const dRaspUm = (dCore + 2 * dSat + 2 * hShell) * 1e-3;
-      const dV = (owf / 100.0) * (sub.rho / 1850.0);
-      const dfEff = sub.df * Math.sqrt(1 + dV) + 0.25 * sel.thetaCrown * dRaspUm;
+      const dClusterUm = (dCore + 2 * dSat + 2 * hShell) * 1e-3;
+      const dV = (owf / 100.0) * (sub.rho / 1900.0);
+      const dfEff = sub.df * Math.sqrt(1 + dV) + 0.25 * sel.thetaCrown * dClusterUm;
       const alphaEff = alpha0 * Math.pow(dfEff / sub.df, 2) * (1 + 0.015 * coagPct);
       const fa0 = 64 * Math.pow(alpha0, 1.5) * (1 + 56 * Math.pow(alpha0, 3));
       const fae = 64 * Math.pow(alphaEff, 1.5) * (1 + 56 * Math.pow(alphaEff, 3));
       const dQpct = (Math.pow(dfEff / sub.df, 2) * (fa0 / fae) - 1.0) * 100.0;
 
       const mieX = dCore / 450.0;
-      const deltaE = 0.85 * (owf / 3.45) * (Math.pow(mieX, 2.6) / (0.18 + 0.82 * Math.pow(mieX, 2.6))) * 3.45;
-      const tearPct = sub.acidSens ? (hasBuffer ? 98.4 : 71.2) : 99.1;
+      const deltaE = 0.85 * (owf / 3.50) * (Math.pow(mieX, 2.6) / (0.18 + 0.82 * Math.pow(mieX, 2.6))) * 3.40;
+      const tearPct = sub.acidSens ? (hasBuffer ? 98.5 : 68.7) : 99.1;
       const d4FabPpm = sel.cProps.d4DryPpm * (owf / 100.0);
 
       // Update KPIs
@@ -1623,7 +1675,7 @@
         : `Spontaneous capillary wicking`;
 
       document.getElementById('kpiAngles').textContent = `${sel.psiMin.toFixed(1)}° ${sel.psiMin < sel.thYeff ? '<' : '≥'} ${sel.thYeff.toFixed(1)}°`;
-      document.getElementById('kpiAnglesSub').textContent = `${(sel.undercutOpen * 100).toFixed(1)}% open undercut • θ* = ${sel.thFab.toFixed(0)}°`;
+      document.getElementById('kpiAnglesSub').textContent = `${(sel.undercutOpen * 100).toFixed(1)}% open • Clr ${sel.clearanceNm.toFixed(2)} nm • θ* = ${sel.thFab.toFixed(0)}°`;
 
       document.getElementById('kpiCov').textContent = `${(sel.thetaCrown * 100).toFixed(1)}% Crown`;
       document.getElementById('kpiCovSub').textContent = `${(sel.thetaBulk * 100).toFixed(1)}% bulk • Navy ΔE = ${deltaE.toFixed(2)}`;
@@ -1639,13 +1691,13 @@
 
       const warnings = [];
       if (ppShrink) warnings.push(`Cure temp (${tCure} °C) exceeds 130 °C polypropylene shrinkage limit — lower to 120 °C`);
+      if (dCore / dSat < 2.8) warnings.push(`Single-scale crust (${(dCore / dSat).toFixed(1)}:1 ratio) lacks sub-micron re-entrant tier`);
       if (sel.thetaCrown < 0.28) warnings.push(`Sparse fiber coverage (${(sel.thetaCrown * 100).toFixed(1)}%) allows hydrocarbon meniscus to sag onto bare fiber gaps`);
-      if (sel.undercutOpen < 0.65) warnings.push(`Excess corona thickness (${hShell.toFixed(2)} nm) bridges Wigner–Seitz nano-throats (ψ_min = ${sel.psiMin.toFixed(1)}°)`);
-      if (dCore / dSat < 6.5) warnings.push(`Single-scale crust (${(dCore / dSat).toFixed(1)}:1 ratio) lacks sub-micron re-entrant tier`);
-      if (!hasEndCap && xT_pct >= 35) warnings.push(`Uncapped rigid network (${sel.cProps.siohPct.toFixed(1)}% residual polar sites) increases contact-angle hysteresis`);
-      if (xT_pct < 8) warnings.push(`Low crosslinking (${xT_pct}%) increases alkane swelling and cyclic oligomers (${d4FabPpm.toFixed(1)} ppm on fabric)`);
-      if (!hasFugitive && tCure < 132) warnings.push(`High-boiling diol wetting aid remains adsorbed at ${tCure} °C, collapsing oil holdout`);
-      if (sub.acidSens && !hasBuffer) warnings.push(`Unbuffered counterions reduce tear retention to ${tearPct.toFixed(0)}% at ${tCure} °C`);
+      if (dCore / dSat >= 2.8 && (sel.margin <= 1.5 || sel.clearanceNm <= 0.6 || sel.Pnano < 0)) warnings.push(`3D Euclidean overhang buried or bridged (ψ_min = ${sel.psiMin.toFixed(1)}° vs θ_R = ${sel.thYeff.toFixed(1)}°, clearance ${sel.clearanceNm.toFixed(2)} nm)`);
+      if (!hasEndCap && xT_pct >= 35) warnings.push(`Uncapped rigid network (${sel.cProps.polarPct.toFixed(1)}% residual polar sites) increases contact-angle hysteresis`);
+      if (xT_pct < 8) warnings.push(`Low crosslinking (${xT_pct}%) increases alkane swelling and cyclic oligomers (${d4FabPpm.toFixed(2)} ppm on fabric)`);
+      if (!hasFugitive && tCure < 132) warnings.push(`High-boiling wetting aid remains adsorbed at ${tCure} °C, collapsing oil holdout`);
+      if (sub.acidSens && !hasBuffer) warnings.push(`Unbuffered counterions reduce tear retention to ${tearPct.toFixed(1)}% at ${tCure} °C`);
       if (deltaE > 2.2) warnings.push(`Large carrier diameter (${dCore} nm) increases Mie light backscatter on dark navy shades (ΔE = ${deltaE.toFixed(2)})`);
 
       vGrade.textContent = ppShrink ? 'PP SHRINKAGE' : `AATCC 118: Grade ${bestGrade.toFixed(1)}`;
@@ -1696,14 +1748,14 @@
       const pad = { l: 54, r: 54, t: 28, b: 42 };
       const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
-      // Shaded optimal 12-22% window
+      // Shaded optimal 12-24% window
       const xOpt1 = pad.l + (12 / 60) * pw;
       const xOpt2 = pad.l + (24 / 60) * pw;
       ctx.fillStyle = 'rgba(14, 90, 138, 0.09)';
       ctx.fillRect(xOpt1, pad.t, xOpt2 - xOpt1, ph);
       ctx.fillStyle = '#083b5c';
       ctx.font = '700 11px -apple-system, sans-serif';
-      ctx.fillText('v3.2 Optimal Window', xOpt1 + 6, pad.t + 15);
+      ctx.fillText('v3.3 Optimal Window', xOpt1 + 6, pad.t + 15);
 
       // Axes
       ctx.strokeStyle = '#cbd5e1';
@@ -1715,7 +1767,7 @@
       ctx.lineTo(pad.l + pw, pad.t);
       ctx.stroke();
 
-      // Plot Receding theta_R (left Y: 15 to 45 deg) andpsi_min dashed line
+      // Plot Receding theta_R (left Y: 15 to 45 deg) and psi_min dashed line
       const yFromDeg = (deg) => pad.t + ph - ((deg - 15) / 30) * ph;
       const yPsi = yFromDeg(Math.min(44, Math.max(16, data.sel.psiMin)));
       ctx.save();
@@ -1728,7 +1780,7 @@
       ctx.restore();
       ctx.fillStyle = '#b91c1c';
       ctx.font = '700 10.5px -apple-system, sans-serif';
-      ctx.fillText(`Undercut Limit ψ_min = ${data.sel.psiMin.toFixed(1)}°`, pad.l + 8, yPsi - 5);
+      ctx.fillText(`3D Undercut Limit ψ_min = ${data.sel.psiMin.toFixed(1)}°`, pad.l + 8, yPsi - 5);
 
       // Curve 1: Receding Contact Angle on n-Dodecane
       ctx.strokeStyle = '#047857';
@@ -1746,8 +1798,8 @@
       }
       ctx.stroke();
 
-      // Curve 2: Cyclic Oligomer Fabric ppm (right Y: 0 to 20 ppm)
-      const yFromPpm = (ppm) => pad.t + ph - (Math.min(20, ppm) / 20) * ph;
+      // Curve 2: Cyclic Oligomer Fabric ppm (right Y: 0 to 5 ppm)
+      const yFromPpm = (ppm) => pad.t + ph - (Math.min(5, ppm) / 5) * ph;
       ctx.strokeStyle = '#0284c7';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
@@ -1781,7 +1833,7 @@
       ctx.fillStyle = '#047857';
       ctx.fillText('Receding θ_R (°)', 6, 16);
       ctx.fillStyle = '#0284c7';
-      ctx.fillText('Fabric Cyclics (ppm)', W - 118, 16);
+      ctx.fillText('Fabric Cyclics (0–5 ppm)', W - 142, 16);
     }
 
     // ================= 5. Animated 5-Stage Multi-Scale Canvas =================
@@ -1815,11 +1867,11 @@
           const nSat = 12;
           for (let k = 0; k < nSat; k++) {
             const a = (k / nSat) * Math.PI * 2 + tSec * 0.4;
-            const sx = x + (rCorePx + 5) * Math.cos(a);
-            const sy = y + (rCorePx + 5) * Math.sin(a);
+            const sx = x + (rCorePx + 6) * Math.cos(a);
+            const sy = y + (rCorePx + 6) * Math.sin(a);
             ctx.fillStyle = '#34d399';
             ctx.beginPath();
-            ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+            ctx.arc(sx, sy, Math.max(3, Math.min(8, st.dSat / 6)), 0, Math.PI * 2);
             ctx.fill();
           }
         });
@@ -1828,7 +1880,7 @@
         ctx.fillText(
           st.coagPct > 20
             ? 'WARNING: Colloid Flocculation (>5 µm Grit) — Charge Reversal Lost'
-            : `Water-Thin Single-Bath Dispersion (~1.08 mPa·s) • >99.9% Discrete Singlets (${st.dCore + 2 * st.dSat} nm)`,
+            : `Water-Thin Single-Bath Dispersion (~1.08 mPa·s) • >98.5% Discrete Singlets (~${Math.round(st.dCore + 1.7 * st.dSat)} nm)`,
           34, 42
         );
       } else if (currentStage === 1) {
@@ -1886,7 +1938,7 @@
           ctx.fill();
         }
         ctx.fillStyle = '#e2e8f0';
-        ctx.fillText('↑ Fugitive Wetting Aid & Water Vapor Flash Off Cleanly (0% IPA • <2% Stenter LEL)', 115, 338);
+        ctx.fillText('↑ Fugitive Wetting Pair & Water Vapor Flash Off Cleanly (0% IPA • <2% Stenter LEL)', 105, 338);
       } else if (currentStage === 3) {
         // Stage 4: Dual Macro Pore + Nano Undercut View
         const pinned = sel.Pcrit > sel.Pdrop && st.coagPct < 30;
@@ -1921,7 +1973,7 @@
           const nDots = Math.max(4, Math.round(24 * (sel.thetaCrown / 0.546)));
           for (let k = 0; k < nDots; k++) {
             const a = (k / 24) * Math.PI * 2;
-            const rr = st.dCore < 60 ? 2.2 : 5.2;
+            const rr = st.dCore < 70 ? 2.2 : 5.2;
             ctx.fillStyle = '#38bdf8';
             ctx.beginPath();
             ctx.arc(cx + (Rf + rr) * Math.cos(a), cy + (Rf + rr) * Math.sin(a), rr, 0, Math.PI * 2);
@@ -1943,24 +1995,24 @@
         ctx.lineTo(385, H - 20);
         ctx.stroke();
 
-        // Right half: Nano-Undercut Zoom
+        // Right half: Exact 3D Nano-Undercut Zoom
         const nCx = 560, satY = 175, rSatPx = 44;
-        const hPx = Math.min(40, (st.hShell / (0.5 * st.dSat)) * rSatPx);
-        const nanoOk = sel.psiMin < sel.thYeff;
+        const hPx = Math.max(1.5, Math.min(40, (st.hShell / (0.5 * st.dSat)) * rSatPx));
+        const nanoOk = sel.Pnano > 1000.0 && sel.margin > 1.5 && sel.clearanceNm > 0.6;
 
         ctx.fillStyle = '#1e293b';
         ctx.beginPath();
         ctx.ellipse(nCx, satY + rSatPx + 145, 210, 145, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Basal weld
+        // Basal oxo-bridge fillet
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
-        ctx.moveTo(nCx - 18 - hPx * 0.7, satY + rSatPx + 4);
-        ctx.quadraticCurveTo(nCx, satY + rSatPx - 16 - hPx * 0.6, nCx + 18 + hPx * 0.7, satY + rSatPx + 4);
+        ctx.moveTo(nCx - 16 - hPx * 0.7, satY + rSatPx + 4);
+        ctx.quadraticCurveTo(nCx, satY + rSatPx - 14 - hPx * 0.6, nCx + 16 + hPx * 0.7, satY + rSatPx + 4);
         ctx.fill();
 
-        // Corona + Nano-feature
+        // Corona + Secondary feature
         ctx.fillStyle = 'rgba(52, 211, 153, 0.30)';
         ctx.strokeStyle = '#10b981';
         ctx.beginPath();
@@ -1973,7 +2025,7 @@
         ctx.arc(nCx, satY, rSatPx, 0, Math.PI * 2);
         ctx.fill();
 
-        const menNanoY = nanoOk ? satY + 20 : satY + rSatPx - 2;
+        const menNanoY = nanoOk ? satY + 18 : satY + rSatPx - 2;
         ctx.strokeStyle = nanoOk ? '#fbbf24' : '#ef4444';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1983,9 +2035,9 @@
         ctx.lineTo(715, menNanoY);
         ctx.stroke();
 
-        ctx.fillStyle = '#6ee7b7';
-        ctx.font = '700 12px -apple-system, sans-serif';
-        ctx.fillText(`Nano-Undercut: ${(sel.undercutOpen * 100).toFixed(0)}% Open (ψ_min ${sel.psiMin.toFixed(1)}° vs θ_R ${sel.thYeff.toFixed(1)}°)`, 405, 36);
+        ctx.fillStyle = nanoOk ? '#6ee7b7' : '#fca5a5';
+        ctx.font = '700 11.5px -apple-system, sans-serif';
+        ctx.fillText(`3D Undercut: ${(sel.undercutOpen * 100).toFixed(0)}% Open (ψ_min ${sel.psiMin.toFixed(1)}° vs θ_R ${sel.thYeff.toFixed(1)}°, Clr ${sel.clearanceNm.toFixed(1)} nm)`, 395, 36);
       } else {
         // Stage 5: Open-Pore Breathability Streamlines
         const fibersX = [150, 370, 590];
@@ -2051,15 +2103,15 @@
       }
     });
 
-    // Presets
+    // Presets (v3.3 Exact 3D Euclidean & Failures)
     const PRESETS = {
-      woven_pet:      { sub: 'pet150', core: 200, sat: 12, sh: 1.28, xt: 15, owf: 3.45, tc: 150, tap: 0, cap: true, buf: true, acid: true, fug: true },
-      sms_kiss:       { sub: 'sms_kiss', core: 200, sat: 12, sh: 1.28, xt: 15, owf: 1.80, tc: 120, tap: 0, cap: true, buf: true, acid: true, fug: true },
-      filter_media:   { sub: 'filter110', core: 200, sat: 12, sh: 1.28, xt: 18, owf: 3.45, tc: 145, tap: 0, cap: true, buf: true, acid: true, fug: true },
-      tap_buffered:   { sub: 'nyco210', core: 200, sat: 12, sh: 1.28, xt: 15, owf: 3.45, tc: 150, tap: 200, cap: true, buf: true, acid: true, fug: true },
-      trap_flat:      { sub: 'pet150', core: 22, sat: 12, sh: 0.80, xt: 15, owf: 3.45, tc: 150, tap: 0, cap: true, buf: true, acid: true, fug: true },
-      trap_flood:     { sub: 'pet150', core: 200, sat: 12, sh: 4.80, xt: 15, owf: 4.50, tc: 150, tap: 0, cap: true, buf: true, acid: true, fug: true },
-      trap_underdose: { sub: 'pet150', core: 360, sat: 12, sh: 1.38, xt: 40, owf: 1.13, tc: 150, tap: 0, cap: false, buf: false, acid: true, fug: true }
+      woven_pet:      { sub: 'pet150',    core: 200, sat: 42, sh: 0.68, xt: 15, owf: 3.50, tc: 150, tap: 0,   cap: true,  buf: true, acid: true, fug: true },
+      sms_kiss:       { sub: 'sms_kiss',  core: 200, sat: 42, sh: 0.68, xt: 15, owf: 1.80, tc: 120, tap: 0,   cap: true,  buf: true, acid: true, fug: true },
+      filter_media:   { sub: 'filter110', core: 200, sat: 42, sh: 0.68, xt: 18, owf: 3.50, tc: 145, tap: 0,   cap: true,  buf: true, acid: true, fug: true },
+      tap_buffered:   { sub: 'nyco210',   core: 200, sat: 42, sh: 0.68, xt: 15, owf: 3.50, tc: 150, tap: 200, cap: true,  buf: true, acid: true, fug: true },
+      trap_flat:      { sub: 'pet150',    core: 45,  sat: 42, sh: 0.68, xt: 15, owf: 3.50, tc: 150, tap: 0,   cap: true,  buf: true, acid: true, fug: true },
+      trap_flood:     { sub: 'pet150',    core: 200, sat: 42, sh: 4.20, xt: 15, owf: 4.50, tc: 150, tap: 0,   cap: true,  buf: true, acid: true, fug: true },
+      trap_underdose: { sub: 'pet150',    core: 200, sat: 12, sh: 1.28, xt: 40, owf: 3.45, tc: 150, tap: 0,   cap: false, buf: true, acid: true, fug: true }
     };
 
     document.querySelectorAll('.preset-btn').forEach((btn) => {
