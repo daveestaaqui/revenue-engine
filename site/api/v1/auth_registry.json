@@ -1,31 +1,31 @@
 {
   "status": "ready",
-  "generated_at": "2026-11-30T15:16:38.944003",
-  "vault_sig": "a0fbf4e8eb0598b0",
+  "generated_at": "2026-12-01T22:32:35.943276",
+  "vault_sig": "5f07e27f0a17103e",
   "valid_vault_sigs": [
+    "5f07e27f0a17103e",
     "a0fbf4e8eb0598b0",
     "e784bee0319f4dda",
     "6b714cb53155a0ce",
     "1b737c4ba242159e",
     "7483108642fb5be6",
-    "5290c2949a2cdd18",
-    "3501c1ca5f6715f0"
+    "5290c2949a2cdd18"
   ],
   "subscribers": [
     {
       "email_hash": "e3020543ee04e8a60c441d69e2bc16bad5721808c890ac4836b516f7894d146c",
       "sub_token": "88bc159edb03654d4e665a46",
-      "vault_payload": "92658ad814858f8ad8025812fce6aeedbc96e796fd49b0ba00eb33f98f156761"
+      "vault_payload": "c0608f8f14d9d68ad8525919aeb5afe8ec97e594fb17b1b801ed65a7da41613b"
     },
     {
       "email_hash": "9c0cb24969aa36ce435c07aab20cd0ac687a1276ffa17f14a21d50498a0442f4",
       "sub_token": "9be441e88ead32528605f744",
-      "vault_payload": "b0bf4f245bf5b378f5497f07d966d4e2a845b02d44d14923543b4893814673ba"
+      "vault_payload": "e2ba4a735ba9ea78f5197e0c8b35d5e7f844b22f428f4821553d1ecdd41275e0"
     },
     {
       "email_hash": "8a06a488d8fc6051dae95dcb925c77beeafb1af29245695822e3d869fb9f8617",
       "sub_token": "b5a1c78ce2e05a000fa00921",
-      "vault_payload": "6e7f1c9bb3f514a593fdc050af512c08730fe9ba304705fe6459b2ffc673d52d"
+      "vault_payload": "3c7a19ccb3a94da593adc15bfd022d0d230eebb8361904fc655fe4a19327d377"
     }
   ],
   "active_subscriber_count": 3
