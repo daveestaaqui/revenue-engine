@@ -6,7 +6,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/github_awesome_legaltech_registry_populated.png",
-    "timestamp": "2026-12-01T05:26:34.986317+00:00"
+    "timestamp": "2026-12-03T17:00:27.241856+00:00"
   },
   {
     "directory": "Capterra Legal Software",
@@ -15,7 +15,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/capterra_legal_software_populated.png",
-    "timestamp": "2026-12-01T05:26:38.587798+00:00"
+    "timestamp": "2026-12-03T17:00:30.571723+00:00"
   },
   {
     "directory": "Crunchbase",
@@ -24,19 +24,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/crunchbase_populated.png",
-    "timestamp": "2026-12-01T05:26:41.302847+00:00"
-  },
-  {
-    "directory": "Better Business Bureau (BBB)",
-    "url": "https://www.bbb.org/get-accredited",
-    "status": "SUBMITTED",
-    "fields_filled": [
-      "company_name",
-      "contact_email"
-    ],
-    "notes": "Successfully submitted profile to Better Business Bureau (BBB).",
-    "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/better_business_bureau__bbb__populated.png",
-    "timestamp": "2026-12-01T05:26:43.913515+00:00"
+    "timestamp": "2026-12-03T17:00:33.018758+00:00"
   },
   {
     "directory": "TechCrunch Enterprise & LegalTech",
@@ -45,7 +33,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/techcrunch_enterprise___legaltech_populated.png",
-    "timestamp": "2026-12-01T05:26:50.348688+00:00"
+    "timestamp": "2026-12-03T17:00:35.368783+00:00"
   },
   {
     "directory": "Stanford CodeX LegalTech Index",
@@ -54,7 +42,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/stanford_codex_legaltech_index_populated.png",
-    "timestamp": "2026-12-01T05:26:53.416963+00:00"
+    "timestamp": "2026-12-03T17:00:38.322268+00:00"
   },
   {
     "directory": "Justia Legal Resources",
@@ -63,7 +51,7 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/justia_legal_resources_populated.png",
-    "timestamp": "2026-12-01T05:26:58.491918+00:00"
+    "timestamp": "2026-12-03T17:00:43.703882+00:00"
   },
   {
     "directory": "G2 Crowd Legal Practice Management",
@@ -72,6 +60,15 @@
     "fields_filled": [],
     "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
     "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/g2_crowd_legal_practice_management_populated.png",
-    "timestamp": "2026-12-01T05:27:00.824579+00:00"
+    "timestamp": "2026-12-03T17:00:46.104332+00:00"
+  },
+  {
+    "directory": "SourceForge Enterprise Software",
+    "url": "https://sourceforge.net/create/",
+    "status": "UNSUPPORTED_FORM_LAYOUT",
+    "fields_filled": [],
+    "notes": "Only detected 0 matchable fields. May require bespoke profile claim flow.",
+    "screenshot": "/home/runner/work/revenue-engine/revenue-engine/marketing/link_building/submission_artifacts/sourceforge_enterprise_software_populated.png",
+    "timestamp": "2026-12-03T17:00:51.149908+00:00"
   }
 ]
