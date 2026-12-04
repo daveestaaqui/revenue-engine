@@ -1,10 +1,11 @@
 name: Autonomous Verified Legal Outreach Dispatch
 
+# DISABLED: Auto outreach disabled per user request
 on:
-  schedule:
-    # Runs Monday through Friday at 13:30 UTC (9:30 AM EDT / 8:30 AM EST)
-    # Prime morning window for law firm and legal practitioner outreach.
-    - cron: '30 13 * * 1-5'
+  # schedule:
+  #   # Runs Monday through Friday at 13:30 UTC (9:30 AM EDT / 8:30 AM EST)
+  #   # Prime morning window for law firm and legal practitioner outreach.
+  #   - cron: '30 13 * * 1-5'
   workflow_dispatch:
     inputs:
       batch_size:

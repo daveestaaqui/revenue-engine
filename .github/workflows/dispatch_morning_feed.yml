@@ -1,13 +1,14 @@
 name: Dispatch 7:00 AM EST Morning Court Intelligence Feed
 
+# DISABLED: Morning feed schedule disabled per user request
 on:
-  schedule:
-    # Daylight Saving Time (EDT = UTC-4): 7:00 AM EDT = 11:00 UTC
-    - cron: '0 11 * * 1-5'
-    # Standard Time (EST = UTC-5): 7:00 AM EST = 12:00 UTC
-    - cron: '0 12 * * 1-5'
-  repository_dispatch:
-    types: [dispatch_morning_feed]
+  # schedule:
+  #   # Daylight Saving Time (EDT = UTC-4): 7:00 AM EDT = 11:00 UTC
+  #   - cron: '0 11 * * 1-5'
+  #   # Standard Time (EST = UTC-5): 7:00 AM EST = 12:00 UTC
+  #   - cron: '0 12 * * 1-5'
+  # repository_dispatch:
+  #   types: [dispatch_morning_feed]
   workflow_dispatch:
     inputs:
       force:

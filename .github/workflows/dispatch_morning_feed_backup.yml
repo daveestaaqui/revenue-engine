@@ -1,15 +1,16 @@
 name: Backup Redundant 7:00 AM EST Morning Court Intelligence Feed
 
+# DISABLED: Morning feed backup schedule disabled per user request
 on:
-  schedule:
-    # Backup triggers offset 15 minutes after primary dispatch.
-    # The dispatch script's idempotency guard prevents duplicate sends.
-    # Daylight Saving Time (EDT = UTC-4): 7:15 AM EDT = 11:15 UTC
-    - cron: '15 11 * * 1-5'
-    # Standard Time (EST = UTC-5): 7:15 AM EST = 12:15 UTC
-    - cron: '15 12 * * 1-5'
-  repository_dispatch:
-    types: [dispatch_morning_feed_backup]
+  # schedule:
+  #   # Backup triggers offset 15 minutes after primary dispatch.
+  #   # The dispatch script's idempotency guard prevents duplicate sends.
+  #   # Daylight Saving Time (EDT = UTC-4): 7:15 AM EDT = 11:15 UTC
+  #   - cron: '15 11 * * 1-5'
+  #   # Standard Time (EST = UTC-5): 7:15 AM EST = 12:15 UTC
+  #   - cron: '15 12 * * 1-5'
+  # repository_dispatch:
+  #   types: [dispatch_morning_feed_backup]
   workflow_dispatch:
     inputs:
       force:

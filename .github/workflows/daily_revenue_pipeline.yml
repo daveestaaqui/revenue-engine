@@ -1,11 +1,12 @@
 name: Daily Autonomous Revenue Pipeline
 
+# DISABLED: Daily automated pipeline disabled per user request
 on:
-  schedule:
-    # Runs daily overnight at 04:15 UTC (12:15 AM EDT / 11:15 PM EST)
-    # Guarantees B2B data generation, cryptographic vault, and manifest verification
-    # complete well before the 7:00 AM ET morning subscriber dispatch.
-    - cron: '15 4 * * *'
+  # schedule:
+  #   # Runs daily overnight at 04:15 UTC (12:15 AM EDT / 11:15 PM EST)
+  #   # Guarantees B2B data generation, cryptographic vault, and manifest verification
+  #   # complete well before the 7:00 AM ET morning subscriber dispatch.
+  #   - cron: '15 4 * * *'
   workflow_dispatch: # Allows manual 1-click trigger from GitHub web UI
 
 permissions:

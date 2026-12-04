@@ -1,6 +1,6 @@
 {
   "status": "ready",
-  "generated_at": "2026-12-04T05:09:11.498021",
+  "generated_at": "2026-12-04T17:09:01.993634",
   "vault_sig": "5f07e27f0a17103e",
   "valid_vault_sigs": [
     "5f07e27f0a17103e",
@@ -13,20 +13,10 @@
   ],
   "subscribers": [
     {
-      "email_hash": "e3020543ee04e8a60c441d69e2bc16bad5721808c890ac4836b516f7894d146c",
-      "sub_token": "88bc159edb03654d4e665a46",
-      "vault_payload": "c0608f8f14d9d68ad8525919aeb5afe8ec97e594fb17b1b801ed65a7da41613b"
-    },
-    {
       "email_hash": "9c0cb24969aa36ce435c07aab20cd0ac687a1276ffa17f14a21d50498a0442f4",
       "sub_token": "9be441e88ead32528605f744",
       "vault_payload": "e2ba4a735ba9ea78f5197e0c8b35d5e7f844b22f428f4821553d1ecdd41275e0"
-    },
-    {
-      "email_hash": "8a06a488d8fc6051dae95dcb925c77beeafb1af29245695822e3d869fb9f8617",
-      "sub_token": "b5a1c78ce2e05a000fa00921",
-      "vault_payload": "3c7a19ccb3a94da593adc15bfd022d0d230eebb8361904fc655fe4a19327d377"
     }
   ],
-  "active_subscriber_count": 3
+  "active_subscriber_count": 1
 }

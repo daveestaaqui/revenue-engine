@@ -1,9 +1,10 @@
 name: Autonomous Link Building, Directory Submissions & Syndication
 
+# DISABLED: Automated syndication & outreach disabled per user request
 on:
-  schedule:
-    # Runs Monday, Wednesday & Friday at 15:00 UTC (11:00 AM EST)
-    - cron: '0 15 * * 1,3,5'
+  # schedule:
+  #   # Runs Monday, Wednesday & Friday at 15:00 UTC (11:00 AM EST)
+  #   - cron: '0 15 * * 1,3,5'
   workflow_dispatch:
     inputs:
       dry_run:

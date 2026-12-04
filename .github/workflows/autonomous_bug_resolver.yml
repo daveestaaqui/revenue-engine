@@ -1,8 +1,9 @@
 name: Autonomous Bug Resolver & Executive Sentinel
 
+# DISABLED: Automatic issue trigger disabled per user request
 on:
-  issues:
-    types: [opened, reopened, labeled]
+  # issues:
+  #   types: [opened, reopened, labeled]
   workflow_dispatch:
     inputs:
       issue_number:
