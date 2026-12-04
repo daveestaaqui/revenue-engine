@@ -1,13 +1,13 @@
 # Surplus Docket — Daily Market Intelligence Briefing
-**Published:** December 03, 2026
+**Published:** December 04, 2026
 **Coverage:** 35 High-Volume County Court Registries (CA, FL, GA, TN, TX)
 
 ---
 
 ### 📊 Key Market Metrics
 - **Active Audited Dockets:** 449
-- **Total Monitored Surplus Inventory:** $23,857,921.31
-- **Total Estimated Statutory Benchmark Fees:** $5,018,177.37
+- **Total Monitored Surplus Inventory:** $23,937,173.19
+- **Total Estimated Statutory Benchmark Fees:** $5,037,990.34
 - **Automated Encumbrance Pre-Screening:** 100% (Subordinate mortgages and institutional claims pre-indexed)
 
 ---
