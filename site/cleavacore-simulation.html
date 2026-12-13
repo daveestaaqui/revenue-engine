@@ -5,31 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="googlebot" content="noindex, nofollow, noarchive" />
-  <title>CleavaCore™ — Zero-Stretch, Zero-Voltage Battery Release Simulation</title>
+  <title>CleavaCore™ — Zero-Stretch, Zero-Voltage Battery Release</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f8fb;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
+      --surface-tint: #f8fafc;
       --ink: #0f172a;
       --ink-2: #334155;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --line: #e2e8f0;
+      --line-soft: #eef2f6;
       --accent: #0284c7;
       --accent-dark: #0369a1;
-      --accent-soft: #e0f2fe;
+      --accent-soft: #f0f9ff;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
-      --amber: #d97706;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+      --radius-xl: 22px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-stage: 0 20px 50px -24px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
       --max-w: 1120px;
     }
 
@@ -37,12 +35,12 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(1000px 420px at 50% -120px, rgba(2, 132, 199, 0.09), transparent 70%),
+        radial-gradient(960px 440px at 50% -160px, rgba(2, 132, 199, 0.07), transparent 72%),
         var(--bg);
-      line-height: 1.5;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       accent-color: var(--accent);
     }
@@ -52,19 +50,19 @@
       outline-offset: 2px;
     }
 
-    /* Header */
+    /* Minimal Top Bar */
     .topbar {
       position: sticky;
       inset-block-start: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-block-end: 1px solid var(--border);
+      z-index: 30;
+      background: rgba(248, 250, 252, 0.84);
+      backdrop-filter: blur(14px);
+      border-block-end: 1px solid var(--line-soft);
     }
     .topbar-inner {
       max-inline-size: var(--max-w);
       margin-inline: auto;
-      padding: 0.7rem 1.25rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -72,113 +70,103 @@
       gap: 0.75rem;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      font-weight: 750;
+      font-weight: 700;
       font-size: 1rem;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .brand-dot {
-      inline-size: 10px;
-      block-size: 10px;
+    .brand-mark {
+      inline-size: 9px;
+      block-size: 9px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #059669);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+      background: linear-gradient(135deg, #0284c7, #059669);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
     }
-    .meta-pills {
+    .topbar-meta {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
       align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: var(--surface-subtle);
+    .topbar-meta strong {
       color: var(--ink-2);
-      border: 1px solid var(--border);
-      white-space: nowrap;
+      font-weight: 600;
     }
-    .pill.accent {
-      background: var(--accent-soft);
+    .topbar-link {
       color: var(--accent-dark);
-      border-color: #bae6fd;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .topbar-link:hover {
+      border-color: #7dd3fc;
+      background: var(--accent-soft);
     }
 
-    /* Main layout */
+    /* Page Container */
     main {
       max-inline-size: var(--max-w);
       margin-inline: auto;
-      padding: 1.75rem 1.25rem 3.25rem;
+      padding: 2.75rem 1.5rem 4.5rem;
     }
 
-    .intro {
-      margin-block-end: 1.35rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
+    /* Airy Hero */
+    .hero {
+      max-inline-size: 46rem;
+      margin-block-end: 2.25rem;
     }
-    .intro-copy {
-      max-inline-size: 66ch;
-    }
-    .intro h1 {
-      margin: 0 0 0.35rem 0;
-      font-size: clamp(1.45rem, 1.05rem + 1.8vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.16;
-      color: var(--ink);
-    }
-    .intro p {
-      margin: 0;
-      font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem);
-      color: var(--ink-2);
-    }
-    .cta-inline {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.84rem;
-      font-weight: 600;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--accent-dark);
-      text-decoration: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      margin-block-end: 0.65rem;
     }
-    .cta-inline:hover {
-      background: var(--accent-soft);
-      border-color: #7dd3fc;
+    .hero h1 {
+      margin: 0 0 0.7rem 0;
+      font-size: clamp(1.75rem, 1.25rem + 2vw, 2.55rem);
+      font-weight: 780;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.1rem);
+      color: var(--ink-2);
+      max-inline-size: 60ch;
     }
 
-    /* Main Simulator Stage */
-    .stage-card {
+    /* Unified Centerpiece Stage */
+    .stage {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-stage);
       overflow: hidden;
       container-type: inline-size;
     }
 
-    .stage-toolbar {
-      padding: 0.9rem 1.15rem;
-      background: #fafcff;
-      border-block-end: 1px solid var(--border);
+    .stage-header {
+      padding: 1.1rem 1.5rem;
+      border-block-end: 1px solid var(--line-soft);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
 
     .scenario-tabs {
@@ -188,287 +176,359 @@
     }
     .tab-btn {
       font: inherit;
-      font-size: 0.82rem;
-      font-weight: 650;
-      padding: 0.46rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink-2);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .tab-btn:hover {
-      background: var(--surface-subtle);
+      background: var(--surface-tint);
       color: var(--ink);
     }
     .tab-btn[aria-selected="true"] {
       background: var(--ink);
       color: #ffffff;
-      border-color: var(--ink);
     }
     .tab-btn.compare[aria-selected="true"] {
       background: var(--danger);
-      border-color: var(--danger);
       color: #ffffff;
     }
 
-    .cell-toggle {
+    .cell-switch {
       display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
+      align-items: center;
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 3px;
       gap: 2px;
     }
     .cell-btn {
       font: inherit;
-      font-size: 0.76rem;
-      font-weight: 650;
-      padding: 0.32rem 0.7rem;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.34rem 0.8rem;
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
     .cell-btn[aria-pressed="true"] {
       background: var(--surface);
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
-    /* Status strip inside stage */
-    .stage-status {
-      padding: 0.65rem 1.15rem;
+    /* Two-column Stage Body */
+    .stage-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+      align-items: stretch;
+    }
+    @container (width < 820px) {
+      .stage-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cutaway-pane {
+      padding: 1.5rem 1.5rem 1.25rem;
+      background: #ffffff;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .pane-eyebrow {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      border-block-end: 1px solid var(--border);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .stage-status.pass {
-      background: var(--emerald-soft);
-      color: #065f46;
-    }
-    .stage-status.fail {
-      background: var(--danger-soft);
-      color: #991b1b;
-    }
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
+      gap: 0.75rem;
+      font-size: 0.75rem;
       font-weight: 650;
-    }
-    .status-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.16rem 0.5rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
     }
-    .status-right {
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8rem;
+    .env-chip {
+      font-size: 0.72rem;
       font-weight: 650;
-      opacity: 0.9;
+      text-transform: none;
+      letter-spacing: 0;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .env-chip.warn {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    /* Canvas area */
-    .canvas-shell {
-      position: relative;
-      padding: 1rem 1.15rem 0.65rem;
-      background: #ffffff;
-    }
-    .canvas-aspect {
+    .cutaway-aspect {
       inline-size: 100%;
-      aspect-ratio: 1040 / 455;
-      min-block-size: 290px;
-      max-block-size: 480px;
-      position: relative;
+      aspect-ratio: 640 / 320;
+      min-block-size: 250px;
     }
-    canvas#sim-canvas {
+    canvas#cutaway-canvas {
       display: block;
       inline-size: 100%;
       block-size: 100%;
-      border-radius: var(--radius-md);
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #fafcff;
+      border: 1px solid var(--line-soft);
     }
 
-    /* Playback & Scrub bar */
-    .playback-bar {
-      padding: 0.85rem 1.15rem 1.05rem;
+    .telemetry-pane {
+      padding: 1.5rem;
+      background: #fbfdff;
+      border-inline-start: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+    @container (width < 820px) {
+      .telemetry-pane {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--line-soft);
+      }
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.34rem 0.75rem;
+      border-radius: var(--radius-pill);
+      align-self: flex-start;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .verdict-pill.pass {
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+    .verdict-pill.fail {
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+    .verdict-dot {
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .live-force-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .live-force-num {
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .live-force-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-aspect {
+      inline-size: 100%;
+      aspect-ratio: 360 / 155;
+      min-block-size: 135px;
+    }
+    canvas#chart-canvas {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: 10px;
       background: #ffffff;
-      border-block-start: 1px solid var(--border);
+      border: 1px solid var(--line-soft);
+    }
+
+    .verdict-caption {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* Playback Footer */
+    .stage-footer {
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border-block-start: 1px solid var(--line-soft);
       display: grid;
       grid-template-columns: auto auto 1fr auto;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
-    @container (width < 640px) {
-      .playback-bar {
+    @container (width < 600px) {
+      .stage-footer {
         grid-template-columns: auto auto 1fr;
       }
-      .scrub-readout {
+      .travel-readout {
         grid-column: 1 / -1;
         text-align: right;
       }
     }
 
-    .action-btn {
+    .btn-control {
       font: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 650;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: background-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-    .action-btn.primary {
+    .btn-control.primary {
       background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
-    .action-btn.primary:hover {
+    .btn-control.primary:hover {
       background: var(--accent-dark);
+      border-color: var(--accent-dark);
     }
-    .action-btn.ghost {
-      background: var(--surface-subtle);
-      color: var(--ink-2);
-      border-color: var(--border-strong);
-    }
-    .action-btn.ghost:hover {
-      background: #e2e8f0;
-      color: var(--ink);
+    .btn-control:not(.primary):hover {
+      background: var(--surface-tint);
     }
     @media (prefers-reduced-motion: no-preference) {
-      .action-btn:active { transform: scale(0.98); }
+      .btn-control:active { transform: scale(0.98); }
     }
 
-    .scrub-wrap {
+    .scrub-group {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
     .scrub-label {
       font-size: 0.76rem;
-      font-weight: 650;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
     }
-    input[type="range"].scrub-slider {
+    input[type="range"].scrub {
       flex: 1;
       inline-size: 100%;
-      block-size: 1.75rem;
+      block-size: 1.5rem;
       margin: 0;
       cursor: pointer;
     }
-    .scrub-readout {
-      font-size: 0.82rem;
-      font-weight: 750;
+    .travel-readout {
+      font-size: 0.8rem;
+      font-weight: 650;
       font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      min-inline-size: 10.5ch;
+      color: var(--ink-2);
+      min-inline-size: 11ch;
       text-align: right;
     }
 
-    /* 4 Key Proof Cards */
-    .kpi-strip {
-      margin-block-start: 1.15rem;
+    /* Airy Architectural Metrics Strip (No Box Clutter) */
+    .metrics-section {
+      margin-block-start: 3rem;
+      padding-block: 1.75rem;
+      border-block: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 2rem;
     }
-    @media (max-width: 860px) {
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 840px) {
+      .metrics-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
     }
     @media (max-width: 480px) {
-      .kpi-strip { grid-template-columns: 1fr; }
+      .metrics-section { grid-template-columns: 1fr; }
     }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1.05rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 650;
       text-transform: uppercase;
-      letter-spacing: 0.045em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .kpi-value {
-      margin-block-start: 0.25rem;
-      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .metric-val {
+      margin-block-start: 0.35rem;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 780;
+      letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
-    .kpi-note {
-      margin-block-start: 0.2rem;
-      font-size: 0.78rem;
+    .metric-desc {
+      margin-block-start: 0.3rem;
+      font-size: 0.84rem;
       color: var(--ink-2);
     }
 
-    /* Concise Benchmark Matrix */
-    .compare-card {
-      margin-block-start: 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
+    /* Clean Benchmark Section */
+    .benchmark-section {
+      margin-block-start: 3rem;
       container-type: inline-size;
     }
-    .compare-head {
-      padding: 0.95rem 1.15rem;
-      border-block-end: 1px solid var(--border);
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem;
+      margin-block-end: 1rem;
     }
-    .compare-head h2 {
+    .section-head h2 {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 1.12rem;
       font-weight: 750;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .compare-head span {
-      font-size: 0.78rem;
+    .section-head span {
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
     table {
       inline-size: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
     th, td {
-      padding: 0.78rem 1.15rem;
+      padding: 1rem 1.35rem;
       text-align: left;
-      border-block-end: 1px solid var(--border);
+      border-block-end: 1px solid var(--line-soft);
     }
     thead th {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 650;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.045em;
       color: var(--muted);
       background: #fafcff;
     }
@@ -476,214 +536,229 @@
     tbody tr:last-child td {
       border-block-end: 0;
     }
-    tbody tr.highlight {
-      background: #f0f9ff;
+    tbody tr.featured {
+      background: #f5fbff;
     }
     tbody th {
       font-weight: 700;
       color: var(--ink);
     }
-    .tag-good {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #065f46;
-      background: #d1fae5;
-      padding: 0.16rem 0.52rem;
-      border-radius: 999px;
-    }
-    .tag-warn {
+    .chip-ok {
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 650;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+    .chip-risk {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: #991b1b;
       background: #fee2e2;
-      padding: 0.16rem 0.52rem;
-      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
     }
-    @container (width < 640px) {
+    @container (width < 660px) {
       table, thead, tbody, tr, th, td { display: block; }
       thead { display: none; }
-      tbody tr { padding: 0.65rem 0; border-block-end: 1px solid var(--border); }
-      th, td { border: 0; padding: 0.25rem 1.15rem; }
+      tbody tr { padding: 0.85rem 0; border-block-end: 1px solid var(--line); }
+      th, td { border: 0; padding: 0.3rem 1.2rem; }
       td::before {
         content: attr(data-label) ": ";
-        font-weight: 700;
+        font-weight: 650;
         color: var(--muted);
       }
     }
 
-    /* Footer */
-    .closing-note {
-      margin-block-start: 1.15rem;
-      padding: 1rem 1.2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    /* Calm Footer */
+    footer {
+      margin-block-start: 3rem;
+      padding-block-start: 1.5rem;
+      border-block-start: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 1.25rem;
       font-size: 0.84rem;
-      color: var(--ink-2);
+      color: var(--muted);
     }
-    .closing-note strong { color: var(--ink); }
-    .closing-note a {
+    footer p {
+      margin: 0;
+      max-inline-size: 64ch;
+    }
+    footer strong { color: var(--ink-2); }
+    footer a {
       color: var(--accent-dark);
-      font-weight: 700;
+      font-weight: 650;
       text-decoration: none;
     }
-    .closing-note a:hover { text-decoration: underline; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>CleavaCore™</span>
       </div>
-      <div class="meta-pills">
-        <span class="pill accent">U.S. App. No. 64/218,569</span>
-        <span class="pill">EU Battery Reg Art. 11</span>
-        <span class="pill">0 ppm PFAS &middot; 0 V</span>
-        <span class="pill">157 &micro;m Stack</span>
+      <div class="topbar-meta">
+        <span><strong>U.S. App. No. 64/218,569</strong> &middot; 0 ppm PFAS &middot; 157 &micro;m</span>
+        <a class="topbar-link" href="mailto:david@surplusdocket.com?subject=CleavaCore%20(64/218,569)%20—%202-Page%20Summary">
+          Request 2-Page Brief
+        </a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="intro">
-      <div class="intro-copy">
-        <h1>Zero-Stretch, Zero-Voltage Battery Release</h1>
-        <p>
-          Interactive mechanics preview of an internal non-tacky cleavage architecture engineered for February 2027 EU Article 11 removability across pouch and rigid metal-can cells.
-        </p>
-      </div>
-      <a class="cta-inline" href="mailto:david@surplusdocket.com?subject=CleavaCore%20(64/218,569)%20—%202-Page%20Overview">
-        Request 2-Page Brief &rarr;
-      </a>
+    <section class="hero">
+      <div class="eyebrow">EU Battery Regulation Article 11 &middot; Feb 2027</div>
+      <h1>Zero-stretch, zero-voltage battery release.</h1>
+      <p>
+        An internal low-tack cleavage architecture that releases pouch and rigid metal-can cells at 3–5 N of steady pull, using four stocked PFAS-free converter films.
+      </p>
     </section>
 
-    <section class="stage-card" aria-label="Interactive Battery Release Simulation">
-      <div class="stage-toolbar">
+    <section class="stage" aria-label="Interactive Battery Release Simulation">
+      <div class="stage-header">
         <div class="scenario-tabs" role="tablist" aria-label="Release scenarios">
-          <button type="button" class="tab-btn" role="tab" id="tab-nominal" aria-selected="true" data-mode="nominal">
-            CleavaCore™ Nominal
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-skew" aria-selected="false" data-mode="skew">
-            25° Crooked Pull
-          </button>
-          <button type="button" class="tab-btn" role="tab" id="tab-aged" aria-selected="false" data-mode="aged">
-            85 °C / 85% RH Aged
-          </button>
-          <button type="button" class="tab-btn compare" role="tab" id="tab-stretch" aria-selected="false" data-mode="stretch">
-            vs. Stretch-Release Tab
-          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="nominal">Nominal Release</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="skew">25° Crooked Pull</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="aged">85 °C / 85% RH Aged</button>
+          <button type="button" class="tab-btn compare" role="tab" aria-selected="false" data-mode="stretch">vs. Stretch-Release</button>
         </div>
 
-        <div class="cell-toggle" role="group" aria-label="Battery cell type">
-          <button type="button" class="cell-btn" id="cell-pouch" aria-pressed="true" data-cell="pouch">Pouch Cell</button>
-          <button type="button" class="cell-btn" id="cell-can" aria-pressed="false" data-cell="can">Steel-Can Cell</button>
+        <div class="cell-switch" role="group" aria-label="Battery cell format">
+          <button type="button" class="cell-btn" aria-pressed="true" data-cell="pouch">Pouch Cell</button>
+          <button type="button" class="cell-btn" aria-pressed="false" data-cell="can">Steel-Can Cell</button>
         </div>
       </div>
 
-      <div id="stage-status" class="stage-status pass" role="status" aria-live="polite">
-        <div class="status-left">
-          <span class="status-badge" id="status-badge">PASS</span>
-          <span id="status-text">Smooth internal cleavage at 3–5 N steady pull &middot; 0.0 N post-split tack</span>
+      <div class="stage-body">
+        <div class="cutaway-pane">
+          <div class="pane-eyebrow">
+            <span id="cutaway-title">Clamped Cross-Section &middot; Li-Ion Pouch Cell</span>
+            <span id="env-chip" class="env-chip">0° Pull &middot; 23 °C</span>
+          </div>
+          <div class="cutaway-aspect">
+            <canvas id="cutaway-canvas" aria-label="Animated cross-section of battery-mounting tape release"></canvas>
+          </div>
         </div>
-        <div class="status-right" id="status-right">Safety Factor: 6.5&times; below tab break</div>
+
+        <div class="telemetry-pane">
+          <div id="verdict-pill" class="verdict-pill pass" role="status" aria-live="polite">
+            <span class="verdict-dot" aria-hidden="true"></span>
+            <span id="verdict-label">Clean Mechanical Release</span>
+          </div>
+
+          <div class="live-force-hero">
+            <div>
+              <div class="pane-eyebrow" style="margin-block-end:0.3rem;">Instantaneous Pull Force</div>
+              <div class="live-force-num" id="live-force">0.0 N</div>
+            </div>
+            <div class="live-force-sub" id="force-meta">
+              Steady: 4.8 N<br />Break ceiling: 54.6 N
+            </div>
+          </div>
+
+          <div class="chart-aspect">
+            <canvas id="chart-canvas" aria-label="Real-time extraction force curve across 65 millimeter travel"></canvas>
+          </div>
+
+          <p class="verdict-caption" id="verdict-caption">
+            Cleavage travels smoothly along the internal non-tacky seam, leaving 0.0 N residual tack so the cell lifts free without heat or prying.
+          </p>
+        </div>
       </div>
 
-      <div class="canvas-shell">
-        <div class="canvas-aspect">
-          <canvas id="sim-canvas" aria-label="Animated cross-section of battery-mounting tape release and real-time extraction force curve"></canvas>
-        </div>
-      </div>
-
-      <div class="playback-bar">
-        <button type="button" class="action-btn primary" id="btn-play">Pause</button>
-        <button type="button" class="action-btn ghost" id="btn-reset">Reset</button>
-        <div class="scrub-wrap">
+      <div class="stage-footer">
+        <button type="button" class="btn-control primary" id="btn-play">Pause</button>
+        <button type="button" class="btn-control" id="btn-reset">Reset</button>
+        <div class="scrub-group">
           <label for="scrub-slider" class="scrub-label">Pull Travel</label>
-          <input type="range" id="scrub-slider" class="scrub-slider" min="0" max="100" step="0.5" value="0" />
+          <input type="range" id="scrub-slider" class="scrub" min="0" max="100" step="0.25" value="0" />
         </div>
-        <div class="scrub-readout" id="scrub-readout">0.0 / 65 mm</div>
+        <div class="travel-readout" id="travel-readout">0.0 / 65 mm</div>
       </div>
     </section>
 
-    <section class="kpi-strip" aria-label="Key Engineering Metrics">
-      <div class="kpi">
-        <div class="kpi-label">Steady 0° Pull Force</div>
-        <div class="kpi-value" id="kpi-force">4.8 N</div>
-        <div class="kpi-note" id="kpi-force-note">8.4 N peak &middot; 54.6 N break ceiling</div>
+    <section class="metrics-section" aria-label="Core Specification Metrics">
+      <div>
+        <div class="metric-label">Steady 0° Pull</div>
+        <div class="metric-val" id="m-force">4.8 N</div>
+        <div class="metric-desc" id="m-force-desc">6.5&times; safety factor below tab break; 0.0 N post-split re-tack.</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">1,000G Drop-Shock</div>
-        <div class="kpi-value" id="kpi-drop">6.1&times; Margin</div>
-        <div class="kpi-note">85 °C shear creep: 0.047 mm</div>
+      <div>
+        <div class="metric-label">1,000G Drop-Shock</div>
+        <div class="metric-val" id="m-drop">6.1&times; Margin</div>
+        <div class="metric-desc">Holds structural retention with 0.047 mm 85 °C shear creep.</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Converting BOM</div>
-        <div class="kpi-value">~$0.006 / phone</div>
-        <div class="kpi-note">~$2.18/m² &middot; ~11&times; below stretch tabs</div>
+      <div>
+        <div class="metric-label">Converting BOM</div>
+        <div class="metric-val">~$0.006 / phone</div>
+        <div class="metric-desc">~$2.18/m² stocked PFAS-free films (~11&times; below stretch tabs).</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Bench Verification</div>
-        <div class="kpi-value">~20 Minutes</div>
-        <div class="kpi-note">4 stocked shelf films &middot; zero compounding</div>
+      <div>
+        <div class="metric-label">Bench Verification</div>
+        <div class="metric-val">~20 Minutes</div>
+        <div class="metric-desc">4 standard shelf films, zero custom compounding, drop-in rotary converting.</div>
       </div>
     </section>
 
-    <section class="compare-card" aria-label="Technology Comparison">
-      <div class="compare-head">
-        <h2>EU Article 11 Battery-Mounting Benchmark</h2>
+    <section class="benchmark-section" aria-label="Technology Comparison">
+      <div class="section-head">
+        <h2>Article 11 Mounting Benchmark</h2>
         <span>Two 18 &times; 65 mm strips &middot; 52 g smartphone cell</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Approach</th>
-            <th>Est. Cost / Phone</th>
-            <th>Removal Method</th>
-            <th>85 °C &amp; Off-Axis Robustness</th>
-            <th>Housing Compatibility</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="highlight">
-            <th>CleavaCore™ (157 &micro;m)</th>
-            <td data-label="Est. Cost / Phone"><strong>~$0.006</strong></td>
-            <td data-label="Removal Method"><strong>3–5 N mechanical pull (0 V)</strong></td>
-            <td data-label="85 °C &amp; Off-Axis"><span class="tag-good">Self-centers &middot; 0.0 N re-tack</span></td>
-            <td data-label="Housing Compatibility">Plastic, glass, or anodized</td>
-          </tr>
-          <tr>
-            <th>Stretch-Release Pull-Tabs</th>
-            <td data-label="Est. Cost / Phone">~$0.065</td>
-            <td data-label="Removal Method">14–24 N (400% elongation)</td>
-            <td data-label="85 °C &amp; Off-Axis"><span class="tag-warn">15–30% tab snap &middot; creeps &gt;70 °C</span></td>
-            <td data-label="Housing Compatibility">All (fails if tab breaks)</td>
-          </tr>
-          <tr>
-            <th>9V Ionic-Liquid Debonding</th>
-            <td data-label="Est. Cost / Phone">~$0.240</td>
-            <td data-label="Removal Method">9V clip + conductive busbars</td>
-            <td data-label="85 °C &amp; Off-Axis"><span class="tag-warn">PFAS / ionic corrosion risk</span></td>
-            <td data-label="Housing Compatibility">Conductive metal only</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Technology</th>
+              <th>Est. Cost / Phone</th>
+              <th>Removal Mechanism</th>
+              <th>85 °C &amp; Off-Axis Behavior</th>
+              <th>Housing Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="featured">
+              <th>CleavaCore™ (157 &micro;m)</th>
+              <td data-label="Est. Cost / Phone"><strong>~$0.006</strong></td>
+              <td data-label="Removal Mechanism"><strong>3–5 N mechanical pull (0 V)</strong></td>
+              <td data-label="85 °C &amp; Off-Axis"><span class="chip-ok">Self-centers &middot; 0.0 N re-tack</span></td>
+              <td data-label="Housing Fit">Plastic, glass, or anodized</td>
+            </tr>
+            <tr>
+              <th>Stretch-Release Pull-Tabs</th>
+              <td data-label="Est. Cost / Phone">~$0.065</td>
+              <td data-label="Removal Mechanism">14–24 N (400% elongation)</td>
+              <td data-label="85 °C &amp; Off-Axis"><span class="chip-risk">15–30% snap &middot; creeps &gt;70 °C</span></td>
+              <td data-label="Housing Fit">All (fails on tab snap)</td>
+            </tr>
+            <tr>
+              <th>9V Ionic-Liquid Debonding</th>
+              <td data-label="Est. Cost / Phone">~$0.240</td>
+              <td data-label="Removal Mechanism">9V clip + conductive busbars</td>
+              <td data-label="85 °C &amp; Off-Axis"><span class="chip-risk">PFAS / corrosion exposure</span></td>
+              <td data-label="Housing Fit">Conductive metal only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <footer class="closing-note">
+    <footer>
+      <p>
+        <strong>Modeled Mechanics Preview (Pre-NDA):</strong> Results reflect coupled 3D FEA and formal feasibility modeling prior to physical converting trials. A two-page non-confidential overview or mutual NDA with the stocked-film bench assembly notes is available on request.
+      </p>
       <div>
-        <strong>Modeled Mechanics Preview (Pre-NDA):</strong> Validated computationally via coupled 3D FEA and formal feasibility checks; physical converting trials have not yet been run. Stocked-film bench SOP available under mutual NDA.
-      </div>
-      <div>
-        David Mahler &middot; East Sandwich, MA &middot;
+        David Mahler &middot; East Sandwich, MA<br />
         <a href="mailto:david@surplusdocket.com">david@surplusdocket.com</a>
       </div>
     </footer>
@@ -691,460 +766,512 @@
 
   <script>
     (function () {
-      const canvas = document.getElementById('sim-canvas');
-      const ctx = canvas.getContext('2d');
+      const cutCanvas = document.getElementById('cutaway-canvas');
+      const cutCtx = cutCanvas.getContext('2d');
+      const chartCanvas = document.getElementById('chart-canvas');
+      const chartCtx = chartCanvas.getContext('2d');
+
       const btnPlay = document.getElementById('btn-play');
       const btnReset = document.getElementById('btn-reset');
       const scrubSlider = document.getElementById('scrub-slider');
-      const scrubReadout = document.getElementById('scrub-readout');
-      const statusBox = document.getElementById('stage-status');
-      const statusBadge = document.getElementById('status-badge');
-      const statusText = document.getElementById('status-text');
-      const statusRight = document.getElementById('status-right');
-      const kpiForce = document.getElementById('kpi-force');
-      const kpiForceNote = document.getElementById('kpi-force-note');
-      const kpiDrop = document.getElementById('kpi-drop');
+      const travelReadout = document.getElementById('travel-readout');
+
+      const cutawayTitle = document.getElementById('cutaway-title');
+      const envChip = document.getElementById('env-chip');
+      const verdictPill = document.getElementById('verdict-pill');
+      const verdictLabel = document.getElementById('verdict-label');
+      const verdictCaption = document.getElementById('verdict-caption');
+      const liveForceEl = document.getElementById('live-force');
+      const forceMetaEl = document.getElementById('force-meta');
+      const mForce = document.getElementById('m-force');
+      const mForceDesc = document.getElementById('m-force-desc');
+      const mDrop = document.getElementById('m-drop');
 
       const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
       const cellBtns = Array.from(document.querySelectorAll('.cell-btn'));
-
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const SCENARIOS = {
         nominal: {
-          label: 'CleavaCore™ Nominal',
           pass: true,
-          badge: 'PASS',
-          summary: 'Clean internal seam cleavage at 3–5 N steady pull · 0.0 N post-split tack',
+          chip: '0° Pull · 23 °C',
+          verdict: 'Clean Mechanical Release',
+          caption: 'Cleavage travels smoothly along the internal non-tacky seam, leaving 0.0 N residual tack so the cell lifts free without heat or prying.',
           peakPouch: 8.4, steadyPouch: 4.8,
           peakCan: 8.9, steadyCan: 5.1,
           breakLimit: 54.6,
-          driftMm: 0.21,
           snapsAt: null,
-          accent: '#0284c7',
-          clean: '#059669'
+          angleDeg: 0,
+          accent: '#0284c7'
         },
         skew: {
-          label: '25° Crooked Pull',
           pass: true,
-          badge: 'PASS',
-          summary: 'Self-centering geometry holds centerline (0.29 mm max drift) under 25° off-axis pull',
+          chip: '25° Off-Axis Pull · Self-Centering',
+          verdict: 'Self-Centering Release (0.29 mm Drift)',
+          caption: 'Under an abused 25° crooked technician pull, the traveling release front stays centered across the full bond width with zero tab snap.',
           peakPouch: 9.1, steadyPouch: 5.2,
           peakCan: 9.6, steadyCan: 5.5,
           breakLimit: 52.8,
-          driftMm: 0.29,
           snapsAt: null,
-          accent: '#0284c7',
-          clean: '#059669'
+          angleDeg: 25,
+          accent: '#0284c7'
         },
         aged: {
-          label: '85 °C / 85% RH Aged',
           pass: true,
-          badge: 'PASS',
-          summary: 'Post-168h 85 °C / 85% RH conditioning: zero thermal lock-up, smooth mechanical release',
+          chip: 'Post-168 h · 85 °C / 85% RH',
+          verdict: 'Zero Thermal Lock-Up After Aging',
+          caption: 'After 168 hours at 85 °C / 85% RH, the internal seam retains its low-energy release window—preventing the bake lock-up seen in heat-seal films.',
           peakPouch: 9.4, steadyPouch: 5.4,
           peakCan: 9.9, steadyCan: 5.7,
           breakLimit: 54.6,
-          driftMm: 0.23,
           snapsAt: null,
-          accent: '#0284c7',
-          clean: '#059669'
+          angleDeg: 0,
+          accent: '#0284c7'
         },
         stretch: {
-          label: 'Conventional Stretch-Release',
           pass: false,
-          badge: 'SNAP RISK',
-          summary: 'Elastomer stretches 400% at >20 N; off-axis nick or aging snaps tab mid-bond',
-          peakPouch: 23.5, steadyPouch: 19.2,
-          peakCan: 26.8, steadyCan: 21.4,
+          chip: '400% Elastomer Stretch · High Risk',
+          verdict: 'Mid-Bond Tab Snap',
+          caption: 'Conventional stretch-release adhesives require 14–24 N at extreme elongation. An edge nick or slight skew snaps the tab, trapping adhesive under the cell.',
+          peakPouch: 23.5, steadyPouch: 18.8,
+          peakCan: 26.2, steadyCan: 20.6,
           breakLimit: 22.0,
-          driftMm: 1.9,
           snapsAt: 0.56,
-          accent: '#dc2626',
-          clean: '#f59e0b'
+          angleDeg: 8,
+          accent: '#dc2626'
         }
       };
+
+      // Timeline pacing (seconds):
+      // Cleavage travel: 0.0 -> 0.80 of cycle (~5.0s calm glide)
+      // Battery lift-off: 0.80 -> 1.0 of cycle (~1.3s smooth ease-out)
+      // Hold at end: 2.2s, then gentle 0.45s fade reset
+      const CYCLE_SECONDS = 6.3;
+      const HOLD_SECONDS = 2.2;
+      const FADE_SECONDS = 0.45;
 
       let state = {
         mode: 'nominal',
         cell: 'pouch',
-        progress: prefersReducedMotion ? 0.65 : 0.0,
+        phase: prefersReducedMotion ? 0.62 : 0.0,
         playing: !prefersReducedMotion,
-        pauseHold: 0,
+        holdTimer: 0,
+        fadeTimer: 0,
         lastTs: 0
       };
+
+      function smoothstep(t) {
+        const x = Math.max(0, Math.min(1, t));
+        return x * x * (3 - 2 * x);
+      }
 
       function getParams() {
         const s = SCENARIOS[state.mode];
         const peak = state.cell === 'can' ? s.peakCan : s.peakPouch;
         const steady = state.cell === 'can' ? s.steadyCan : s.steadyPouch;
-        const sf = s.breakLimit / peak;
-        return { ...s, peak, steady, sf };
+        return { ...s, peak, steady, sf: s.breakLimit / peak };
+      }
+
+      function decomposePhase(phase, p) {
+        if (!p.pass) {
+          const u = Math.min(1, phase / 0.88);
+          return { u, lift: 0 };
+        }
+        const travelFrac = 0.80;
+        if (phase <= travelFrac) {
+          const raw = phase / travelFrac;
+          const u = raw < 0.12 ? (0.12 * smoothstep(raw / 0.12)) : raw;
+          return { u: Math.min(1, u), lift: 0 };
+        }
+        const lift = smoothstep((phase - travelFrac) / (1 - travelFrac));
+        return { u: 1, lift };
       }
 
       function forceAt(u, p) {
         if (p.snapsAt !== null) {
-          if (u >= p.snapsAt) return 0.0;
-          const ramp = u / p.snapsAt;
-          return p.steady * Math.min(1, u / 0.14) + (p.peak - p.steady) * Math.pow(ramp, 2.2) + Math.sin(u * 26) * 0.45;
+          if (u >= p.snapsAt) return 0;
+          const r = u / p.snapsAt;
+          return p.steady * Math.min(1, u / 0.16) + (p.peak - p.steady) * Math.pow(r, 2.0) + Math.sin(u * 22) * 0.35;
         }
-        if (u <= 0.001) return 0;
-        if (u < 0.06) return p.peak * (u / 0.06);
-        if (u < 0.18) return p.peak - (p.peak - p.steady) * ((u - 0.06) / 0.12);
-        if (u > 0.96) return p.steady * Math.max(0, (1 - u) / 0.04);
-        return p.steady + Math.sin(u * 18) * 0.14;
+        if (u <= 0.002) return 0;
+        if (u < 0.08) return p.peak * smoothstep(u / 0.08);
+        if (u < 0.20) return p.peak - (p.peak - p.steady) * smoothstep((u - 0.08) / 0.12);
+        if (u > 0.94) return p.steady * (1 - smoothstep((u - 0.94) / 0.06));
+        return p.steady + Math.sin(u * 14) * 0.10;
       }
 
-      function syncUI() {
+      function syncChrome() {
         const p = getParams();
         tabBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === state.mode)));
         cellBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cell === state.cell)));
 
-        statusBox.className = 'stage-status ' + (p.pass ? 'pass' : 'fail');
-        statusBadge.textContent = p.badge;
-        statusText.textContent = p.summary;
-        statusRight.textContent = p.pass
-          ? `Safety Factor: ${p.sf.toFixed(1)}× below break`
-          : `Tab snaps at ~${Math.round(p.snapsAt * 65)} mm (trapped adhesive)`;
+        cutawayTitle.textContent = state.cell === 'can'
+          ? 'Clamped Cross-Section · Rigid Steel-Can Cell (25 GPa)'
+          : 'Clamped Cross-Section · Li-Ion Pouch Cell (1.2 GPa)';
+        envChip.textContent = p.chip;
+        envChip.className = 'env-chip' + (p.pass ? '' : ' warn');
 
-        kpiForce.textContent = p.pass ? `${p.steady.toFixed(1)} N` : `${p.peak.toFixed(1)} N (Snap)`;
-        kpiForceNote.textContent = p.pass
-          ? `${p.peak.toFixed(1)} N peak · ${p.breakLimit.toFixed(1)} N break ceiling`
-          : `Exceeds ~22 N elastomer tear threshold`;
-        kpiDrop.textContent = state.cell === 'can' ? '20.8× Margin' : '6.1× Margin';
+        verdictPill.className = 'verdict-pill ' + (p.pass ? 'pass' : 'fail');
+        verdictLabel.textContent = p.verdict;
+        verdictCaption.textContent = p.caption;
 
-        btnPlay.textContent = state.playing ? 'Pause' : (state.progress >= 0.99 ? 'Replay' : 'Simulate Pull');
+        forceMetaEl.innerHTML = p.pass
+          ? `Steady: ${p.steady.toFixed(1)} N<br />Break ceiling: ${p.breakLimit.toFixed(1)} N`
+          : `Peak: ${p.peak.toFixed(1)} N<br />Tear limit: ~${p.breakLimit.toFixed(0)} N`;
+
+        mForce.textContent = p.pass ? `${p.steady.toFixed(1)} N` : `${p.peak.toFixed(1)} N`;
+        mForceDesc.textContent = p.pass
+          ? `${p.sf.toFixed(1)}× safety factor below tab break; 0.0 N post-split re-tack.`
+          : `Exceeds elastomer tear limit (~22 N), snapping mid-bond.`;
+        mDrop.textContent = state.cell === 'can' ? '20.8× Margin' : '6.1× Margin';
+
+        btnPlay.textContent = state.playing ? 'Pause' : (state.phase >= 0.99 ? 'Replay' : 'Play');
       }
 
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
+      function fitCanvas(c) {
+        const r = c.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(320, Math.round(rect.width * dpr));
-        const h = Math.max(240, Math.round(rect.height * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
+        const w = Math.max(260, Math.round(r.width * dpr));
+        const h = Math.max(130, Math.round(r.height * dpr));
+        if (c.width !== w || c.height !== h) {
+          c.width = w;
+          c.height = h;
         }
+        return { W: w / dpr, H: h / dpr, dpr };
       }
 
-      function roundRect(x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h, r);
-      }
+      function drawCutaway(p, u, lift, alpha) {
+        const { W, H, dpr } = fitCanvas(cutCanvas);
+        cutCtx.save();
+        cutCtx.scale(dpr, dpr);
+        cutCtx.clearRect(0, 0, W, H);
+        cutCtx.globalAlpha = alpha;
 
-      function draw() {
-        resizeCanvas();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const W = canvas.width / dpr;
-        const H = canvas.height / dpr;
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, W, H);
-
-        const p = getParams();
-        const u = state.progress;
         const snapped = p.snapsAt !== null && u >= p.snapsAt;
         const effU = snapped ? p.snapsAt : u;
-        const splitDone = !snapped && u >= 0.985;
-        const lift = splitDone ? Math.min(1, (u - 0.985) / 0.015) * 16 : (p.pass ? Math.max(0, (u - 0.85) / 0.15) * 4 : 0);
 
-        // Layout regions: Top 58% = Physical Cutaway, Bottom 42% = Synchronized Force Trace
-        const padX = Math.max(22, W * 0.045);
-        const cutTop = 18;
-        const cutH = H * 0.54;
-        const chartTop = cutTop + cutH + 18;
-        const chartH = H - chartTop - 28;
+        const marginL = Math.max(26, W * 0.055);
+        const rightRoom = Math.max(115, W * 0.22);
+        const tapeX = marginL + 10;
+        const tapeW = Math.max(180, W - marginL - rightRoom - 16);
 
-        // Subtle engineering grid in cutaway
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
-        ctx.lineWidth = 1;
-        for (let gx = padX; gx < W - padX; gx += 32) {
-          ctx.beginPath(); ctx.moveTo(gx, 10); ctx.lineTo(gx, cutTop + cutH); ctx.stroke();
-        }
-
-        // Section label
-        ctx.fillStyle = '#475569';
-        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(
-          state.cell === 'can'
-            ? 'CLAMPED CROSS-SECTION · RIGID STEEL-CAN BATTERY (25 GPa)'
-            : 'CLAMPED CROSS-SECTION · LI-ION POUCH BATTERY (1.2 GPa)',
-          padX,
-          24
-        );
-
-        // Tape geometry coordinates
-        const tapeX = padX + 18;
-        const tapeW = Math.min(W - padX * 2 - 155, W * 0.66);
-        const housingY = cutTop + cutH - 32;
-        const housingH = 26;
-        const tapeH = 32;
+        const housingH = 30;
+        const housingY = H - 54;
+        const tapeH = 38;
         const tapeY = housingY - tapeH;
-        const battH = 54;
-        const battY = tapeY - battH - lift;
+        const seamY = tapeY + tapeH * 0.5;
+        const battH = 68;
+        const liftPx = lift * 30;
+        const battY = tapeY - battH - liftPx;
+
+        cutCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        cutCtx.lineWidth = 1;
+        for (let gx = marginL; gx < W - 20; gx += 36) {
+          cutCtx.beginPath(); cutCtx.moveTo(gx, 16); cutCtx.lineTo(gx, H - 16); cutCtx.stroke();
+        }
 
         // 1. Device Housing (Bottom)
-        const hGrad = ctx.createLinearGradient(0, housingY, 0, housingY + housingH);
-        hGrad.addColorStop(0, '#cbd5e1');
-        hGrad.addColorStop(1, '#94a3b8');
-        ctx.fillStyle = hGrad;
-        roundRect(tapeX - 18, housingY, tapeW + 135, housingH, 6);
-        ctx.fill();
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText('Device Enclosure (Anodized Al / Glass / Polymer)', tapeX - 6, housingY + 17);
+        const hGrad = cutCtx.createLinearGradient(0, housingY, 0, housingY + housingH);
+        hGrad.addColorStop(0, '#e2e8f0');
+        hGrad.addColorStop(1, '#cbd5e1');
+        cutCtx.fillStyle = hGrad;
+        cutCtx.beginPath();
+        cutCtx.roundRect(marginL, housingY, tapeW + 34, housingH, 8);
+        cutCtx.fill();
+        cutCtx.strokeStyle = '#cbd5e1';
+        cutCtx.lineWidth = 1;
+        cutCtx.stroke();
 
-        // 2. Tape Stack (157 µm magnified)
-        const seamY = tapeY + tapeH * 0.5;
-        const frontX = tapeX + tapeW * (1 - effU); // Cleavage travels right -> left as tab pulls right
+        cutCtx.fillStyle = '#475569';
+        cutCtx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        cutCtx.fillText('Device Enclosure (Anodized Al / Glass / Polymer)', marginL + 14, housingY + 19);
+
+        // 2. Tape Stack
+        const frontX = tapeX + tapeW * (1 - effU);
 
         if (p.pass) {
-          // Lower decoupling + housing adhesive (bonded to housing)
-          ctx.fillStyle = '#e0f2fe';
-          ctx.fillRect(tapeX, seamY + 1, tapeW, tapeH * 0.5 - 1);
-          ctx.strokeStyle = '#7dd3fc';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(tapeX, seamY + 1, tapeW, tapeH * 0.5 - 1);
+          cutCtx.fillStyle = '#e0f2fe';
+          cutCtx.fillRect(tapeX, seamY + 1.5, tapeW, tapeH * 0.5 - 1.5);
+          cutCtx.strokeStyle = '#bae6fd';
+          cutCtx.lineWidth = 1;
+          cutCtx.strokeRect(tapeX, seamY + 1.5, tapeW, tapeH * 0.5 - 1.5);
 
-          // Upper cell-side adhesive (lifts with battery!)
-          ctx.fillStyle = '#dbeafe';
-          ctx.fillRect(tapeX, tapeY - lift, tapeW, tapeH * 0.5 - 1);
-          ctx.strokeStyle = '#93c5fd';
-          ctx.strokeRect(tapeX, tapeY - lift, tapeW, tapeH * 0.5 - 1);
+          cutCtx.fillStyle = '#dbeafe';
+          cutCtx.fillRect(tapeX, tapeY - liftPx, tapeW, tapeH * 0.5 - 1.5);
+          cutCtx.strokeStyle = '#bfdbfe';
+          cutCtx.strokeRect(tapeX, tapeY - liftPx, tapeW, tapeH * 0.5 - 1.5);
 
-          // Intact controlled-release seam (left of frontX)
-          if (frontX > tapeX) {
-            ctx.fillStyle = '#0284c7';
-            ctx.fillRect(tapeX, seamY - 1.5, frontX - tapeX, 3);
+          if (frontX > tapeX + 1) {
+            cutCtx.fillStyle = '#0284c7';
+            cutCtx.fillRect(tapeX, seamY - 1.5, frontX - tapeX, 3);
           }
 
-          // Cleaved non-tacky zone (right of frontX)
           if (effU > 0.01) {
-            const cleavedW = tapeX + tapeW - frontX;
-            ctx.fillStyle = 'rgba(5, 150, 105, 0.14)';
-            ctx.fillRect(frontX, seamY - 4 - lift * 0.4, cleavedW, 8 + lift * 0.8);
+            const cw = tapeX + tapeW - frontX;
+            cutCtx.fillStyle = 'rgba(5, 150, 105, 0.11)';
+            cutCtx.fillRect(frontX, seamY - 2 - liftPx, cw, 4 + liftPx);
 
-            // Dashed non-tacky surface indicator
-            ctx.strokeStyle = '#059669';
-            ctx.lineWidth = 1.8;
-            ctx.setLineDash([5, 4]);
-            ctx.beginPath();
-            ctx.moveTo(frontX, seamY + 2);
-            ctx.lineTo(tapeX + tapeW, seamY + 2);
-            ctx.stroke();
-            ctx.setLineDash([]);
+            cutCtx.strokeStyle = '#059669';
+            cutCtx.lineWidth = 1.6;
+            cutCtx.setLineDash([5, 4]);
+            cutCtx.beginPath();
+            cutCtx.moveTo(frontX, seamY + 1.5);
+            cutCtx.lineTo(tapeX + tapeW, seamY + 1.5);
+            cutCtx.stroke();
+            cutCtx.setLineDash([]);
           }
 
-          // Traveling release front + pull tab ribbon exiting right
-          const tabEnd = tapeX + tapeW + 28 + effU * 78;
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 3.2;
-          ctx.beginPath();
-          ctx.moveTo(frontX, seamY);
-          ctx.lineTo(tabEnd, seamY + (state.mode === 'skew' ? 7 : 0));
-          ctx.stroke();
-
-          // Glowing cleavage front node
-          if (effU > 0.01 && effU < 0.99) {
-            ctx.fillStyle = 'rgba(2, 132, 199, 0.22)';
-            ctx.beginPath(); ctx.arc(frontX, seamY, 10, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#0284c7';
-            ctx.beginPath(); ctx.arc(frontX, seamY, 4.5, 0, Math.PI * 2); ctx.fill();
+          const dyExit = p.angleDeg ? Math.tan((p.angleDeg * Math.PI) / 180) * 34 : 0;
+          if (p.angleDeg > 0) {
+            cutCtx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+            cutCtx.lineWidth = 1;
+            cutCtx.setLineDash([3, 3]);
+            cutCtx.beginPath();
+            cutCtx.moveTo(tapeX + tapeW, seamY);
+            cutCtx.lineTo(tapeX + tapeW + 86, seamY);
+            cutCtx.stroke();
+            cutCtx.setLineDash([]);
           }
 
-          // Pull handle + force arrow
-          ctx.fillStyle = '#0284c7';
-          roundRect(tabEnd - 4, seamY - 10 + (state.mode === 'skew' ? 7 : 0), 26, 20, 5);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 10px -apple-system, sans-serif';
-          ctx.fillText('PULL', tabEnd - 1, seamY + 3.5 + (state.mode === 'skew' ? 7 : 0));
+          const maxPullExt = Math.max(46, rightRoom - 56);
+          const tabX = tapeX + tapeW + 18 + effU * (maxPullExt - 18);
+          const tabY = seamY + (dyExit * (0.4 + 0.6 * effU));
 
-          // Clean badge on cleaved region
-          if (effU > 0.25) {
-            ctx.fillStyle = '#065f46';
-            ctx.font = '700 10.5px -apple-system, sans-serif';
-            ctx.fillText('0.0 N non-tacky split', Math.min(frontX + 10, tapeX + tapeW - 115), seamY + 13);
+          cutCtx.strokeStyle = '#0f172a';
+          cutCtx.lineWidth = 2.8;
+          cutCtx.lineCap = 'round';
+          cutCtx.beginPath();
+          cutCtx.moveTo(frontX, seamY);
+          cutCtx.lineTo(tapeX + tapeW + 6, seamY);
+          cutCtx.lineTo(tabX, tabY);
+          cutCtx.stroke();
+
+          if (effU > 0.01 && effU < 0.995) {
+            cutCtx.fillStyle = 'rgba(2, 132, 199, 0.2)';
+            cutCtx.beginPath(); cutCtx.arc(frontX, seamY, 9.5, 0, Math.PI * 2); cutCtx.fill();
+            cutCtx.fillStyle = '#0284c7';
+            cutCtx.beginPath(); cutCtx.arc(frontX, seamY, 4.2, 0, Math.PI * 2); cutCtx.fill();
+          }
+
+          cutCtx.fillStyle = '#0284c7';
+          cutCtx.beginPath();
+          cutCtx.roundRect(tabX - 2, tabY - 10, 44, 20, 999);
+          cutCtx.fill();
+          cutCtx.fillStyle = '#ffffff';
+          cutCtx.font = '700 10px -apple-system, BlinkMacSystemFont, sans-serif';
+          cutCtx.fillText('PULL →', tabX + 5, tabY + 3.5);
+
+          if (lift > 0.25) {
+            cutCtx.save();
+            cutCtx.globalAlpha = alpha * Math.min(1, (lift - 0.25) / 0.45);
+            const midX = tapeX + tapeW * 0.5;
+            const midY = seamY - liftPx * 0.48;
+            cutCtx.fillStyle = '#ecfdf5';
+            cutCtx.strokeStyle = '#a7f3d0';
+            cutCtx.lineWidth = 1;
+            cutCtx.beginPath();
+            cutCtx.roundRect(midX - 96, midY - 11, 192, 22, 999);
+            cutCtx.fill();
+            cutCtx.stroke();
+            cutCtx.fillStyle = '#065f46';
+            cutCtx.font = '650 11px -apple-system, BlinkMacSystemFont, sans-serif';
+            cutCtx.textAlign = 'center';
+            cutCtx.fillText('0.0 N non-tacky split · Cell free', midX, midY + 4);
+            cutCtx.restore();
           }
         } else {
-          // Conventional Stretch-Release comparison
-          const stretchPx = effU * 88;
-          const remainingW = Math.max(tapeW * 0.35, tapeW * (1 - effU * 0.55));
-          ctx.fillStyle = snapped ? '#fecaca' : '#fde68a';
-          ctx.fillRect(tapeX, tapeY + 4, remainingW, tapeH - 8);
-          ctx.strokeStyle = snapped ? '#dc2626' : '#d97706';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(tapeX, tapeY + 4, remainingW, tapeH - 8);
+          const remainingW = Math.max(tapeW * 0.36, tapeW * (1 - effU * 0.54));
+          const shudder = !snapped && effU > 0.3 ? Math.sin(effU * 90) * 1.4 : 0;
 
-          // Stretched thinning neck
+          cutCtx.fillStyle = snapped ? '#fee2e2' : '#fef3c7';
+          cutCtx.fillRect(tapeX, tapeY + 5, remainingW, tapeH - 10);
+          cutCtx.strokeStyle = snapped ? '#dc2626' : '#d97706';
+          cutCtx.lineWidth = 1.4;
+          cutCtx.strokeRect(tapeX, tapeY + 5, remainingW, tapeH - 10);
+
           const neckStart = tapeX + remainingW;
-          const neckEnd = tapeX + tapeW + 24 + stretchPx;
+          const maxPullExt = Math.max(46, rightRoom - 56);
+          const tabX = tapeX + tapeW + 16 + effU * (maxPullExt - 16);
+
           if (!snapped) {
-            ctx.fillStyle = '#f59e0b';
-            ctx.beginPath();
-            ctx.moveTo(neckStart, tapeY + 7);
-            ctx.lineTo(neckEnd, seamY - 2.5);
-            ctx.lineTo(neckEnd, seamY + 2.5);
-            ctx.lineTo(neckStart, tapeY + tapeH - 7);
-            ctx.closePath();
-            ctx.fill();
+            cutCtx.fillStyle = '#f59e0b';
+            cutCtx.beginPath();
+            cutCtx.moveTo(neckStart, tapeY + 8);
+            cutCtx.lineTo(tabX, seamY - 2.5 + shudder);
+            cutCtx.lineTo(tabX, seamY + 2.5 + shudder);
+            cutCtx.lineTo(neckStart, tapeY + tapeH - 8);
+            cutCtx.closePath();
+            cutCtx.fill();
 
-            ctx.fillStyle = '#dc2626';
-            roundRect(neckEnd - 4, seamY - 10, 26, 20, 5);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '700 10px -apple-system, sans-serif';
-            ctx.fillText('PULL', neckEnd - 1, seamY + 3.5);
+            cutCtx.fillStyle = '#dc2626';
+            cutCtx.beginPath();
+            cutCtx.roundRect(tabX - 2, seamY - 10 + shudder, 44, 20, 999);
+            cutCtx.fill();
+            cutCtx.fillStyle = '#ffffff';
+            cutCtx.font = '700 10px -apple-system, BlinkMacSystemFont, sans-serif';
+            cutCtx.fillText('PULL →', tabX + 5, seamY + 3.5 + shudder);
           } else {
-            // Snapped jagged ends
-            ctx.strokeStyle = '#dc2626';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(neckStart, tapeY + 6);
-            ctx.lineTo(neckStart + 8, seamY - 2);
-            ctx.lineTo(neckStart + 3, seamY + 4);
-            ctx.lineTo(neckStart + 9, tapeY + tapeH - 6);
-            ctx.stroke();
+            cutCtx.strokeStyle = '#dc2626';
+            cutCtx.lineWidth = 2.2;
+            cutCtx.beginPath();
+            cutCtx.moveTo(neckStart, tapeY + 6);
+            cutCtx.lineTo(neckStart + 8, seamY - 3);
+            cutCtx.lineTo(neckStart + 3, seamY + 4);
+            cutCtx.lineTo(neckStart + 9, tapeY + tapeH - 6);
+            cutCtx.stroke();
 
-            ctx.fillStyle = '#991b1b';
-            ctx.font = '700 11.5px -apple-system, sans-serif';
-            ctx.fillText('TAB SNAPPED — Adhesive trapped under battery', neckStart + 18, seamY + 4);
+            cutCtx.fillStyle = '#fef2f2';
+            cutCtx.strokeStyle = '#fecaca';
+            cutCtx.lineWidth = 1;
+            cutCtx.beginPath();
+            cutCtx.roundRect(neckStart + 18, seamY - 11, 185, 22, 999);
+            cutCtx.fill();
+            cutCtx.stroke();
+            cutCtx.fillStyle = '#991b1b';
+            cutCtx.font = '650 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+            cutCtx.fillText('Tab snapped · Adhesive trapped', neckStart + 29, seamY + 3.5);
           }
         }
 
-        // 3. Battery Cell (Top)
-        const bGrad = ctx.createLinearGradient(0, battY, 0, battY + battH);
+        // 3. Soft lift shadow beneath battery
+        if (liftPx > 1) {
+          cutCtx.fillStyle = `rgba(15, 23, 42, ${0.08 * (1 - lift * 0.45)})`;
+          cutCtx.beginPath();
+          cutCtx.ellipse(tapeX + tapeW * 0.5, tapeY + 1, tapeW * 0.48, 3 + lift * 2, 0, 0, Math.PI * 2);
+          cutCtx.fill();
+        }
+
+        // 4. Battery Cell (Top)
+        const bGrad = cutCtx.createLinearGradient(0, battY, 0, battY + battH);
         if (state.cell === 'can') {
-          bGrad.addColorStop(0, '#475569');
-          bGrad.addColorStop(0.5, '#334155');
+          bGrad.addColorStop(0, '#64748b');
+          bGrad.addColorStop(0.45, '#334155');
           bGrad.addColorStop(1, '#1e293b');
         } else {
           bGrad.addColorStop(0, '#334155');
           bGrad.addColorStop(1, '#0f172a');
         }
-        ctx.fillStyle = bGrad;
-        roundRect(tapeX - 6, battY, tapeW + 12, battH, 9);
-        ctx.fill();
-        ctx.strokeStyle = state.cell === 'can' ? '#94a3b8' : '#475569';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
+        cutCtx.fillStyle = bGrad;
+        cutCtx.beginPath();
+        cutCtx.roundRect(tapeX - 4, battY, tapeW + 8, battH, 11);
+        cutCtx.fill();
 
-        // Battery label
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(
-          state.cell === 'can' ? 'Rigid Steel-Can Li-Ion Battery (52 g)' : 'Li-Ion Pouch Battery (52 g)',
-          tapeX + 12,
-          battY + 24
+        cutCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        cutCtx.lineWidth = 1;
+        cutCtx.beginPath();
+        cutCtx.roundRect(tapeX - 3.5, battY + 0.5, tapeW + 7, battH - 1, 10.5);
+        cutCtx.stroke();
+
+        cutCtx.fillStyle = '#f8fafc';
+        cutCtx.font = '700 13.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        cutCtx.fillText(
+          state.cell === 'can' ? 'Rigid Steel-Can Li-Ion Cell (52 g)' : 'Li-Ion Pouch Battery (52 g)',
+          tapeX + 16,
+          battY + 29
         );
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(
-          splitDone
-            ? 'Released cleanly — lifts out with zero heat, solvent, or prying'
-            : (snapped ? 'Locked to enclosure — requires thermal/solvent rework' : 'Clamped flat · 157 µm total bondline'),
-          tapeX + 12,
-          battY + 41
+        cutCtx.fillStyle = '#94a3b8';
+        cutCtx.font = '500 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        cutCtx.fillText(
+          lift > 0.6
+            ? 'Released cleanly — lifts free with zero heat or solvent'
+            : (snapped ? 'Bonded to enclosure — requires thermal/solvent rework' : '157 µm total bondline · 1,000G drop-shock rated'),
+          tapeX + 16,
+          battY + 49
         );
 
-        // 4. Synchronized Live Pull-Force Chart (Bottom)
-        const cX = padX + 38;
-        const cW = W - padX * 2 - 48;
-        const cY = chartTop + 18;
-        const cH = Math.max(76, chartH - 18);
-        const yMax = p.pass ? 30 : 32;
+        cutCtx.fillStyle = '#94a3b8';
+        cutCtx.font = '500 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        cutCtx.fillText('Stack thickness magnified for visibility (157 µm nominal)', marginL, H - 14);
 
-        ctx.fillStyle = '#475569';
-        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText('SYNCHRONIZED 0° EXTRACTION FORCE PROFILE [N]', cX, chartTop + 8);
+        cutCtx.restore();
+      }
 
-        // Chart frame + horizontal grid
-        ctx.fillStyle = '#ffffff';
-        roundRect(cX, cY, cW, cH, 8);
-        ctx.fill();
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1;
-        ctx.stroke();
+      function drawChart(p, u, alpha) {
+        const { W, H, dpr } = fitCanvas(chartCanvas);
+        chartCtx.save();
+        chartCtx.scale(dpr, dpr);
+        chartCtx.clearRect(0, 0, W, H);
+        chartCtx.globalAlpha = alpha;
+
+        const padL = 36, padR = 16, padT = 16, padB = 24;
+        const cW = W - padL - padR;
+        const cH = H - padT - padB;
+        const yMax = 30;
 
         [0, 10, 20, 30].forEach(val => {
-          const gy = cY + cH - (val / yMax) * cH;
-          ctx.strokeStyle = 'rgba(226, 232, 240, 0.8)';
-          ctx.beginPath(); ctx.moveTo(cX, gy); ctx.lineTo(cX + cW, gy); ctx.stroke();
-          ctx.fillStyle = '#64748b';
-          ctx.font = '600 10px -apple-system, sans-serif';
-          ctx.fillText(val + ' N', cX - 30, gy + 3.5);
+          const gy = padT + cH - (val / yMax) * cH;
+          chartCtx.strokeStyle = '#f1f5f9';
+          chartCtx.lineWidth = 1;
+          chartCtx.beginPath(); chartCtx.moveTo(padL, gy); chartCtx.lineTo(padL + cW, gy); chartCtx.stroke();
+          chartCtx.fillStyle = '#94a3b8';
+          chartCtx.font = '600 9.5px -apple-system, sans-serif';
+          chartCtx.fillText(val + ' N', 6, gy + 3);
         });
 
-        // Comfort / Break threshold reference line
         const refVal = p.pass ? 15 : 22;
-        const refY = cY + cH - (refVal / yMax) * cH;
-        ctx.strokeStyle = p.pass ? 'rgba(5, 150, 105, 0.45)' : 'rgba(220, 38, 38, 0.6)';
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(cX, refY); ctx.lineTo(cX + cW, refY); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = p.pass ? '#059669' : '#dc2626';
-        ctx.font = '600 10px -apple-system, sans-serif';
-        ctx.fillText(
-          p.pass ? 'Easy finger-pull target (≤15 N) · Tab break at 54.6 N' : 'Elastomer tab snap threshold (~22 N)',
-          cX + 10,
-          refY - 5
-        );
+        const refY = padT + cH - (refVal / yMax) * cH;
+        chartCtx.strokeStyle = p.pass ? 'rgba(5, 150, 105, 0.35)' : 'rgba(220, 38, 38, 0.5)';
+        chartCtx.setLineDash([4, 4]);
+        chartCtx.beginPath(); chartCtx.moveTo(padL, refY); chartCtx.lineTo(padL + cW, refY); chartCtx.stroke();
+        chartCtx.setLineDash([]);
+        chartCtx.fillStyle = p.pass ? '#059669' : '#dc2626';
+        chartCtx.font = '600 9.5px -apple-system, sans-serif';
+        chartCtx.fillText(p.pass ? '15 N comfort target' : '~22 N snap threshold', padL + 6, refY - 5);
 
-        // Faint full trajectory preview
-        ctx.strokeStyle = p.pass ? 'rgba(2, 132, 199, 0.22)' : 'rgba(220, 38, 38, 0.22)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
+        chartCtx.strokeStyle = p.pass ? 'rgba(2, 132, 199, 0.16)' : 'rgba(220, 38, 38, 0.16)';
+        chartCtx.lineWidth = 2;
+        chartCtx.beginPath();
         for (let i = 0; i <= 100; i++) {
           const t = i / 100;
-          const fx = cX + t * cW;
-          const fy = cY + cH - Math.min(1, forceAt(t, p) / yMax) * cH;
-          if (i === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
+          const x = padL + t * cW;
+          const y = padT + cH - Math.min(1, forceAt(t, p) / yMax) * cH;
+          if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
         }
-        ctx.stroke();
+        chartCtx.stroke();
 
-        // Active traced curve up to u
         const steps = Math.max(1, Math.round(u * 100));
-        ctx.strokeStyle = p.accent;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
+        chartCtx.beginPath();
         for (let i = 0; i <= steps; i++) {
           const t = i / 100;
-          const fx = cX + t * cW;
-          const fy = cY + cH - Math.min(1, forceAt(t, p) / yMax) * cH;
-          if (i === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
+          const x = padL + t * cW;
+          const y = padT + cH - Math.min(1, forceAt(t, p) / yMax) * cH;
+          if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
         }
-        ctx.stroke();
+        chartCtx.strokeStyle = p.accent;
+        chartCtx.lineWidth = 2.6;
+        chartCtx.stroke();
 
-        // Live cursor dot & live N pill
         const curF = forceAt(u, p);
-        const dotX = cX + u * cW;
-        const dotY = cY + cH - Math.min(1, curF / yMax) * cH;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(dotX, dotY, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = p.accent;
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
+        const dx = padL + u * cW;
+        const dy = padT + cH - Math.min(1, curF / yMax) * cH;
+        chartCtx.fillStyle = '#ffffff';
+        chartCtx.beginPath(); chartCtx.arc(dx, dy, 5, 0, Math.PI * 2); chartCtx.fill();
+        chartCtx.strokeStyle = p.accent;
+        chartCtx.lineWidth = 2.4;
+        chartCtx.stroke();
 
-        const pillLabel = snapped ? 'SNAP (0 N)' : `${curF.toFixed(1)} N`;
-        const pillX = Math.min(Math.max(cX + 8, dotX - 28), cX + cW - 76);
-        const pillY = Math.max(cY + 6, dotY - 28);
-        ctx.fillStyle = p.accent;
-        roundRect(pillX, pillY, 66, 20, 999);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 10.5px -apple-system, sans-serif';
-        ctx.fillText(pillLabel, pillX + 10, pillY + 13.5);
+        chartCtx.fillStyle = '#94a3b8';
+        chartCtx.font = '600 9.5px -apple-system, sans-serif';
+        chartCtx.fillText('0 mm', padL, H - 7);
+        chartCtx.fillText('65 mm', padL + cW - 30, H - 7);
 
-        // X-axis captions
-        ctx.fillStyle = '#64748b';
-        ctx.font = '600 10px -apple-system, sans-serif';
-        ctx.fillText('0 mm (Entry)', cX, cY + cH + 15);
-        ctx.fillText('65 mm (Battery Free)', cX + cW - 102, cY + cH + 15);
+        chartCtx.restore();
+      }
 
-        ctx.restore();
+      function render() {
+        const p = getParams();
+        const { u, lift } = decomposePhase(state.phase, p);
+        const alpha = state.fadeTimer > 0 ? Math.max(0.15, 1 - (state.fadeTimer / FADE_SECONDS)) : 1;
 
-        scrubSlider.value = (u * 100).toFixed(1);
-        scrubReadout.textContent = `${(u * 65).toFixed(1)} / 65 mm`;
+        drawCutaway(p, u, lift, alpha);
+        drawChart(p, u, alpha);
+
+        const snapped = p.snapsAt !== null && u >= p.snapsAt;
+        const curF = forceAt(u, p);
+        liveForceEl.textContent = snapped ? 'SNAP' : `${curF.toFixed(1)} N`;
+        liveForceEl.style.color = snapped ? '#dc2626' : '#0f172a';
+        scrubSlider.value = (state.phase * 100).toFixed(2);
+        travelReadout.textContent = `${(u * 65).toFixed(1)} / 65 mm`;
       }
 
       function tick(ts) {
@@ -1153,72 +1280,83 @@
         state.lastTs = ts;
 
         if (state.playing) {
-          if (state.pauseHold > 0) {
-            state.pauseHold -= dt;
-            if (state.pauseHold <= 0) state.progress = 0;
+          if (state.fadeTimer > 0) {
+            state.fadeTimer += dt;
+            if (state.fadeTimer >= FADE_SECONDS) {
+              state.fadeTimer = 0;
+              state.phase = 0;
+            }
+          } else if (state.holdTimer > 0) {
+            state.holdTimer -= dt;
+            if (state.holdTimer <= 0) {
+              state.fadeTimer = 0.001;
+            }
           } else {
-            state.progress += dt * 0.24; // ~4.2s smooth pull cycle
-            if (state.progress >= 1) {
-              state.progress = 1;
-              state.pauseHold = 1.6; // brief hold at release before looping
+            state.phase += dt / CYCLE_SECONDS;
+            if (state.phase >= 1) {
+              state.phase = 1;
+              state.holdTimer = HOLD_SECONDS;
             }
           }
-          draw();
+          render();
         }
         requestAnimationFrame(tick);
       }
 
-      // Interactions
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           state.mode = btn.dataset.mode;
-          state.progress = prefersReducedMotion ? 0.65 : 0;
-          state.pauseHold = 0;
+          state.phase = prefersReducedMotion ? 0.62 : 0;
+          state.holdTimer = 0;
+          state.fadeTimer = 0;
           state.playing = !prefersReducedMotion;
-          syncUI();
-          draw();
+          syncChrome();
+          render();
         });
       });
 
       cellBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           state.cell = btn.dataset.cell;
-          syncUI();
-          draw();
+          syncChrome();
+          render();
         });
       });
 
       btnPlay.addEventListener('click', () => {
-        if (state.progress >= 0.99 && !state.playing) {
-          state.progress = 0;
-          state.pauseHold = 0;
+        if (state.phase >= 0.99 && !state.playing) {
+          state.phase = 0;
+          state.holdTimer = 0;
+          state.fadeTimer = 0;
           state.playing = true;
         } else {
           state.playing = !state.playing;
         }
-        syncUI();
+        syncChrome();
       });
 
       btnReset.addEventListener('click', () => {
-        state.progress = 0;
-        state.pauseHold = 0;
+        state.phase = 0;
+        state.holdTimer = 0;
+        state.fadeTimer = 0;
         state.playing = false;
-        syncUI();
-        draw();
+        syncChrome();
+        render();
       });
 
       scrubSlider.addEventListener('input', () => {
         state.playing = false;
-        state.pauseHold = 0;
-        state.progress = parseFloat(scrubSlider.value) / 100;
-        syncUI();
-        draw();
+        state.holdTimer = 0;
+        state.fadeTimer = 0;
+        state.phase = parseFloat(scrubSlider.value) / 100;
+        syncChrome();
+        render();
       });
 
-      window.addEventListener('resize', draw);
+      window.addEventListener('resize', render);
 
-      syncUI();
-      draw();
+      syncChrome();
+      render();
       requestAnimationFrame(tick);
     })();
   </script>
