@@ -961,8 +961,8 @@
         const tapeY = housingY - tapeH;
         const seamY = tapeY + tapeH * 0.5;
         const battH = 68;
-        const liftPx = lift * 30;
-        const battY = tapeY - battH - liftPx;
+        const liftDist = lift * 30;
+        const battY = tapeY - battH - liftDist;
 
         cutCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
         cutCtx.lineWidth = 1;
@@ -996,10 +996,11 @@
           cutCtx.lineWidth = 1;
           cutCtx.strokeRect(tapeX, seamY + 1.5, tapeW, tapeH * 0.5 - 1.5);
 
+          // Upper cell-side layer (lifts smoothly with battery)
           cutCtx.fillStyle = '#dbeafe';
-          cutCtx.fillRect(tapeX, tapeY - liftPx, tapeW, tapeH * 0.5 - 1.5);
+          cutCtx.fillRect(tapeX, tapeY - liftDist, tapeW, tapeH * 0.5 - 1.5);
           cutCtx.strokeStyle = '#bfdbfe';
-          cutCtx.strokeRect(tapeX, tapeY - liftPx, tapeW, tapeH * 0.5 - 1.5);
+          cutCtx.strokeRect(tapeX, tapeY - liftDist, tapeW, tapeH * 0.5 - 1.5);
 
           if (frontX > tapeX + 1) {
             cutCtx.fillStyle = '#0284c7';
@@ -1009,7 +1010,7 @@
           if (effU > 0.01) {
             const cw = tapeX + tapeW - frontX;
             cutCtx.fillStyle = 'rgba(5, 150, 105, 0.11)';
-            cutCtx.fillRect(frontX, seamY - 2 - liftPx, cw, 4 + liftPx);
+            cutCtx.fillRect(frontX, seamY - 2 - liftDist, cw, 4 + liftDist);
 
             cutCtx.strokeStyle = '#059669';
             cutCtx.lineWidth = 1.6;
@@ -1065,7 +1066,7 @@
             cutCtx.save();
             cutCtx.globalAlpha = alpha * Math.min(1, (lift - 0.25) / 0.45);
             const midX = tapeX + tapeW * 0.5;
-            const midY = seamY - liftPx * 0.48;
+            const midY = seamY - liftDist * 0.48;
             cutCtx.fillStyle = '#ecfdf5';
             cutCtx.strokeStyle = '#a7f3d0';
             cutCtx.lineWidth = 1;
@@ -1134,7 +1135,7 @@
         }
 
         // 3. Soft lift shadow beneath battery
-        if (liftPx > 1) {
+        if (liftDist > 1) {
           cutCtx.fillStyle = `rgba(15, 23, 42, ${0.08 * (1 - lift * 0.45)})`;
           cutCtx.beginPath();
           cutCtx.ellipse(tapeX + tapeW * 0.5, tapeY + 1, tapeW * 0.48, 3 + lift * 2, 0, 0, Math.PI * 2);
