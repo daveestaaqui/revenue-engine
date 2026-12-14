@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#f5f8fa" />
+  <meta name="description" content="SkewSeal conceptual multiphysics visualization for direct-to-chip liquid cooling." />
+  <title>SkewSeal™ | Multiphysics Architecture Preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f5f8fa;
+      --card: #ffffff;
+      --ink: #102235;
+      --muted: #617487;
+      --subtle: #8495a4;
+      --line: #dae5ec;
+      --line-strong: #c8d7e1;
+      --blue: #087bb8;
+      --blue-light: #dff2fc;
+      --blue-deep: #07577f;
+      --green: #087d62;
+      --green-light: #e5f5ef;
+      --amber: #a05b21;
+      --amber-light: #fff3e6;
+      --red: #b74c4c;
+      --red-light: #fff0ef;
+      --shadow: 0 12px 36px rgba(27, 58, 82, 0.055);
+      --shadow-soft: 0 4px 16px rgba(27, 58, 82, 0.045);
+      --radius: 18px;
+      --radius-small: 11px;
+      --tabular: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      font-kerning: normal;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(8, 123, 184, 0.23);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1480px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(218, 229, 236, 0.88);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 39px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #0c8bc9, #07577f);
+      box-shadow: 0 5px 13px rgba(8, 123, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      width: 23px;
+      height: 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      transform: skewY(-25deg);
+    }
+
+    .brand-mark::before {
+      top: 12px;
+    }
+
+    .brand-mark::after {
+      top: 22px;
+      width: 17px;
+      opacity: 0.78;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 760;
+      letter-spacing: -0.7px;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    .brand-caption {
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    .filing-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      text-align: right;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(8, 125, 98, 0.1);
+    }
+
+    .primary-button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 750;
+      transition: background 160ms ease, transform 160ms ease;
+      white-space: nowrap;
+    }
+
+    .primary-button:hover {
+      background: #066a9e;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 305px;
+      align-items: center;
+      gap: 40px;
+      padding: 48px 0 30px;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(33px, 4.3vw, 55px);
+      font-weight: 780;
+      letter-spacing: -2.7px;
+      line-height: 1.08;
+    }
+
+    h1 .accent {
+      color: var(--blue);
+    }
+
+    .hero-copy {
+      max-width: 810px;
+      margin: 18px 0 0;
+      color: #53697c;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .hero-copy strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-callout {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .callout-label {
+      color: var(--subtle);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .callout-title {
+      margin-top: 8px;
+      font-size: 17px;
+      font-weight: 760;
+      letter-spacing: -0.4px;
+    }
+
+    .callout-copy {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .callout-foot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .control-panel {
+      margin: 0 0 20px;
+      padding: 19px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .control-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .control-heading h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+    }
+
+    .control-hint {
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .architecture-button {
+      min-height: 76px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 150ms ease, background 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    .architecture-button:hover {
+      border-color: #a7cddd;
+      background: #f9fcfe;
+    }
+
+    .architecture-button[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: #eff8fd;
+      box-shadow: inset 0 0 0 1px rgba(8, 123, 184, 0.13);
+    }
+
+    .architecture-index {
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      color: var(--muted);
+      font-family: var(--tabular);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .architecture-button[aria-pressed="true"] .architecture-index {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .architecture-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .architecture-detail {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .scenario-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scenario-button {
+      min-height: 35px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #53697c;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 150ms ease;
+    }
+
+    .scenario-button:hover {
+      border-color: #a7cddd;
+      color: var(--blue);
+    }
+
+    .scenario-button[aria-pressed="true"] {
+      border-color: #9acde5;
+      background: var(--blue-light);
+      color: var(--blue-deep);
+    }
+
+    .workspace-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 15px;
+    }
+
+    .live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(8, 125, 98, 0.1);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .secondary-button {
+      min-height: 35px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: #435a6e;
+      font-size: 11px;
+      font-weight: 750;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .secondary-button:hover {
+      border-color: #a7cddd;
+      background: #f8fcfe;
+    }
+
+    .secondary-button[aria-pressed="true"] {
+      border-color: #9acde5;
+      background: var(--blue-light);
+      color: var(--blue-deep);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(390px, 0.88fr);
+      align-items: start;
+      gap: 17px;
+    }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 21px 13px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 780;
+      letter-spacing: -0.25px;
+    }
+
+    .card-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .micro-tag {
+      flex: 0 0 auto;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.065em;
+      text-transform: uppercase;
+    }
+
+    .scene-wrap {
+      position: relative;
+      margin: 0 15px;
+      overflow: hidden;
+      border: 1px solid #dce8ee;
+      border-radius: 13px;
+      background: #f1f7fa;
+    }
+
+    #scene {
+      display: block;
+      width: 100%;
+      height: 388px;
+    }
+
+    .scene-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .scene-chip {
+      padding: 5px 8px;
+      border: 1px solid rgba(206, 221, 231, 0.9);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.91);
+      color: #52697b;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .scene-chip.accent {
+      border-color: #a9d4e7;
+      color: var(--blue-deep);
+    }
+
+    .scene-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      padding: 13px 20px 15px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 9px;
+      border-radius: 3px;
+    }
+
+    .result-card {
+      margin: 0 15px 16px;
+      padding: 15px 16px;
+      border: 1px solid #d4e9f3;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #f0f9fd, #f9fcfe);
+    }
+
+    .result-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-deep);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-copy {
+      margin-top: 7px;
+      color: #40586b;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .telemetry-body {
+      padding: 0 19px 19px;
+    }
+
+    .hero-metric {
+      padding: 17px 17px 15px;
+      border: 1px solid #d8eaf2;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f4fbfe, #ffffff 75%);
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+    }
+
+    .metric-main-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .metric-main {
+      color: var(--ink);
+      font-family: var(--tabular);
+      font-size: clamp(37px, 4vw, 48px);
+      font-weight: 780;
+      letter-spacing: -3px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-unit {
+      margin-left: 5px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.5px;
+    }
+
+    .saved-pill {
+      margin-bottom: 5px;
+      padding: 6px 9px;
+      border: 1px solid #bfe4d7;
+      border-radius: 8px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .saved-pill.neutral {
+      border-color: var(--line);
+      background: #f4f7f9;
+      color: var(--muted);
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .plot-section {
+      margin-top: 18px;
+    }
+
+    .plot-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .plot-heading h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .plot-heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .plot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .plot-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .plot-line {
+      width: 15px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue);
+    }
+
+    .plot-line.baseline {
+      background: #97a6b2;
+      background-image: linear-gradient(90deg, #97a6b2 55%, transparent 55%);
+      background-size: 5px 2px;
+    }
+
+    .plot-wrap {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      overflow: hidden;
+      border: 1px solid #e2ebf0;
+      border-radius: 11px;
+      background: #fcfdfe;
+    }
+
+    #plot {
+      display: block;
+      width: 100%;
+      height: 235px;
+      touch-action: pan-y;
+    }
+
+    .plot-tooltip {
+      position: absolute;
+      z-index: 3;
+      display: none;
+      min-width: 115px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: var(--shadow-soft);
+      color: var(--ink);
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    .plot-tooltip strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 10px;
+    }
+
+    .plot-tooltip span {
+      display: block;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .zone-readout {
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .zone-readout strong {
+      color: var(--ink);
+      font-family: var(--tabular);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .kpi {
+      min-height: 91px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.055em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-family: var(--tabular);
+      font-size: 20px;
+      font-weight: 780;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.compact {
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: -0.2px;
+    }
+
+    .kpi-note {
+      margin-top: 5px;
+      color: var(--subtle);
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .bottom-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 17px 0 28px;
+      padding: 15px 19px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .playback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-button {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: #41596d;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .control-button.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .control-button:hover {
+      border-color: #a7cddd;
+    }
+
+    .flow-control {
+      width: min(410px, 48%);
+      display: grid;
+      grid-template-columns: auto minmax(90px, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flow-control label {
+      color: #435a6e;
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .flow-control output {
+      min-width: 66px;
+      color: var(--blue-deep);
+      font-family: var(--tabular);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 5px;
+      margin: 0;
+      border-radius: 99px;
+      background: #dce8ee;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .epistemic {
+      margin: 0 0 17px;
+      padding: 15px 17px;
+      border: 1px solid #eadcc9;
+      border-radius: 12px;
+      background: #fffaf4;
+    }
+
+    .epistemic-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+    }
+
+    .epistemic p {
+      margin: 7px 0 0;
+      color: #705c49;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 19px 0 27px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer a {
+      color: var(--blue-deep);
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 270px;
+        gap: 24px;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      }
+
+      .architecture-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .shell {
+        width: min(100% - 30px, 720px);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 19px;
+        padding-top: 35px;
+      }
+
+      .hero-callout {
+        max-width: none;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .telemetry-body {
+        padding-bottom: 17px;
+      }
+
+      .bottom-controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .flow-control {
+        width: 100%;
+      }
+
+      #scene {
+        height: 355px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .shell {
+        width: calc(100% - 24px);
+      }
+
+      .nav {
+        min-height: 68px;
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .brand-caption {
+        max-width: 150px;
+        font-size: 9px;
+      }
+
+      .filing-status {
+        display: none;
+      }
+
+      .primary-button {
+        min-height: 36px;
+        padding: 0 9px;
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 30px 0 23px;
+      }
+
+      h1 {
+        font-size: clamp(32px, 9.2vw, 43px);
+        letter-spacing: -1.8px;
+      }
+
+      .hero-copy {
+        font-size: 13px;
+      }
+
+      .control-panel {
+        padding: 15px 13px;
+        border-radius: 14px;
+      }
+
+      .control-heading {
+        align-items: flex-start;
+      }
+
+      .control-hint {
+        max-width: 130px;
+        text-align: right;
+      }
+
+      .architecture-grid {
+        gap: 7px;
+      }
+
+      .architecture-button {
+        min-height: 93px;
+        gap: 7px;
+        padding: 9px 8px;
+      }
+
+      .architecture-name {
+        font-size: 10px;
+      }
+
+      .architecture-detail {
+        font-size: 9px;
+      }
+
+      .architecture-index {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+        font-size: 9px;
+      }
+
+      .scenario-button {
+        min-height: 33px;
+        padding: 0 9px;
+        font-size: 10px;
+      }
+
+      .workspace-tools {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .tool-actions {
+        width: 100%;
+      }
+
+      .card-header {
+        padding: 16px 15px 12px;
+      }
+
+      #scene {
+        height: 315px;
+      }
+
+      .scene-wrap {
+        margin: 0 9px;
+      }
+
+      .scene-legend {
+        gap: 9px;
+        padding: 11px 12px 13px;
+      }
+
+      .result-card {
+        margin: 0 9px 11px;
+      }
+
+      .telemetry-body {
+        padding: 0 12px 13px;
+      }
+
+      .metric-main {
+        font-size: 39px;
+      }
+
+      .saved-pill {
+        padding: 5px 7px;
+        font-size: 9px;
+      }
+
+      .plot-wrap,
+      #plot {
+        height: 225px;
+      }
+
+      .plot-heading {
+        flex-direction: column;
+      }
+
+      .plot-legend {
+        justify-content: flex-start;
+      }
+
+      .kpi {
+        min-height: 89px;
+        padding: 10px;
+      }
+
+      .kpi-value {
+        font-size: 18px;
+      }
+
+      .bottom-controls {
+        padding: 13px;
+      }
+
+      .playback-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .control-button {
+        padding: 0 8px;
+        font-size: 10px;
+      }
+
+      .flow-control {
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+      }
+
+      .flow-control input {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .flow-control output {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .footer-right {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <div class="brand" aria-label="SkewSeal">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-name">SkewSeal<span>™</span></div>
+          <div class="brand-caption">Multiphysics Architecture Preview</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="filing-status">
+          <span class="status-dot"></span>
+          <span>U.S. Provisional Filing Ready · Modeled Physics Preview</span>
+        </div>
+        <a class="primary-button" href="mailto:david@surplusdocket.com?subject=SkewSeal%20NDA%20%26%20Evaluation%20Kit">
+          Request NDA &amp; Evaluation Kit
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Direct-to-chip cooling · Flow management</div>
+        <h1>Stop wasting <span class="accent">34%</span> of cold-plate flow over fin tips.</h1>
+        <p class="hero-copy">
+          SkewSeal™ is a proposed drop-in cartridge architecture for
+          <strong>1,200W–2,000W AI GPU and ASIC cold plates</strong>.
+          Its intended value proposition combines copper-base consolidation,
+          thermally segmented compliance designed for 10,000-cycle operation,
+          and zero-valve vertical blade grit isolation through a sealed
+          0°/90° pocket.
+        </p>
+      </div>
+
+      <aside class="hero-callout">
+        <div class="callout-label">Evaluation status</div>
+        <div class="callout-title">Computational Model</div>
+        <div class="callout-copy">
+          Partner TTV validation invited. Explore the architectural response
+          across flow, chiplet loading, and blade orientation.
+        </div>
+        <div class="callout-foot">
+          <span class="status-dot"></span>
+          Evaluation pathway open
+        </div>
+      </aside>
+    </section>
+
+    <section class="control-panel" aria-labelledby="architecture-heading">
+      <div class="control-heading">
+        <h2 id="architecture-heading">01 · Select sealing architecture</h2>
+        <span class="control-hint">Four configurations · Live comparison</span>
+      </div>
+
+      <div class="architecture-grid" id="architectureGroup" role="group" aria-label="Architecture switcher">
+        <button class="architecture-button" data-mode="0" aria-pressed="false">
+          <span class="architecture-index">01</span>
+          <span>
+            <span class="architecture-name">Unsealed Rigid Lid</span>
+            <span class="architecture-detail">Tolerance gap · Fin-top bypass reference</span>
+          </span>
+        </button>
+
+        <button class="architecture-button" data-mode="1" aria-pressed="false">
+          <span class="architecture-index">02</span>
+          <span>
+            <span class="architecture-name">Monolithic Gasket</span>
+            <span class="architecture-detail">Prior-art concept · Lateral shear and wear</span>
+          </span>
+        </button>
+
+        <button class="architecture-button" data-mode="2" aria-pressed="true">
+          <span class="architecture-index">03</span>
+          <span>
+            <span class="architecture-name">SkewSeal™ Polymer Cartridge</span>
+            <span class="architecture-detail">Segmented islands · Elastic wiper · Flow skew</span>
+          </span>
+        </button>
+
+        <button class="architecture-button" data-mode="3" aria-pressed="false">
+          <span class="architecture-index">04</span>
+          <span>
+            <span class="architecture-name">SkewSeal™ All-Metal Leaf</span>
+            <span class="architecture-detail">Compliant leaf concept · FSW / brazed path</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="control-panel" aria-labelledby="scenario-heading">
+      <div class="control-heading">
+        <h2 id="scenario-heading">02 · Operating scenario</h2>
+        <span class="control-hint">Change the system boundary conditions</span>
+      </div>
+
+      <div class="scenario-row" id="scenarioGroup" role="group" aria-label="Scenario selector">
+        <button class="scenario-button" data-scenario="0" aria-pressed="true">
+          1,500 W Multi-Chiplet GPU (550W/200W)
+        </button>
+        <button class="scenario-button" data-scenario="1" aria-pressed="false">
+          90° Vertical NVL72 Blade + Grit Challenge
+        </button>
+        <button class="scenario-button" data-scenario="2" aria-pressed="false">
+          15 °C Cold-Boot &amp; +58% Pump Surge
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace-tools">
+      <div class="live-label">
+        <span class="live-pulse"></span>
+        <span id="liveStatus">Live conceptual response · 1,500 W multi-chiplet loading</span>
+      </div>
+      <div class="tool-actions">
+        <button class="secondary-button" id="compareButton" aria-pressed="true">
+          <span aria-hidden="true">◫</span>
+          Compare vs. Unsealed
+        </button>
+      </div>
+    </div>
+
+    <section class="workspace" aria-label="Simulation workspace">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Flow-path cross-section</h2>
+            <div class="card-subtitle">
+              Uneven skived microfins · Cartridge interface · Coolant routing
+            </div>
+          </div>
+          <span class="micro-tag" id="sceneModeTag">Baseline</span>
+        </div>
+
+        <div class="scene-wrap">
+          <canvas id="scene" aria-label="Animated cross-sectional cutaway of a liquid cold plate">
+            Your browser does not support canvas rendering.
+          </canvas>
+          <div class="scene-overlay">
+            <span class="scene-chip accent" id="sceneArchitectureLabel">Unsealed rigid lid</span>
+            <span class="scene-chip" id="sceneScenarioLabel">Multi-chiplet GPU</span>
+          </div>
+        </div>
+
+        <div class="scene-legend" aria-label="Scene legend">
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:#b77e48"></span>
+            Copper base / fins
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:#168fc7"></span>
+            Coolant streamlines
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:#e8a34d"></span>
+            Bypass flow
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:#d65e57"></span>
+            Shear / wear risk
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch" style="background:#465462"></span>
+            Oxide grit
+          </span>
+        </div>
+
+        <div class="result-card" id="resultCard">
+          <div class="result-heading">
+            <span aria-hidden="true">◈</span>
+            What you are seeing
+          </div>
+          <div class="result-copy" id="resultCopy">
+            The rigid lid leaves an open path above uneven fin tips. A portion
+            of the coolant stream can bypass the microchannels instead of
+            contributing to heat removal at the copper surface.
+          </div>
+        </div>
+      </article>
+
+      <aside class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Thermal &amp; hydraulic telemetry</h2>
+            <div class="card-subtitle">Live response from the selected conceptual model</div>
+          </div>
+          <span class="micro-tag">Live values</span>
+        </div>
+
+        <div class="telemetry-body">
+          <div class="hero-metric">
+            <div class="metric-label">Peak Compute Hotspot ΔT</div>
+            <div class="metric-main-row">
+              <div class="metric-main">
+                <span id="hotspotValue">19.1</span><span class="metric-unit">°C</span>
+              </div>
+              <div class="saved-pill" id="savedValue">14.2 °C saved</div>
+            </div>
+            <div class="metric-foot">
+              <span>Temperature rise above coolant inlet</span>
+              <span id="loadReadout">1,500 W load</span>
+            </div>
+          </div>
+
+          <div class="plot-section">
+            <div class="plot-heading">
+              <div>
+                <h3>Four-zone temperature profile</h3>
+                <p>Zone rise above coolant inlet · °C</p>
+              </div>
+              <div class="plot-legend">
+                <span><i class="plot-line"></i>Selected</span>
+                <span id="baselineLegend"><i class="plot-line baseline"></i>Unsealed</span>
+              </div>
+            </div>
+
+            <div class="plot-wrap" id="plotWrap">
+              <canvas id="plot" aria-label="Interactive four-zone temperature profile chart">
+                Your browser does not support canvas rendering.
+              </canvas>
+              <div class="plot-tooltip" id="plotTooltip"></div>
+            </div>
+
+            <div class="zone-readout">
+              <span id="zoneName">Hover or scrub across a zone</span>
+              <strong id="zoneValue">— °C</strong>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Fin-Top Bypass</div>
+              <span class="kpi-value" id="bypassValue">34%</span>
+              <div class="kpi-note" id="bypassNote">Reference flow estimate</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Iso-ΔT CDU Pump Saved</div>
+              <span class="kpi-value" id="pumpValue">0%</span>
+              <div class="kpi-note" id="pumpNote">Versus reference condition</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">10k-Cycle Fretting Status</div>
+              <span class="kpi-value compact" id="frettingValue">Reference</span>
+              <div class="kpi-note" id="frettingNote">No compliance element</div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-label">Inertial Grit / Surge Margin</div>
+              <span class="kpi-value compact" id="gritValue">Open path</span>
+              <div class="kpi-note" id="gritNote">No dedicated capture pocket</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-controls" aria-label="Simulation playback and flow controls">
+      <div class="playback-actions">
+        <button class="control-button primary" id="playButton">
+          <span aria-hidden="true" id="playIcon">Ⅱ</span>
+          <span id="playLabel">Pause animation</span>
+        </button>
+        <button class="control-button" id="resetButton">
+          <span aria-hidden="true">↺</span>
+          Reset simulation
+        </button>
+      </div>
+
+      <div class="flow-control">
+        <label for="flowSlider">Flow Rate</label>
+        <input id="flowSlider" type="range" min="1.4" max="3.6" step="0.1" value="2.4" />
+        <output id="flowOutput" for="flowSlider">2.4 L/min</output>
+      </div>
+    </section>
+
+    <section class="epistemic" aria-labelledby="epistemic-heading">
+      <div class="epistemic-heading" id="epistemic-heading">
+        <span aria-hidden="true">ⓘ</span>
+        Computational model notice · Pre-validation benchmark
+      </div>
+      <p>
+        Computational model disclosure: Baseline reference values are derived
+        from continuum hydraulic-network, 2D plane-strain contact FEA, 2D copper
+        thermal-spreading FEA, and 100,000-trial Monte Carlo simulations, with
+        interactive curve interpolation across user-selected flow and scenario
+        inputs. All values are computational predictions — not physical hardware
+        measurements — and partner flow-bench / 1,500 W TTV physical validation
+        is invited under Mutual NDA.
+      </p>
+    </section>
+
+    <footer>
+      <div>
+        <a href="mailto:david@surplusdocket.com">david@surplusdocket.com</a>
+        <span> · Surplus Docket · East Sandwich, MA</span>
+      </div>
+      <div class="footer-right">
+        SkewSeal™ · Partner evaluation preview
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const zoneNames = ["HBM4", "Die 1", "Die 2", "HBM4"];
+
+      const architectures = [
+        {
+          name: "Unsealed rigid lid",
+          tag: "Baseline",
+          bypass: "34%",
+          bypassNote: "Reference fin-top bypass estimate",
+          pump: "0%",
+          pumpNote: "Reference condition",
+          fretting: "Reference",
+          frettingNote: "No compliant seal element",
+          grit: "Open path",
+          gritNote: "No dedicated capture pocket",
+          hotspot: 33.3,
+          zones: [27.7, 33.3, 32.9, 28.1],
+          description:
+            "The rigid lid leaves an open path above uneven fin tips. A portion of the coolant stream can bypass the microchannels instead of contributing to heat removal at the copper surface."
+        },
+        {
+          name: "Monolithic gasket",
+          tag: "Prior-art concept",
+          bypass: "Suppressed*",
+          bypassNote: "Contact assumed in this illustration",
+          pump: "—",
+          pumpNote: "No saving quantified",
+          fretting: "Fretting risk",
+          frettingNote: "Lateral thermal scrub can shed debris",
+          grit: "No pocket",
+          gritNote: "No dedicated inertial capture path",
+          hotspot: 31.7,
+          zones: [26.9, 31.7, 31.2, 27.3],
+          description:
+            "A continuous gasket closes the bypass path in this conceptual cutaway. The trade-off is lateral thermal movement at the fin interface, creating a potential elastomer wear and debris-management concern over repeated cycles."
+        },
+        {
+          name: "SkewSeal™ polymer cartridge",
+          tag: "Segmented cartridge",
+          bypass: "<0.01%",
+          bypassNote: "Modeled continuum target · pre-TTV",
+          pump: "45%",
+          pumpNote: "Modeled iso-ΔT hydraulic loop",
+          fretting: "Pass (>4x)*",
+          frettingNote: "Modeled 2D FEA no-slip margin",
+          grit: "99.5% CuO*",
+          gritNote: "Modeled 0°/90° sealed pocket",
+          hotspot: 19.1,
+          zones: [17.0, 19.1, 18.8, 17.3],
+          description:
+            "Segmented contact regions and a compliant wiper are intended to follow uneven fin tips. The illustrated flow is redirected into the microchannels, while the vertical-blade scenario routes oxide grit toward a sealed inertial pocket."
+        },
+        {
+          name: "SkewSeal™ all-metal leaf",
+          tag: "Metal leaf concept",
+          bypass: "<0.02%",
+          bypassNote: "Modeled metallic leaf · pre-TTV",
+          pump: "44%",
+          pumpNote: "Modeled iso-ΔT hydraulic loop",
+          fretting: "Zero-galvanic*",
+          frettingNote: "RoHS leaf (>2.9x yield SF)",
+          grit: "99.5% CuO*",
+          gritNote: "Modeled 0°/90° sealed pocket",
+          hotspot: 19.6,
+          zones: [17.5, 19.6, 19.3, 17.8],
+          description:
+            "A compliant metallic leaf is shown following the fin-tip contour. This concept is intended for integration pathways involving friction-stir welding or brazing, including a proposed high-temperature process environment."
+        }
+      ];
+
+      const scenarios = [
+        {
+          name: "Multi-chiplet GPU",
+          live: "1,500 W multi-chiplet loading",
+          load: "1,500 W load",
+          delta: 0,
+          flowBoost: 1,
+          vertical: false,
+          grit: false
+        },
+        {
+          name: "Vertical blade + grit",
+          live: "90° vertical blade and grit challenge",
+          load: "Blade orientation · 90°",
+          delta: 1.7,
+          flowBoost: 1,
+          vertical: true,
+          grit: true
+        },
+        {
+          name: "Cold-boot + surge",
+          live: "15 °C cold boot · +58% pump surge",
+          load: "Transient · +58% surge",
+          delta: -1.5,
+          flowBoost: 1.58,
+          vertical: false,
+          grit: false
+        }
+      ];
+
+      const state = {
+        mode: 2,
+        scenario: 0,
+        flow: 2.4,
+        compare: true,
+        playing: true,
+        time: 0,
+        lastFrame: 0,
+        hoverZone: -1,
+        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      };
+
+      const scene = document.getElementById("scene");
+      const sceneContext = scene.getContext("2d");
+      const plot = document.getElementById("plot");
+      const plotContext = plot.getContext("2d");
+      const plotWrap = document.getElementById("plotWrap");
+      const tooltip = document.getElementById("plotTooltip");
+
+      const elements = {
+        hotspot: document.getElementById("hotspotValue"),
+        saved: document.getElementById("savedValue"),
+        bypass: document.getElementById("bypassValue"),
+        bypassNote: document.getElementById("bypassNote"),
+        pump: document.getElementById("pumpValue"),
+        pumpNote: document.getElementById("pumpNote"),
+        fretting: document.getElementById("frettingValue"),
+        frettingNote: document.getElementById("frettingNote"),
+        grit: document.getElementById("gritValue"),
+        gritNote: document.getElementById("gritNote"),
+        result: document.getElementById("resultCopy"),
+        live: document.getElementById("liveStatus"),
+        load: document.getElementById("loadReadout"),
+        modeTag: document.getElementById("sceneModeTag"),
+        architectureLabel: document.getElementById("sceneArchitectureLabel"),
+        scenarioLabel: document.getElementById("sceneScenarioLabel"),
+        flowSlider: document.getElementById("flowSlider"),
+        flowOutput: document.getElementById("flowOutput"),
+        compare: document.getElementById("compareButton"),
+        baselineLegend: document.getElementById("baselineLegend"),
+        zoneName: document.getElementById("zoneName"),
+        zoneValue: document.getElementById("zoneValue"),
+        playButton: document.getElementById("playButton"),
+        playIcon: document.getElementById("playIcon"),
+        playLabel: document.getElementById("playLabel")
+      };
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function rounded(value, places = 1) {
+        return Number(value).toFixed(places);
+      }
+
+      function currentArchitecture() {
+        return architectures[state.mode];
+      }
+
+      function currentScenario() {
+        return scenarios[state.scenario];
+      }
+
+      function calculateProfile(modeIndex) {
+        const data = architectures[modeIndex];
+        const scenario = currentScenario();
+        const flowFactor = Math.pow(2.4 / state.flow, 0.36);
+        const transientOffset = scenario.delta;
+        const flowAdjustment = (flowFactor - 1) * 8.2;
+
+        const zones = data.zones.map((value) => {
+          return Math.max(0, value + transientOffset + flowAdjustment);
+        });
+
+        const peak = Math.max(...zones);
+        const referencePeak = Math.max(
+          ...architectures[0].zones.map((value) => {
+            return Math.max(
+              0,
+              value + transientOffset + flowAdjustment
+            );
+          })
+        );
+
+        return {
+          zones,
+          peak,
+          saved: Math.max(0, referencePeak - peak),
+          referencePeak
+        };
+      }
+
+      function currentProfile() {
+        return calculateProfile(state.mode);
+      }
+
+      function updateArchitectureButtons() {
+        document.querySelectorAll(".architecture-button").forEach((button) => {
+          const active = Number(button.dataset.mode) === state.mode;
+          button.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      function updateScenarioButtons() {
+        document.querySelectorAll(".scenario-button").forEach((button) => {
+          const active = Number(button.dataset.scenario) === state.scenario;
+          button.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      function updateTelemetry() {
+        const architecture = currentArchitecture();
+        const scenario = currentScenario();
+        const profile = currentProfile();
+
+        elements.hotspot.textContent = rounded(profile.peak);
+        elements.saved.textContent = rounded(profile.saved) + " °C saved";
+        elements.saved.classList.toggle("neutral", state.mode === 0);
+
+        elements.bypass.textContent = architecture.bypass;
+        elements.bypassNote.textContent = architecture.bypassNote;
+        elements.pump.textContent = architecture.pump;
+        elements.pumpNote.textContent = architecture.pumpNote;
+        elements.fretting.textContent = architecture.fretting;
+        elements.frettingNote.textContent = architecture.frettingNote;
+        elements.grit.textContent = architecture.grit;
+        elements.gritNote.textContent = architecture.gritNote;
+
+        elements.result.textContent = architecture.description;
+        elements.live.textContent = "Live conceptual response · " + scenario.live;
+        elements.load.textContent = scenario.load;
+        elements.modeTag.textContent = architecture.tag;
+        elements.architectureLabel.textContent = architecture.name;
+        elements.scenarioLabel.textContent = scenario.name;
+
+        elements.flowOutput.textContent = rounded(state.flow) + " L/min";
+        elements.flowSlider.value = String(state.flow);
+
+        elements.compare.setAttribute("aria-pressed", String(state.compare));
+        elements.baselineLegend.style.visibility =
+          state.compare ? "visible" : "hidden";
+
+        drawPlot();
+        updateZoneReadout();
+      }
+
+      function resizeCanvas(canvas, context, height) {
+        const bounds = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, bounds.width);
+
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        return { width, height, ratio };
+      }
+
+      function roundedRect(context, x, y, width, height, radius) {
+        const r = Math.min(radius, width / 2, height / 2);
+        context.beginPath();
+        context.moveTo(x + r, y);
+        context.arcTo(x + width, y, x + width, y + height, r);
+        context.arcTo(x + width, y + height, x, y + height, r);
+        context.arcTo(x, y + height, x, y, r);
+        context.arcTo(x, y, x + width, y, r);
+        context.closePath();
+      }
+
+      function drawArrow(context, x1, y1, x2, y2, color, width = 2) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const head = 7;
+
+        context.save();
+        context.strokeStyle = color;
+        context.fillStyle = color;
+        context.lineWidth = width;
+        context.lineCap = "round";
+
+        context.beginPath();
+        context.moveTo(x1, y1);
+        context.lineTo(x2, y2);
+        context.stroke();
+
+        context.beginPath();
+        context.moveTo(x2, y2);
+        context.lineTo(
+          x2 - head * Math.cos(angle - Math.PI / 6),
+          y2 - head * Math.sin(angle - Math.PI / 6)
+        );
+        context.lineTo(
+          x2 - head * Math.cos(angle + Math.PI / 6),
+          y2 - head * Math.sin(angle + Math.PI / 6)
+        );
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
+
+      function finTop(index, baseY) {
+        const wave =
+          Math.sin(index * 1.73) * 5.7 +
+          Math.cos(index * 0.63) * 3.8 +
+          Math.sin(index * 0.31) * 2.1;
+        return baseY + wave;
+      }
+
+      function drawScene(time) {
+        const size = resizeCanvas(scene, sceneContext, scene.clientHeight);
+        const context = sceneContext;
+        const width = size.width;
+        const height = size.height;
+
+        context.clearRect(0, 0, width, height);
+
+        const background = context.createLinearGradient(0, 0, 0, height);
+        background.addColorStop(0, "#f8fbfd");
+        background.addColorStop(1, "#eaf3f7");
+        context.fillStyle = background;
+        context.fillRect(0, 0, width, height);
+
+        const architecture = currentArchitecture();
+        const scenario = currentScenario();
+        const mode = state.mode;
+        const vertical = scenario.vertical;
+        const margin = width < 480 ? 24 : 42;
+        const baseY = height - 60;
+        const lidY = 73;
+        const finCount = Math.max(13, Math.floor((width - margin * 2) / 22));
+        const finWidth = Math.min(8.5, (width - margin * 2) / finCount * 0.35);
+        const gap = (width - margin * 2) / finCount;
+
+        context.save();
+
+        context.fillStyle = "rgba(255,255,255,0.7)";
+        roundedRect(context, 12, 45, width - 24, height - 58, 13);
+        context.fill();
+
+        const lidGradient = context.createLinearGradient(0, lidY, 0, lidY + 48);
+        lidGradient.addColorStop(0, "#b9c8d1");
+        lidGradient.addColorStop(1, "#879ca9");
+
+        context.fillStyle = lidGradient;
+        roundedRect(context, margin, lidY, width - margin * 2, 38, 6);
+        context.fill();
+
+        context.fillStyle = "#e1e9ed";
+        context.fillRect(margin + 7, lidY + 37, width - margin * 2 - 14, 5);
+
+        context.fillStyle = "#6c7e8b";
+        context.font = "700 9px system-ui";
+        context.textAlign = "left";
+        context.fillText("COLD-PLATE LID / CARTRIDGE INTERFACE", margin + 9, lidY - 10);
+
+        const copperGradient = context.createLinearGradient(0, baseY, 0, height);
+        copperGradient.addColorStop(0, "#d6a16d");
+        copperGradient.addColorStop(1, "#a96b3d");
+
+        context.fillStyle = copperGradient;
+        roundedRect(context, margin, baseY + 28, width - margin * 2, 25, 5);
+        context.fill();
+
+        context.fillStyle = "#84532e";
+        context.fillRect(margin + 4, baseY + 28, width - margin * 2 - 8, 3);
+
+        for (let i = 0; i < finCount; i += 1) {
+          const x = margin + i * gap + (gap - finWidth) / 2;
+          const top = finTop(i, baseY - 111);
+
+          const finGradient = context.createLinearGradient(x, top, x + finWidth, baseY + 28);
+          finGradient.addColorStop(0, "#d49a63");
+          finGradient.addColorStop(0.55, "#b77a48");
+          finGradient.addColorStop(1, "#936038");
+
+          context.fillStyle = finGradient;
+          roundedRect(context, x, top, finWidth, baseY + 28 - top, 2);
+          context.fill();
+
+          context.fillStyle = "rgba(255,239,218,0.45)";
+          context.fillRect(x + 1, top + 2, 1.2, baseY - top - 3);
+        }
+
+        const fluidY = baseY - 37;
+        context.save();
+        context.beginPath();
+        context.rect(margin + 3, lidY + 48, width - margin * 2 - 6, baseY - lidY - 33);
+        context.clip();
+
+        for (let row = 0; row < 4; row += 1) {
+          const y = fluidY - row * 24;
+          context.beginPath();
+          context.moveTo(margin + 8, y);
+
+          for (let x = margin + 8; x <= width - margin - 8; x += 10) {
+            const wave = Math.sin(x * 0.025 + time * 1.3 + row) * 4.5;
+            context.lineTo(x, y + wave);
+          }
+
+          context.strokeStyle =
+            row === 1 ? "rgba(8,123,184,0.72)" : "rgba(8,123,184,0.42)";
+          context.lineWidth = row === 1 ? 2.6 : 1.6;
+          context.stroke();
+
+          const particleX =
+            margin + 20 + ((time * (34 + state.flow * 17) + row * 79) %
+              Math.max(1, width - margin * 2 - 40));
+          const particleY = y + Math.sin(particleX * 0.025 + time) * 4;
+
+          context.beginPath();
+          context.arc(particleX, particleY, row === 1 ? 3.2 : 2.2, 0, Math.PI * 2);
+          context.fillStyle = row === 1 ? "#25a9df" : "#80c9e7";
+          context.fill();
+        }
+
+        context.restore();
+
+        const topPoints = [];
+        for (let i = 0; i <= finCount; i += 1) {
+          const x = margin + i * gap;
+          topPoints.push({
+            x,
+            y: finTop(Math.min(i, finCount - 1), baseY - 111)
+          });
+        }
+
+        if (mode === 0) {
+          const jetX = width * 0.49;
+          const jetY = 132 + Math.sin(time * 2) * 3;
+
+          context.save();
+          context.shadowColor = "rgba(232,163,77,0.35)";
+          context.shadowBlur = 12;
+          context.strokeStyle = "#dfa04b";
+          context.lineWidth = 4;
+          context.beginPath();
+          context.moveTo(jetX - 54, jetY + 3);
+          context.bezierCurveTo(
+            jetX - 15, jetY - 23,
+            jetX + 30, jetY - 15,
+            jetX + 73, jetY + 4
+          );
+          context.stroke();
+          context.restore();
+
+          drawArrow(context, jetX + 44, jetY - 2, jetX + 83, jetY + 4, "#d58b31", 2.4);
+
+          context.fillStyle = "#9c682d";
+          context.font = "800 10px system-ui";
+          context.textAlign = "center";
+          context.fillText("BYPASS JET", jetX, jetY - 29);
+
+          context.setLineDash([4, 5]);
+          context.strokeStyle = "rgba(213,139,49,0.75)";
+          context.lineWidth = 1.3;
+          context.beginPath();
+          context.moveTo(margin + 5, 165);
+          context.lineTo(width - margin - 5, 165);
+          context.stroke();
+          context.setLineDash([]);
+        }
+
+        if (mode === 1) {
+          context.fillStyle = "rgba(199,97,87,0.26)";
+          context.beginPath();
+
+          topPoints.forEach((point, index) => {
+            if (index === 0) {
+              context.moveTo(point.x, point.y - 5);
+            } else {
+              context.lineTo(point.x, point.y - 5);
+            }
+          });
+
+          for (let i = topPoints.length - 1; i >= 0; i -= 1) {
+            context.lineTo(topPoints[i].x, topPoints[i].y + 4);
+          }
+
+          context.closePath();
+          context.fill();
+
+          context.strokeStyle = "#bc5b54";
+          context.lineWidth = 4;
+          context.beginPath();
+          topPoints.forEach((point, index) => {
+            const y = point.y - 2;
+            if (index === 0) context.moveTo(point.x, y);
+            else context.lineTo(point.x, y);
+          });
+          context.stroke();
+
+          const scrubY = 185;
+          for (let i = 0; i < 3; i += 1) {
+            const x = margin + 42 + i * ((width - margin * 2 - 85) / 3);
+            drawArrow(context, x - 15, scrubY, x + 17, scrubY - 6, "#d15f58", 2.2);
+            drawArrow(context, x + 17, scrubY + 16, x - 15, scrubY + 10, "#d15f58", 2.2);
+          }
+
+          context.fillStyle = "#a94b47";
+          context.font = "800 10px system-ui";
+          context.textAlign = "center";
+          context.fillText("LATERAL SCRUB · FRETTING RISK", width / 2, 225);
+        }
+
+        if (mode === 2 || mode === 3) {
+          const railY = 147;
+          const isMetal = mode === 3;
+
+          context.fillStyle = isMetal ? "#8a9aa3" : "#4c9ab7";
+          roundedRect(context, margin + 5, railY - 8, width - margin * 2 - 10, 16, 5);
+          context.fill();
+
+          const islandCount = Math.max(4, Math.floor(finCount / 4));
+          const islandWidth = (width - margin * 2 - 20) / islandCount;
+
+          for (let i = 0; i < islandCount; i += 1) {
+            const x = margin + 10 + i * islandWidth;
+            context.fillStyle = isMetal ? "#d5e0e5" : "#8fc6d8";
+            roundedRect(context, x + 2, railY - 14, islandWidth - 6, 9, 3);
+            context.fill();
+          }
+
+          context.strokeStyle = isMetal ? "#687f8b" : "#087bb8";
+          context.lineWidth = isMetal ? 3 : 3.5;
+          context.lineCap = "round";
+          context.beginPath();
+
+          topPoints.forEach((point, index) => {
+            const skirtY = point.y - 1;
+            if (index === 0) {
+              context.moveTo(point.x, skirtY);
+            } else {
+              context.lineTo(point.x, skirtY);
+            }
+          });
+
+          context.stroke();
+
+          context.fillStyle = isMetal ? "#718995" : "#0a81b8";
+          for (let i = 0; i < topPoints.length; i += 2) {
+            const point = topPoints[i];
+            context.beginPath();
+            context.arc(point.x, point.y, isMetal ? 2.8 : 3.2, 0, Math.PI * 2);
+            context.fill();
+          }
+
+          context.fillStyle = "#176b8b";
+          context.font = "800 9px system-ui";
+          context.textAlign = "center";
+          context.fillText(
+            isMetal ? "COMPLIANT METAL LEAF" : "SEGMENTED COMPLIANT SEAL",
+            width / 2,
+            119
+          );
+
+          context.strokeStyle = "rgba(8,123,184,0.6)";
+          context.lineWidth = 1.4;
+          context.beginPath();
+          context.moveTo(margin + 35, 178);
+          context.bezierCurveTo(
+            width * 0.36,
+            192,
+            width * 0.55,
+            173,
+            width - margin - 35,
+            185
+          );
+          context.stroke();
+        }
+
+        if (vertical) {
+          const pocketX = width - margin - 91;
+          const pocketY = baseY - 29;
+
+          context.save();
+          context.fillStyle = "rgba(247,250,252,0.95)";
+          context.strokeStyle = "#465462";
+          context.lineWidth = 2;
+          roundedRect(context, pocketX, pocketY - 26, 79, 43, 7);
+          context.fill();
+          context.stroke();
+
+          context.fillStyle = "#31414f";
+          context.font = "800 8px system-ui";
+          context.textAlign = "center";
+          context.fillText("GRIT POCKET", pocketX + 39, pocketY - 9);
+          context.restore();
+
+          context.strokeStyle = "rgba(8,123,184,0.65)";
+          context.lineWidth = 3;
+          context.beginPath();
+          context.moveTo(width * 0.53, fluidY + 10);
+          context.bezierCurveTo(
+            width * 0.72,
+            fluidY + 36,
+            pocketX - 25,
+            baseY - 42,
+            pocketX + 13,
+            pocketY - 4
+          );
+          context.stroke();
+
+          context.fillStyle = "#465462";
+          for (let i = 0; i < 9; i += 1) {
+            const progress = (time * 0.17 + i * 0.13) % 1;
+            const x = width * 0.53 + (pocketX - width * 0.53) * progress;
+            const curve = Math.sin(progress * Math.PI) * 58;
+            const y = fluidY + 12 + curve + Math.sin(i * 8) * 4;
+
+            context.beginPath();
+            context.arc(x, y, 2.2 + (i % 3) * 0.45, 0, Math.PI * 2);
+            context.fill();
+          }
+
+          drawArrow(
+            context,
+            pocketX - 25,
+            pocketY - 39,
+            pocketX + 4,
+            pocketY - 20,
+            "#566a78",
+            1.7
+          );
+        }
+
+        if (state.scenario === 2) {
+          drawArrow(
+            context,
+            margin + 24,
+            203,
+            margin + 102,
+            203,
+            "#087bb8",
+            3
+          );
+
+          context.fillStyle = "#087bb8";
+          context.font = "800 9px system-ui";
+          context.textAlign = "left";
+          context.fillText("PUMP SURGE +58%", margin + 26, 190);
+        }
+
+        if (mode === 0 && vertical) {
+          context.fillStyle = "#a05b21";
+          context.font = "800 9px system-ui";
+          context.textAlign = "right";
+          context.fillText("UNCONTAINED PARTICLE PATH", width - margin - 6, 74);
+        } else if (vertical) {
+          context.fillStyle = "#087d62";
+          context.font = "800 9px system-ui";
+          context.textAlign = "right";
+          context.fillText("SEALED GRIT CAPTURE · CONCEPTUAL", width - margin - 6, 74);
+        }
+
+        const chipletWidth = Math.max(33, (width - margin * 2) / 7);
+        const chipY = height - 18;
+        const chipLabels = ["HBM4", "DIE 1", "DIE 2", "HBM4"];
+        const chipPositions = [
+          width * 0.18,
+          width * 0.39,
+          width * 0.61,
+          width * 0.82
+        ];
+
+        for (let i = 0; i < chipPositions.length; i += 1) {
+          const x = chipPositions[i] - chipletWidth / 2;
+
+          context.fillStyle = i === 1 || i === 2 ? "#365f79" : "#6b8292";
+          roundedRect(context, x, chipY - 10, chipletWidth, 9, 2);
+          context.fill();
+
+          context.fillStyle = "#496174";
+          context.font = "700 7px system-ui";
+          context.textAlign = "center";
+          context.fillText(chipLabels[i], chipPositions[i], chipY + 9);
+        }
+
+        context.restore();
+
+        if (mode === 0) {
+          context.fillStyle = "#a05b21";
+          context.font = "800 9px system-ui";
+          context.textAlign = "right";
+          context.fillText("OPEN FIN-TIP GAP", width - margin, 165);
+        }
+      }
+
+      function drawPlot() {
+        const height = 235;
+        const size = resizeCanvas(plot, plotContext, height);
+        const context = plotContext;
+        const width = size.width;
+
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = "#fcfdfe";
+        context.fillRect(0, 0, width, height);
+
+        const left = width < 400 ? 38 : 43;
+        const right = width < 400 ? 22 : 18;
+        const top = 17;
+        const bottom = 48;
+        const chartWidth = width - left - right;
+        const chartHeight = height - top - bottom;
+        const maxY = 45;
+        const minY = 0;
+        const xStep = chartWidth / (zoneNames.length - 1);
+
+        const xPosition = (index) => left + index * xStep;
+        const yPosition = (value) => {
+          return top + chartHeight - ((value - minY) / (maxY - minY)) * chartHeight;
+        };
+
+        context.font = "9px system-ui";
+        context.textAlign = "right";
+        context.textBaseline = "middle";
+
+        for (let value = 0; value <= 40; value += 10) {
+          const y = yPosition(value);
+          context.strokeStyle = "#e6edf1";
+          context.lineWidth = 1;
+          context.beginPath();
+          context.moveTo(left, y);
+          context.lineTo(width - right, y);
+          context.stroke();
+
+          context.fillStyle = "#8293a0";
+          context.fillText(String(value), left - 8, y);
+        }
+
+        context.strokeStyle = "#cbd9e1";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(left, top);
+        context.lineTo(left, height - bottom);
+        context.lineTo(width - right, height - bottom);
+        context.stroke();
+
+        context.textAlign = "center";
+        context.textBaseline = "top";
+        context.fillStyle = "#607487";
+        context.font = "700 9px system-ui";
+
+        zoneNames.forEach((name, index) => {
+          context.fillText(name, xPosition(index), height - bottom + 12);
+        });
+
+        const selected = currentProfile().zones;
+        const baseline = calculateProfile(0).zones;
+
+        function drawSeries(values, color, lineWidth, dashed) {
+          context.save();
+          context.strokeStyle = color;
+          context.lineWidth = lineWidth;
+          context.lineJoin = "round";
+          context.lineCap = "round";
+          context.setLineDash(dashed ? [5, 5] : []);
+
+          context.beginPath();
+          values.forEach((value, index) => {
+            const x = xPosition(index);
+            const y = yPosition(value);
+
+            if (index === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+          });
+          context.stroke();
+          context.setLineDash([]);
+
+          values.forEach((value, index) => {
+            const x = xPosition(index);
+            const y = yPosition(value);
+
+            context.beginPath();
+            context.arc(x, y, 3.4, 0, Math.PI * 2);
+            context.fillStyle = dashed ? "#ffffff" : color;
+            context.fill();
+            context.strokeStyle = color;
+            context.lineWidth = 1.8;
+            context.stroke();
+          });
+
+          context.restore();
+        }
+
+        if (state.compare && state.mode !== 0) {
+          drawSeries(baseline, "#9aa8b2", 1.8, true);
+        }
+
+        drawSeries(selected, "#087bb8", 2.8, false);
+
+        if (state.hoverZone >= 0) {
+          const index = state.hoverZone;
+          const x = xPosition(index);
+          const y = yPosition(selected[index]);
+
+          context.save();
+          context.strokeStyle = "rgba(8,123,184,0.2)";
+          context.lineWidth = 1;
+          context.setLineDash([3, 4]);
+          context.beginPath();
+          context.moveTo(x, top);
+          context.lineTo(x, height - bottom);
+          context.stroke();
+          context.setLineDash([]);
+
+          context.beginPath();
+          context.arc(x, y, 7, 0, Math.PI * 2);
+          context.strokeStyle = "#087bb8";
+          context.lineWidth = 2;
+          context.stroke();
+          context.restore();
+        }
+      }
+
+      function updateZoneReadout() {
+        if (state.hoverZone < 0) {
+          elements.zoneName.textContent = "Hover or scrub across a zone";
+          elements.zoneValue.textContent = "— °C";
+          return;
+        }
+
+        const index = state.hoverZone;
+        const profile = currentProfile();
+
+        elements.zoneName.textContent = zoneNames[index] + " · temperature rise";
+        elements.zoneValue.textContent = rounded(profile.zones[index]) + " °C";
+      }
+
+      function plotPointer(event) {
+        const bounds = plot.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const width = bounds.width;
+        const left = width < 400 ? 38 : 43;
+        const right = width < 400 ? 22 : 18;
+        const chartWidth = width - left - right;
+        const xStep = chartWidth / (zoneNames.length - 1);
+
+        const nearest = clamp(
+          Math.round((x - left) / xStep),
+          0,
+          zoneNames.length - 1
+        );
+
+        state.hoverZone = nearest;
+        drawPlot();
+        updateZoneReadout();
+
+        const profile = currentProfile();
+        const value = rounded(profile.zones[nearest]);
+        const baselineValue = rounded(calculateProfile(0).zones[nearest]);
+
+        tooltip.innerHTML =
+          "<strong>" + zoneNames[nearest] + "</strong>" +
+          "<span>Selected: " + value + " °C</span>" +
+          (state.compare && state.mode !== 0
+            ? "<span>Unsealed: " + baselineValue + " °C</span>"
+            : "");
+
+        const tipX = clamp(x + 10, 5, bounds.width - 132);
+        const tipY = 12;
+        tooltip.style.left = tipX + "px";
+        tooltip.style.top = tipY + "px";
+        tooltip.style.display = "block";
+      }
+
+      function stopPlotPointer() {
+        state.hoverZone = -1;
+        tooltip.style.display = "none";
+        drawPlot();
+        updateZoneReadout();
+      }
+
+      function drawFrame(timestamp) {
+        if (!state.playing && !state.reducedMotion) return;
+
+        if (!state.lastFrame) state.lastFrame = timestamp;
+        const elapsed = Math.min(40, timestamp - state.lastFrame);
+        state.lastFrame = timestamp;
+        state.time += elapsed / 1000;
+
+        drawScene(state.time);
+
+        if (state.playing) {
+          window.requestAnimationFrame(drawFrame);
+        }
+      }
+
+      function setPlayback(playing) {
+        state.playing = playing;
+        elements.playIcon.textContent = playing ? "Ⅱ" : "▶";
+        elements.playLabel.textContent = playing ? "Pause animation" : "Play animation";
+
+        if (playing) {
+          state.lastFrame = 0;
+          window.requestAnimationFrame(drawFrame);
+        }
+      }
+
+      function refresh() {
+        updateArchitectureButtons();
+        updateScenarioButtons();
+        updateTelemetry();
+        drawScene(state.time);
+      }
+
+      document.querySelectorAll(".architecture-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.mode = Number(button.dataset.mode);
+          refresh();
+        });
+      });
+
+      document.querySelectorAll(".scenario-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.scenario = Number(button.dataset.scenario);
+          refresh();
+        });
+      });
+
+      elements.compare.addEventListener("click", () => {
+        state.compare = !state.compare;
+        refresh();
+      });
+
+      elements.flowSlider.addEventListener("input", (event) => {
+        state.flow = Number(event.target.value);
+        updateTelemetry();
+        drawScene(state.time);
+      });
+
+      elements.playButton.addEventListener("click", () => {
+        setPlayback(!state.playing);
+      });
+
+      document.getElementById("resetButton").addEventListener("click", () => {
+        state.mode = 2;
+        state.scenario = 0;
+        state.flow = 2.4;
+        state.compare = true;
+        state.time = 0;
+        state.hoverZone = -1;
+        tooltip.style.display = "none";
+        setPlayback(true);
+        refresh();
+      });
+
+      plot.addEventListener("pointermove", plotPointer);
+      plot.addEventListener("pointerdown", plotPointer);
+      plot.addEventListener("pointerleave", stopPlotPointer);
+      plot.addEventListener("pointerup", stopPlotPointer);
+
+      let resizeFrame = 0;
+      const resizeObserver = new ResizeObserver(() => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => {
+          drawScene(state.time);
+          drawPlot();
+        });
+      });
+
+      resizeObserver.observe(scene);
+      resizeObserver.observe(plotWrap);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          state.lastFrame = 0;
+        } else if (state.playing) {
+          window.requestAnimationFrame(drawFrame);
+        }
+      });
+
+      if (state.reducedMotion) {
+        state.playing = false;
+        elements.playIcon.textContent = "▶";
+        elements.playLabel.textContent = "Play animation";
+      }
+
+      refresh();
+
+      if (state.playing) {
+        window.requestAnimationFrame(drawFrame);
+      } else {
+        drawScene(0);
+      }
+    })();
+  </script>
+</body>
+</html>
