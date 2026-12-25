@@ -877,21 +877,46 @@ footer a:hover{text-decoration:underline}
     const narrow=w<440,pc=isPC(),pe=s.backing==="pe",tab=isTab(),press=isPress();
     const over=exceeded(),cue=showsCue();
     const t=s.time;
-    const cycle=(t%6)/6;
-    const ramp=smooth(cycle/.36);
-    const phase=.5+.5*Math.sin(t*1.8);
-    const progress=s.playing?(.42+.58*ramp):1;
-    const visual=s.press;
+    // Continuous 6.4s smooth physical story loop (freezes at peak informative frame when paused/reduced-motion)
+    const cycle=s.playing?(t%6.4)/6.4:.66;
+    const smoothIn=(u,a,b)=>smooth(clamp((u-a)/(b-a),0,1));
+    const smoothOut=(u,a,b)=>1-smooth(clamp((u-a)/(b-a),0,1));
+    const phase=.5+.5*Math.sin(t*2.4);
+    const loadNorm=clamp(s.load/5.2,0,1.6);
+
+    // Per-action animated envelopes:
+    // - Snag (0): bonded -> edge snag lifts island & crack advances to arrest -> hold with subtle pulse -> smooth reset
+    // - Press-Back (1): detached lift -> thumb press-down arrow flattens island -> PE ridge buckles up / PU gap narrows -> hold -> smooth reset
+    // - 180° Tab (2): smooth fold-back peel from right to left -> hold -> smooth reset
+    const snagEnv=smoothIn(cycle,.08,.44)*smoothOut(cycle,.84,.98);
+    const pressDown=smoothIn(cycle,.24,.50)*smoothOut(cycle,.88,.99);
+    const pressLiftEnv=press?smoothIn(cycle,.02,.18)*(1-pressDown)*smoothOut(cycle,.88,.99):0;
+    const tabEnv=smoothIn(cycle,.08,.76)*smoothOut(cycle,.86,.99);
+
+    const progress=tab?tabEnv:press?Math.max(.35,smoothIn(cycle,.02,.24)):snagEnv;
+    const visual=press?pressDown:0;
     const split=narrow?204:200;
     const p=narrow?15:23;
     const span=w-2*p;
     const base=split-49;
     const filmY=base-29;
     const center=p+span*.31;
-    const front=tab?p+span*(.74-.39*progress):over?p+span*(.34+.40*progress):pc?center:p+span*(.08+.15*clamp(s.load/arch[s.mode].arrest,0,1));
-    const lift=tab?0:(1-visual)*(pc?22:18)*(over?1.48:1)*(.76+.24*phase)*(.68+.32*clamp(s.load/5.2,0,1));
-    const ridge=cue&&pe?visual*23:0;
-    const gap=cue?(pe?mix(22,16,visual):mix(27,4,visual)):0;
+    const front=tab
+      ?p+span*(.80-.56*tabEnv)
+      :over
+        ?p+span*(.06+.68*progress)
+        :pc
+          ?mix(p+4,center,clamp(progress*1.35,0,1))
+          :p+span*(.04+.26*progress*clamp(s.load/arch[s.mode].arrest,0,1));
+    const activeLiftEnv=press?pressLiftEnv:snagEnv;
+    const lift=tab?0:activeLiftEnv*(pc?26:21)*(over?1.35:1)*(.92+.08*phase)*(.68+.32*Math.min(1,loadNorm));
+    const ridge=cue&&pe?visual*24:0;
+    const openGapTarget=pe?22:27;
+    const gap=cue
+      ?(press
+          ?(pe?mix(openGapTarget,16,visual):mix(openGapTarget,4,visual))*smoothIn(cycle,.02,.18)*smoothOut(cycle,.88,.99)
+          :openGapTarget*snagEnv)
+      :0;
     const filmColor=grad(c,filmY-6,12,"#1c9ad0","#05699c");
     const adhesive=grad(c,filmY,30,"#ead4af","#cfae7c");
 
@@ -1031,15 +1056,25 @@ footer a:hover{text-decoration:underline}
       }
       if(press){
         const px=p+Math.max(19,(bridgeX-p)*.43);
-        arrow(c,px,65,px,Math.max(73,yAt(px)-10),"#7b93a3",1.6,5);
+        const pressY0=58+visual*12;
+        const pressY1=Math.max(70,yAt(px)-10);
+        c.save();c.globalAlpha=.35+.65*smoothIn(cycle,.20,.32)*smoothOut(cycle,.72,.86);
+        arrow(c,px,pressY0,px,pressY1,"#0c4f73",2,6);
+        c.restore();
       }else{
-        const x=p+Math.min(49,span*.15);
-        arrow(c,x,yAt(x)-11,p+1,yAt(x)-26,colors.deep,1.8,6);
+        const x=p+Math.min(52,span*.16);
+        const pullShift=snagEnv*9;
+        c.save();c.globalAlpha=.35+.65*snagEnv;
+        arrow(c,x+pullShift*.4,yAt(x)-10,p+1-pullShift*.2,yAt(x)-26-pullShift*.35,colors.deep,1.9,6);
+        c.restore();
       }
-      if(!press||over){
-        const fx=pc?bridgeX:front;
-        line(c,p+2,base-1,fx,base-1,colors.red,2.2,press?[3,4]:[]);
+      if((!press||over)&&progress>.04){
+        const fx=pc?front:front;
+        line(c,p+2,base-1,fx,base-1,colors.red,2.3,press?[3,4]:[]);
         circle(c,fx,base-1,3.6,colors.red,"#fff",1.2);
+        if(pc&&!over&&progress>.7){
+          circle(c,fx,base-1,6+phase*5,null,"rgba(183,76,76,"+(0.42-0.3*phase).toFixed(2)+")",1.4);
+        }
       }
       if(s.sweat){
         [.19,.54,.79,.91].forEach((u,i)=>{
@@ -1147,18 +1182,25 @@ footer a:hover{text-decoration:underline}
       arrow(c,cx+R-5,cy,cx+R+12,cy,colors.deep,2,5);
     }else if(pc&&!over){
       const rr=R*.84;
-      const spread=(.33+.82*progress+.04*phase);
+      const lateralEnv=clamp((progress-.28)/.72,0,1);
+      const spread=(.06+1.08*lateralEnv+.05*phase*lateralEnv);
       c.save();c.lineCap="round";
-      c.globalAlpha=press?.67:1;
+      c.globalAlpha=press?.67:clamp(progress*3,0,1);
       if(press)c.setLineDash([3,3]);
-      line(c,cx-R-5,cy,cx-rr,cy,red,2.8);
-      ring(c,cx,cy,rr,red,2.8,angle-spread,angle+spread);
-      for(const sign of [-1,1]){
-        const a=PI+sign*spread;
-        const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
-        circle(c,x,y,3.5,red,"#fff",1.2);
-        const a0=a-sign*.12;
-        arrow(c,cx+rr*Math.cos(a0),cy+rr*Math.sin(a0),x,y,red,2,5);
+      const entryX=mix(cx-R-5,cx-rr,clamp(progress*3.2,0,1));
+      line(c,cx-R-5,cy,entryX,cy,red,2.8);
+      if(lateralEnv>.02){
+        ring(c,cx,cy,rr,red,2.8,angle-spread,angle+spread);
+        for(const sign of [-1,1]){
+          const a=PI+sign*spread;
+          const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
+          circle(c,x,y,3.5,red,"#fff",1.2);
+          circle(c,x,y,5.5+phase*3.5,null,"rgba(183,76,76,"+(0.38-0.25*phase).toFixed(2)+")",1.1);
+          const a0=a-sign*.12;
+          arrow(c,cx+rr*Math.cos(a0),cy+rr*Math.sin(a0),x,y,red,2,5);
+        }
+      }else{
+        circle(c,entryX,cy,3.5,red,"#fff",1.2);
       }
       c.restore();
     }else{
