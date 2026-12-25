@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f3f6f8">
+<meta name="description" content="PeelCue interactive pre-NDA engineering preview of modeled adhesive crack containment, directional removal and mechanical peel memory.">
+<title>PeelCue™ — Adhesive Containment &amp; Mechanical Memory</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f6f8;
+  --paper:#fff;
+  --ink:#142c40;
+  --muted:#526a7c;
+  --soft:#6a8191;
+  --line:#dce5eb;
+  --edge:#c8d8e2;
+  --blue:#087eb9;
+  --deep:#075d89;
+  --sky:#eaf6fc;
+  --green:#08765e;
+  --mint:#e8f6f0;
+  --amber:#95571c;
+  --sand:#fff6e9;
+  --red:#aa4843;
+  --rose:#fff0ee;
+  --shadow:0 2px 4px #18364b03,0 12px 30px #18364b06;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{font-size:14px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #41a9d9;outline-offset:3px}
+button{transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+button:hover:not(:disabled){border-color:#8fb9cf}
+a{color:var(--deep)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.22}
+strong{font-weight:700}
+[hidden]{display:none!important}
+.shell{width:min(1376px,calc(100% - 64px));margin-inline:auto}
+.topbar{background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
+.nav,.brand,.nav-end,.row,.between,.tools,.legend,.metric-line,.label-row{display:flex;align-items:center}
+.nav,.between,.label-row{justify-content:space-between}
+.nav{min-height:68px;gap:16px}
+.brand{gap:12px}
+.mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#1195cd,#07587e);box-shadow:0 4px 10px #087eb928;display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:31px;height:31px}
+.wordmark{font-size:21px;font-weight:760;letter-spacing:-.8px;line-height:1.1}
+.wordmark sup{font-size:11px;color:var(--blue);vertical-align:top;letter-spacing:0}
+.brand-caption{font-size:11px;color:var(--muted);margin-top:3px}
+.nav-end{gap:22px}
+.nav-note{font-size:11px;color:var(--muted);font-weight:600;display:flex;gap:7px;align-items:center}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c68736;flex-shrink:0}
+.cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:var(--ink);color:white;padding:10px 16px;border-radius:9px;font-size:12px;font-weight:650;white-space:nowrap;box-shadow:0 3px 8px #142c4014}
+.cta:hover{background:var(--deep)}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,.75fr);gap:38px;align-items:center;padding:30px 0 25px}
+.kicker,.micro,.section-index,.metric-label,.group-label{font-size:10px;letter-spacing:.105em;text-transform:uppercase;font-weight:750}
+.kicker{color:var(--deep);margin-bottom:9px}
+h1{font-size:clamp(29px,3.1vw,43px);letter-spacing:-1.45px;font-weight:740;line-height:1.12}
+h1 span{color:var(--blue)}
+.intro{max-width:775px;font-size:14px;line-height:1.65;color:var(--muted);margin-top:12px}
+.disclaimer{background:linear-gradient(135deg,#fffbf4,#fff);border:1px solid #e9d8c0;border-radius:15px;padding:17px 19px;box-shadow:var(--shadow)}
+.disclaimer .micro,.notice .micro{color:var(--amber);display:flex;align-items:center;gap:7px}
+.disclaimer h2{font-size:16px;margin:6px 0}
+.disclaimer p{font-size:12px;color:#66533f;line-height:1.6}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}
+.controls{padding:18px 20px;margin-bottom:16px}
+.section-index{color:var(--blue);margin-right:8px;font-family:var(--mono)}
+h2{font-size:16px;letter-spacing:-.3px;font-weight:720}
+.hint,.small{font-size:11.5px;color:var(--muted)}
+.between{gap:12px}
+.arch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
+.arch{display:flex;align-items:center;gap:11px;text-align:left;min-width:0;background:#fafcfd;border:1px solid var(--line);padding:12px;border-radius:11px;position:relative}
+.arch-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;background:white;border:1px solid var(--line);border-radius:9px;color:#688399}
+.arch-icon svg{width:28px;height:28px}
+.arch strong,.arch small{display:block}
+.arch strong{font-size:12.5px;line-height:1.35}
+.arch small{color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}
+.arch[aria-pressed=true]{border-color:#4b9ec9;background:var(--sky);box-shadow:inset 0 0 0 .5px #4b9ec9}
+.arch[aria-pressed=true] .arch-icon{color:var(--blue);border-color:#b8dceb}
+.arch[aria-pressed=true] strong{color:var(--deep)}
+.options{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:16px 24px}
+.group-label{color:var(--muted);display:block;margin-bottom:7px}
+.segment{display:flex;gap:4px;padding:4px;background:#f1f5f7;border:1px solid #e4ebef;border-radius:11px;min-width:0}
+.segment button{flex:1;min-width:0;border:1px solid transparent;background:transparent;border-radius:7px;color:#496275;font-size:11.5px;font-weight:620;padding:8px 6px;line-height:1.3}
+.segment button[aria-pressed=true]{background:#fff;border-color:#d4e1e8;color:var(--deep);box-shadow:0 2px 4px #152f4610}
+.action-group button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.backing-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+.backing-row .group-label{margin:0 4px 0 0}
+.backing-choice{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip-btn,.tool{border-radius:9px;border:1px solid var(--line);background:white;font-size:11.5px;font-weight:620;min-height:37px;padding:8px 12px;display:inline-flex;gap:7px;align-items:center;justify-content:center;line-height:1.3}
+.chip-btn[aria-pressed=true],.tool[aria-pressed=true]{background:var(--sky);border-color:#b2d9ec;color:var(--deep)}
+.radio{width:12px;height:12px;border:1.5px solid #9db3c0;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0}
+[aria-pressed=true]>.radio{border-color:var(--blue)}
+[aria-pressed=true]>.radio:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.switch{display:inline-block;position:relative;width:26px;height:15px;border-radius:10px;background:#a3b4bf;flex-shrink:0;transition:background .2s}
+.switch:after{content:"";position:absolute;width:11px;height:11px;background:white;border-radius:50%;top:2px;left:2px;box-shadow:0 1px 3px #142c4033;transition:transform .2s}
+[aria-pressed=true]>.switch{background:var(--green)}
+[aria-pressed=true]>.switch:after{transform:translateX(11px)}
+#indicatorToggle{margin-left:auto}
+#indicatorToggle[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:#c0e3d7}
+#backingHint{font-size:11px;color:var(--muted);flex-basis:100%}
+.sim-stage{content-visibility:auto;contain-intrinsic-size:auto 840px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(365px,1fr);gap:16px;align-items:start}
+.panel-head{padding:19px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.subtitle{font-size:11.5px;line-height:1.5;margin-top:5px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--deep);background:var(--sky);border:1px solid #d5e9f4;border-radius:6px;font-size:10px;line-height:1.35;font-weight:700;padding:5px 8px;white-space:nowrap}
+.badge.good{background:var(--mint);color:var(--green);border-color:#cce7dc}
+.badge.warn{background:var(--sand);color:var(--amber);border-color:#f0dec3}
+.badge.bad{background:var(--rose);color:var(--red);border-color:#eed0cb}
+.scene-wrap{margin:0 16px;border:1px solid #dbe7ed;border-radius:12px;background:#f6f9fb;overflow:hidden;position:relative}
+canvas{display:block;width:100%;max-width:100%}
+#scene{height:428px}
+.scene-top{padding:10px 12px;display:flex;justify-content:space-between;gap:6px;align-items:center;background:#fff;border-bottom:1px solid #e3ebf0}
+.scene-top strong{font-size:11.5px;font-weight:700}
+.scene-top .badge{white-space:normal;text-align:center}
+.legend{gap:16px;white-space:nowrap;font-size:11px;color:var(--muted);line-height:1.3}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.scene-legend{justify-content:center;padding:13px 8px}
+.swatch{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0;background:var(--swatch);border:1px solid #142c4014}
+.line-key{display:inline-block;width:15px;height:0;border-top:2.5px solid var(--swatch);flex-shrink:0}
+.line-key.dashed{border-top-style:dashed}
+.integrity{margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.integrity>div{padding:12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.integrity .metric-label{font-size:9.5px;letter-spacing:.065em}
+.integrity strong{display:block;font-size:13px;margin:4px 0;color:var(--green)}
+.integrity strong.warn{color:var(--amber)}
+.integrity strong.bad{color:var(--red)}
+.integrity p{font-size:11px;line-height:1.45;color:var(--muted)}
+.result{margin:12px 16px 16px;background:#f0f7fb;border:1px solid #dcebf3;border-radius:11px;padding:13px 15px}
+.result .micro{color:var(--deep)}
+.result p{margin-top:5px;font-size:12.5px;line-height:1.6;color:#324e62}
+.telemetry-body{padding:0 17px 17px}
+.hero-metric{padding:15px 16px;border:1px solid #d5e7f0;border-radius:12px;background:linear-gradient(110deg,#f1f9fd,#fff)}
+.metric-label{color:var(--muted);letter-spacing:.075em}
+.metric-line{justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:5px}
+.metric-number{font-size:40px;line-height:1.1;letter-spacing:-1.8px;font-weight:730;font-variant-numeric:tabular-nums}
+.metric-unit{font-size:15px;color:var(--muted);font-weight:600;margin-left:6px}
+.metric-note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.plot-card{margin-top:15px;padding:13px 12px 11px;border:1px solid var(--line);border-radius:12px;background:#fcfdfe}
+.plot-title{font-size:12.5px;font-weight:700}
+.plot-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.plot-head .legend{font-size:10.5px;gap:12px}
+.plot-wrap{position:relative;margin:4px 0 0}
+#plot{height:240px;touch-action:pan-y;cursor:crosshair}
+.plot-tooltip{position:absolute;z-index:3;pointer-events:none;display:none;background:#fff;border:1px solid #cbdae4;box-shadow:0 6px 22px #142c4020;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.65;max-width:calc(100% - 8px)}
+.plot-tooltip strong,.plot-tooltip span{display:block}
+.plot-tooltip span{color:var(--muted);font-variant-numeric:tabular-nums}
+.plot-tooltip strong{color:var(--deep)}
+.zone-readout{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:11px}
+.zone-readout strong{font-family:var(--mono);color:var(--ink);white-space:nowrap}
+.plot-refs{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:10.5px;color:var(--muted);margin:9px 0}
+.plot-refs span{display:inline-flex;gap:5px;align-items:center}
+.plot-foot{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:7px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.kpi{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}
+.kpi .metric-label{font-size:9.5px}
+.kpi-value{font-size:19px;letter-spacing:-.6px;line-height:1.3;font-weight:720;margin:5px 0 3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi p{font-size:11px;line-height:1.45;color:var(--muted)}
+.bottom-controls{margin-top:16px;padding:16px 19px;display:grid;grid-template-columns:auto minmax(230px,1fr);gap:24px;align-items:center}
+.tools{gap:7px;flex-wrap:wrap}
+.tool{background:#f9fbfc;min-height:39px}
+#playButton{background:var(--ink);color:#fff;border-color:var(--ink);min-width:87px}
+#playButton:hover{background:var(--deep)}
+.tool svg{width:15px;height:15px}
+.load-area{min-width:0}
+.label-row{gap:12px;font-size:12px;font-weight:650}
+#snagOut{color:var(--deep);font-size:13px;font-family:var(--mono);white-space:nowrap}
+#snagSlider{width:100%;min-width:0;margin:6px 0 0;display:block;height:22px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;--progress:45%}
+#snagSlider::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--blue) var(--progress),#d8e4ec var(--progress));border-radius:10px}
+#snagSlider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid white;border-radius:50%;background:var(--deep);margin-top:-6.5px;box-shadow:0 1px 5px #075d8944}
+#snagSlider::-moz-range-track{height:5px;border-radius:10px;background:#d8e4ec}
+#snagSlider::-moz-range-progress{height:5px;background:var(--blue);border-radius:10px}
+#snagSlider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--deep);border:2px solid white}
+.range-caption{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted)}
+.evaluation{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:18px;gap:12px}
+.step{padding:17px 18px}
+.step h3{font-size:13px;margin:7px 0}
+.step p{font-size:12px;color:var(--muted);line-height:1.55}
+.step .micro{color:var(--deep)}
+.notice{margin-top:18px;background:#fff8ee;border:1px solid #ead9bd;padding:17px 20px;border-radius:12px;color:#6e4a26}
+.notice p{font-size:12px;line-height:1.65;margin-top:5px}
+footer{margin:22px 0 32px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11.5px}
+footer a{font-weight:650;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1160px){
+  .shell{width:calc(100% - 40px)}
+  .arch{padding:10px;gap:8px}
+  .arch-icon{flex-basis:30px;height:30px}
+  .arch-icon svg{width:24px;height:24px}
+  .workspace{grid-template-columns:minmax(0,1.18fr) minmax(350px,1fr)}
+  .bottom-controls{grid-template-columns:1fr;gap:14px}
+  .tools{justify-content:flex-start}
+  .scene-legend{gap:11px}
+  .options{gap:14px}
+}
+@media(max-width:960px){
+  .arch-grid{grid-template-columns:1fr 1fr}
+  .hero{gap:22px}
+  .options{grid-template-columns:1fr}
+  .backing-row .group-label{flex-basis:100%}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .scene-legend{gap:23px}
+  .telemetry-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+  .hero-metric{grid-column:1/-1}
+  .plot-card,.kpi-grid{margin:0}
+  .kpi-grid{grid-template-columns:1fr}
+  .kpi{padding:10px 12px}
+  .kpi-value{font-size:17px}
+  .nav-note{display:none}
+}
+@media(max-width:720px){
+  .shell{width:calc(100% - 28px)}
+  .hero{grid-template-columns:1fr;gap:17px;padding:23px 0 18px}
+  .intro{font-size:13.5px}
+  .hero h1{letter-spacing:-1px}
+  .telemetry-body{display:block}
+  .plot-card,.kpi-grid{margin-top:13px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .evaluation{grid-template-columns:1fr;gap:9px}
+  .step{padding:14px 16px}
+  .controls{padding:15px}
+  .hint{display:none}
+  .backing-choice{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .chip-btn{padding:9px;font-size:11px}
+  #indicatorToggle{margin-left:0}
+  .brand-caption{display:none}
+  .nav{min-height:60px;gap:10px}
+  .cta{font-size:11.5px;padding:9px 12px;gap:7px}
+  .mark{width:33px;height:33px;border-radius:10px}
+  .wordmark{font-size:20px}
+  .brand{gap:9px}
+  .scene-legend{gap:15px}
+  .arch small{font-size:10.5px}
+}
+@media(max-width:500px){
+  .shell{width:calc(100% - 24px)}
+  .hero h1{font-size:30px}
+  .kicker{font-size:9.5px;line-height:1.6}
+  .disclaimer{padding:15px}
+  .controls{padding:14px 12px}
+  .arch-grid{gap:7px}
+  .arch{align-items:flex-start;flex-direction:column;gap:7px;padding:10px}
+  .arch strong{font-size:12px}
+  .arch-icon{height:27px;flex-basis:27px;width:30px}
+  .arch-icon svg{height:23px}
+  .segment{gap:3px;padding:3px}
+  .segment button{font-size:11px;padding:8px 4px;min-height:44px}
+  .vertical-group{display:grid;grid-template-columns:1fr 1fr}
+  .vertical-group button{min-height:34px}
+  .backing-choice{grid-template-columns:1fr;gap:6px}
+  .backing-choice button{justify-content:flex-start;padding:11px 12px}
+  .backing-row{gap:8px}
+  .panel-head{padding:16px 13px 12px;gap:7px;flex-wrap:wrap}
+  .panel-head>*:first-child{flex:1;min-width:185px}
+  .panel-head h2{font-size:15px}
+  .panel-head .subtitle{font-size:11.5px}
+  .scene-wrap{margin:0 10px}
+  #scene{height:460px}
+  .scene-top{padding:9px;gap:6px}
+  .scene-top strong{font-size:11px}
+  .scene-top .badge{font-size:9.5px;padding:5px 6px}
+  .scene-legend{gap:10px;font-size:10px;padding:12px 4px}
+  .legend span{gap:4px}
+  .swatch{width:8px;height:8px;border-radius:2px}
+  .integrity{margin:0 10px;gap:7px}
+  .integrity>div{padding:10px}
+  .integrity .metric-label{font-size:9px;letter-spacing:.035em}
+  .integrity strong{font-size:12px}
+  .integrity p{font-size:10.5px}
+  .result{margin:10px 10px 12px;padding:12px}
+  .result p{font-size:12px}
+  .telemetry-body{padding:0 11px 12px}
+  .hero-metric{padding:13px}
+  .metric-number{font-size:36px}
+  .plot-card{padding:12px 10px}
+  .plot-head{gap:7px}
+  .plot-head .legend{font-size:10px}
+  .plot-title{font-size:12px}
+  .kpi{padding:11px 10px}
+  .kpi .metric-label{font-size:9px;letter-spacing:.05em}
+  .kpi-value{font-size:17px}
+  .bottom-controls{padding:13px;gap:16px}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .tool{padding:9px 6px;font-size:11px}
+  .notice{padding:14px}
+  footer{flex-direction:column}
+  .nav-end{gap:0}
+  .cta .long{display:none}
+}
+@media(max-width:365px){
+  .scene-legend{gap:7px;font-size:9px}
+  .cta{padding:8px;font-size:11px}
+  .wordmark{font-size:18px}
+  .panel-head .badge{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+@media print{
+  .topbar{position:static}
+  .shell{width:100%}
+  .sim-stage{content-visibility:visible}
+  .card{box-shadow:none;break-inside:avoid}
+  .workspace{grid-template-columns:1fr}
+  .tools,.cta{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <div class="brand" aria-label="PeelCue">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M4 23H12M20 23H28" stroke="#a6ddf3" stroke-width="5" stroke-linecap="round"/>
+          <path d="M3 17H10C13 17 13 8 16 8S19 17 22 17H29" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="wordmark">PeelCue<sup>™</sup></div>
+        <div class="brand-caption">Adhesive systems · R&amp;D preview</div>
+      </div>
+    </div>
+    <div class="nav-end">
+      <div class="nav-note"><i class="dot"></i>Pre-NDA · Modeled concept</div>
+      <a class="cta" href="mailto:david@surplusdocket.com?subject=PeelCue%20Mutual%20NDA%20and%20Stock-Roll%20Evaluation">
+        <span>Request NDA<span class="long"> &amp; evaluation SOP</span></span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <div class="kicker">Medical devices &nbsp;·&nbsp; Ostomy &nbsp;·&nbsp; Wearables &nbsp;·&nbsp; Tape converting</div>
+      <h1 id="heroTitle">Contain edge peel.<br><span>Keep removal gentle.</span></h1>
+      <p class="intro">A proposed stock-roll laminate redirects accidental edge cracks beneath an uncut backing. A designated tab enables directional removal. Choose permanent peel memory, an active separation cue, or no visual indicator.</p>
+    </div>
+    <aside class="disclaimer" aria-label="Development status">
+      <div class="micro"><i class="dot"></i>Evaluation status · Pre-NDA</div>
+      <h2>Modeled, not bench-tested</h2>
+      <p><strong>No physical prototypes</strong>, peel tests or clinical trials have been conducted by the inventor. Performance and cost projections are <strong>not guaranteed</strong>. Independent stock-roll evaluation is required.</p>
+    </aside>
+  </section>
+
+  <section class="card controls" aria-labelledby="arch-heading">
+    <div class="between">
+      <h2 id="arch-heading"><span class="section-index">01</span>Configure the laminate</h2>
+      <span class="hint">Compare perimeter architectures under the same challenge.</span>
+    </div>
+    <div class="arch-grid" role="group" aria-label="Architecture switcher">
+      <button class="arch" data-mode="0" aria-pressed="false">
+        <span class="arch-icon" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 9H27M3 21H27" stroke-linecap="round"/>
+            <rect x="4" y="12" width="22" height="6" rx="1" fill="currentColor" opacity=".24" stroke="none"/>
+          </svg>
+        </span>
+        <span><strong>Continuous stock border</strong><small>Unpartitioned adhesive</small></span>
+      </button>
+      <button class="arch" data-mode="1" aria-pressed="false">
+        <span class="arch-icon" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M3 9H10M14 9H19M23 9H27M3 21H10M14 21H19M23 21H27"/>
+            <path d="M12 5V25M21 5V25" stroke-dasharray="2 3"/>
+          </svg>
+        </span>
+        <span><strong>Through-cut kirigami</strong><small>Slits breach the backing</small></span>
+      </button>
+      <button class="arch" data-mode="2" aria-pressed="false">
+        <span class="arch-icon" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 18H27M3 23H27" stroke-linecap="round"/>
+            <path d="M15 4C12 8 10 10 10 13A5 5 0 0 0 20 13C20 10 18 8 15 4Z" fill="currentColor" fill-opacity=".2"/>
+          </svg>
+        </span>
+        <span><strong>Moisture-ink dot</strong><small>Fluid-sensitive signal</small></span>
+      </button>
+      <button class="arch" data-mode="3" aria-pressed="true">
+        <span class="arch-icon" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="15" cy="15" r="12"/>
+            <circle cx="15" cy="15" r="8.5" stroke-dasharray="6 3"/>
+            <circle cx="15" cy="15" r="5" fill="currentColor" fill-opacity=".15"/>
+          </svg>
+        </span>
+        <span><strong>PeelCue™ stock-roll</strong><small>Arrest + directional release</small></span>
+      </button>
+    </div>
+    <div class="options">
+      <div>
+        <span class="group-label">Loading &amp; inspection</span>
+        <div class="segment action-group" role="group" aria-label="Loading or inspection mode">
+          <button data-action="0" aria-pressed="true">20° Accidental Snag</button>
+          <button data-action="1" aria-pressed="false">Press-Back Check</button>
+          <button data-action="2" aria-pressed="false">180° Tab Removal</button>
+        </div>
+      </div>
+      <div>
+        <span class="group-label">Application</span>
+        <div class="segment vertical-group" role="group" aria-label="Product vertical">
+          <button data-vert="0" aria-pressed="true">NICU / Airway Tab</button>
+          <button data-vert="1" aria-pressed="false">Ostomy Wafer</button>
+          <button data-vert="2" aria-pressed="false">Sensor Overpatch</button>
+          <button data-vert="3" aria-pressed="false">Structural Foam</button>
+        </div>
+      </div>
+    </div>
+    <div class="backing-row">
+      <span class="group-label">Backing film</span>
+      <div class="backing-choice" role="group" aria-label="Backing film">
+        <button class="chip-btn" data-backing="pe" aria-pressed="true"><span class="radio" aria-hidden="true"></span>Stock PE (permanent ridge memory)</button>
+        <button class="chip-btn" data-backing="pu" aria-pressed="false"><span class="radio" aria-hidden="true"></span>Elastic PU (active separation gap)</button>
+      </div>
+      <button class="chip-btn" id="indicatorToggle" data-indicator="on" aria-pressed="true" aria-label="Visual indicator" aria-describedby="backingHint"><span class="switch" aria-hidden="true"></span><span id="indicatorLabel">Indicator On</span></button>
+      <p id="backingHint">Press back the lifted edge to inspect the modeled PE ridge and matte frost band.</p>
+    </div>
+  </section>
+
+  <div class="sim-stage" id="simStage">
+    <section class="workspace" aria-label="Interactive modeled simulation">
+      <article class="card">
+        <div class="panel-head">
+          <div>
+            <h2><span class="section-index">02</span>Peel mechanics</h2>
+            <p class="subtitle" id="sceneSubtitle">Linked section and plan views · Schematic, not to scale</p>
+          </div>
+          <span class="badge" id="routeTag">Stock PE</span>
+        </div>
+        <div class="scene-wrap">
+          <div class="scene-top" aria-live="polite" aria-atomic="true">
+            <strong id="chipArch">PeelCue™ stock-roll</strong>
+            <span class="badge good" id="chipStatus">Crack redirected</span>
+          </div>
+          <canvas id="scene" role="img" aria-label="Synchronized cross-section and plan view of adhesive peel containment, film integrity and mechanical memory" aria-describedby="sceneDescription resultCopy">
+            Cross-section and plan-view illustration of modeled peel mechanics.
+          </canvas>
+          <p class="sr-only" id="sceneDescription"></p>
+        </div>
+        <div class="legend scene-legend" aria-label="Scene legend">
+          <span><i class="swatch" style="--swatch:#087eb9"></i>Film</span>
+          <span><i class="swatch" style="--swatch:#d7bb8c"></i>Adhesive</span>
+          <span><i class="swatch" style="--swatch:#16866d"></i>Seal</span>
+          <span><i class="swatch" style="--swatch:#bd5549"></i>Crack</span>
+          <span id="cueLegend"><i class="swatch" style="--swatch:#b9e6f8"></i>Cue</span>
+        </div>
+        <div class="integrity" aria-live="polite" aria-atomic="true">
+          <div>
+            <div class="metric-label">Film barrier integrity</div>
+            <strong id="chipBarrier">Unbroken stock film</strong>
+            <p id="kpiBarrierSub">No through-cuts across the sealing field.</p>
+          </div>
+          <div>
+            <div class="metric-label">Sub-film seal integrity</div>
+            <strong id="sealStatus">Lands + inner collar</strong>
+            <p id="sealDetail">Uncut annuli are intended to block lateral wicking.</p>
+          </div>
+        </div>
+        <div class="result">
+          <div class="micro">Modeled outcome</div>
+          <p id="resultCopy" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="panel-head">
+          <div>
+            <h2><span class="section-index">03</span>Resistance profile</h2>
+            <p class="subtitle">Modeled force per unit width · No measured data</p>
+          </div>
+          <span class="badge">N/cm</span>
+        </div>
+        <div class="telemetry-body">
+          <div class="hero-metric" aria-live="polite" aria-atomic="true">
+            <div class="metric-label" id="heroMetricLabel">Modeled inward arrest capacity</div>
+            <div class="metric-line">
+              <div><span class="metric-number" id="heroMetricValue">9.3</span><span class="metric-unit" id="heroMetricUnit">N/cm</span></div>
+              <span class="badge good" id="heroMetricPill">3.9× vs baseline</span>
+            </div>
+            <p class="metric-note" id="metricNote">Directional containment is independent of the indicator.</p>
+          </div>
+          <div class="plot-card">
+            <div class="plot-head">
+              <h3 class="plot-title" id="plotTitle">Radial resistance</h3>
+              <div class="legend" aria-label="Chart legend">
+                <span><i class="line-key" style="--swatch:#087eb9"></i>Selected</span>
+                <span id="baselineLegend"><i class="line-key dashed" style="--swatch:#718898"></i>Baseline</span>
+              </div>
+            </div>
+            <div class="plot-wrap" id="plotWrap">
+              <canvas id="plot" tabindex="0" role="slider" aria-label="Inspect modeled resistance by radial station" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Outer edge" aria-describedby="plotHelp plotFoot">
+                Interactive modeled force chart. Use the arrow keys to inspect stations.
+              </canvas>
+              <div class="plot-tooltip" id="plotTooltip" role="tooltip"></div>
+            </div>
+            <div class="plot-refs">
+              <span><i class="swatch" style="--swatch:#c1ebdd"></i>Gentle ceiling: 2.5 N/cm</span>
+              <span id="arrestLegend"><i class="line-key" style="--swatch:#08765e"></i>Arrest: 9.3 N/cm</span>
+              <span id="loadLegend"><i class="line-key dashed" style="--swatch:#b5762c"></i><span id="loadLegendText">Snag: 5.2 N/cm</span></span>
+            </div>
+            <div class="zone-readout" aria-live="polite">
+              <span id="zoneName">Hover or touch a station</span>
+              <strong id="zoneValue">— N/cm</strong>
+            </div>
+            <p class="plot-foot" id="plotFoot">Continuous baseline: 2.38–2.4 N/cm, displayed as 2.4 N/cm. Curves illustrate modeled stations, not test traces.</p>
+            <span class="sr-only" id="plotHelp">Use left and right arrows, Home and End, or touch the chart to inspect modeled stations. Escape closes the readout.</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="metric-label">Directional asymmetry</div>
+              <div class="kpi-value" id="kpiAsym">~7.5×</div>
+              <p id="kpiAsymSub">Modeled arrest vs. designated-tab release.</p>
+            </div>
+            <div class="kpi">
+              <div class="metric-label">180° tab removal</div>
+              <div class="kpi-value" id="kpiTab">1.24 N/cm</div>
+              <p id="kpiTabSub">Modeled below the gentle ceiling.</p>
+            </div>
+            <div class="kpi">
+              <div class="metric-label" id="witnessLabel">Modeled visual cue</div>
+              <div class="kpi-value" id="kpiWitness">~0.74 mm</div>
+              <p id="kpiWitnessSub">PE standing ridge after press-back.</p>
+            </div>
+            <div class="kpi">
+              <div class="metric-label">Est. added COGS</div>
+              <div class="kpi-value" id="kpiCogs">+$0.01–0.02</div>
+              <p id="kpiCogsSub">Modeled stock-roll conversion estimate.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card bottom-controls" aria-label="Simulation playback and challenge load">
+      <div class="tools">
+        <button class="tool" id="playButton" type="button" aria-pressed="true" aria-label="Pause animation"><span id="playIcon" aria-hidden="true">Ⅱ</span><span id="playLabel">Pause</span></button>
+        <button class="tool" id="resetButton" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9A7 7 0 1 1 5 15M3 4V9H8"/></svg>Reset
+        </button>
+        <button class="tool" id="compareButton" type="button" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Compare Baseline</button>
+        <button class="tool" id="sweatButton" type="button" aria-pressed="false" aria-label="Sweat and fluid exposure"><span class="switch" aria-hidden="true"></span><span id="sweatLabel">Sweat / Fluid Off</span></button>
+      </div>
+      <div class="load-area">
+        <div class="label-row">
+          <label id="loadLabel" for="snagSlider">Applied edge snag</label>
+          <output id="snagOut" for="snagSlider">5.2 N/cm</output>
+        </div>
+        <input id="snagSlider" type="range" min="0.8" max="10.5" step="0.1" value="5.2" aria-valuetext="5.2 newtons per centimeter" aria-describedby="loadHelp">
+        <div class="range-caption"><span>0.8</span><span id="loadHelp">Adjust the modeled challenge load</span><span>10.5 N/cm</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="evaluation" aria-label="Proposed partner evaluation priorities">
+    <article class="card step">
+      <div class="micro">Evaluation · Containment</div>
+      <h3>Trace the crack path</h3>
+      <p>Compare inward edge peel against continuous stock. Inspect the uncut sealing lands and collar independently of backing continuity.</p>
+    </article>
+    <article class="card step">
+      <div class="micro">Evaluation · Indication</div>
+      <h3>Separate memory from separation</h3>
+      <p>Press back PE and PU specimens after lift. Check whether a ridge persists or a gap closes. Repeat with the indicator off.</p>
+    </article>
+    <article class="card step">
+      <div class="micro">Evaluation · Conversion</div>
+      <h3>Verify on stocked webs</h3>
+      <p>Assess directional tab release, wet exposure and converting compatibility before advancing to application-specific validation.</p>
+    </article>
+  </section>
+
+  <aside class="notice" aria-label="Computational model and non-validated projection notice">
+    <div class="micro"><i class="dot"></i>Computational model · Non-validated projections</div>
+    <p><strong>No physical prototypes</strong>, bench peel tests or clinical trials have been performed by the inventor to date. All forces, ratios, dimensions and costs shown are modeled estimates. Animation is schematic, not a numerical solver or a record of testing. Barrier protection, seal performance, mechanical memory, removal comfort and commercial outcomes are <strong>not guaranteed</strong>. Independent mechanical, fluid-ingress, material and clinical validation is required as applicable.</p>
+  </aside>
+  <footer>
+    <div><a href="mailto:david@surplusdocket.com">david@surplusdocket.com</a> · Surplus Docket · East Sandwich, Massachusetts</div>
+    <div>PeelCue™ · U.S. Prov. App. No. 64/234,339 · Pre-NDA preview</div>
+  </footer>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+  const mix = (a,b,t) => a+(b-a)*t;
+  const smooth = x => {
+    x=clamp(x,0,1);
+    return x*x*(3-2*x);
+  };
+  const PI=Math.PI, TAU=PI*2;
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const scene=$("scene"),plot=$("plot"),slider=$("snagSlider");
+  const colors={
+    ink:"#173448",muted:"#547085",blue:"#087eb9",deep:"#075d89",
+    green:"#08765e",red:"#bd5549",amber:"#a96924",edge:"#ccdce6",
+    adhesive:"#d7bb8c",light:"#f4f8fa"
+  };
+  const arch=[
+    {name:"Continuous stock border",arrest:2.4,tab:2.4,asym:"1.0×",cost:"Baseline"},
+    {name:"Through-cut kirigami",arrest:6.2,tab:3.1,asym:"2.0×",cost:"+$0.01–0.03"},
+    {name:"Moisture-ink dot",arrest:2.4,tab:2.4,asym:"1.0×",cost:"+$0.08–0.18"},
+    {name:"PeelCue™ stock-roll",arrest:9.3,tab:1.24,asym:"~7.5×",cost:"+$0.01–0.02"}
+  ];
+  const vertical=[
+    {name:"NICU / Airway Tab",core:"Core",substrate:"Skin substrate",cost:"+$0.01–0.02",note:"Stock hydrocolloid conversion."},
+    {name:"Ostomy Wafer",core:"Aperture",substrate:"Peristomal substrate",cost:"+$0.015–0.028",note:"Wafer-specific conversion estimate."},
+    {name:"Sensor Overpatch",core:"Aperture",substrate:"Skin substrate",cost:"+$0.008–0.015",note:"Overpatch conversion estimate."},
+    {name:"Structural Foam",core:"Core",substrate:"Bonded substrate",cost:"+$0.30–0.50",note:"Per roll · Structural foam route."}
+  ];
+  const defaults=()=>({
+    mode:3,action:0,vert:0,backing:"pe",indicator:true,
+    sweat:false,compare:true,load:5.2,playing:!motion.matches,
+    time:motion.matches?2.4:0,hover:-1,focusIndex:0,
+    press:0,pressTarget:0,offscreen:false,skipped:false
+  });
+  const s=defaults();
+  let raf=0,last=0;
+  let plotGeometry=null;
+  const stations=["Outer edge","Zone 1 bridge","Zone 2 anchor","Inner boundary"];
+  const shortStations=["Edge","Bridge","Anchor","Inner"];
+  const isPC=()=>s.mode===3;
+  const isTab=()=>s.action===2;
+  const isPress=()=>s.action===1;
+  const exceeded=()=>s.load>arch[s.mode].arrest;
+  const showsCue=()=>isPC()&&s.indicator&&!isTab();
+  const aperture=()=>s.vert===1||s.vert===2;
+  const assignment=(id,value)=>{
+    const node=$(id);
+    if(node.textContent!==String(value))node.textContent=value;
+  };
+  const pressed=(node,value)=>node.setAttribute("aria-pressed",String(value));
+  const badge=(id,text,kind="")=>{
+    assignment(id,text);
+    $(id).className="badge"+(kind?" "+kind:"");
+  };
+  const fmt=v=>v===1.24?"1.24":Number(v).toFixed(1);
+
+  function profile(){
+    if(isTab()){
+      if(isPC())return [1.24,1.24,1.24,1.24];
+      if(s.mode===1)return [3.1,2.8,3.0,2.7];
+      return [2.4,2.4,2.4,2.4];
+    }
+    if(isPC())return [2.5,8.2,9.3,9.3];
+    if(s.mode===1)return [2.0,6.2,5.4,2.6];
+    return [2.4,2.4,2.4,2.4];
+  }
+
+  function outcome(){
+    const a=arch[s.mode],pc=isPC(),over=exceeded();
+    if(isTab()){
+      if(pc)return "The designated 180° fold-back releases at a modeled 1.24 N/cm, below the 2.5 N/cm gentle-removal ceiling. The ~7.5× directional asymmetry does not depend on a visual cue.";
+      if(s.mode===1)return "The modeled 3.1 N/cm tab force exceeds the gentle-removal ceiling. Through-cuts also interrupt the backing film.";
+      return "The modeled 180° removal and inward peel forces are both 2.4 N/cm. This construction has no modeled directional advantage.";
+    }
+    if(isPress()){
+      if(pc){
+        const history=over?"The prior challenge exceeded modeled arrest capacity. Press-back does not establish a restored seal. ":"";
+        if(!s.indicator)return history+"The indicator is hidden. Press-back does not change modeled arrest capacity or designated-tab removal force.";
+        if(s.backing==="pe")return history+"After prior lift, the cold-drawn PE bridge retains a modeled ~0.74 mm standing micro-ridge and matte frost band, even with the outer island pressed flat.";
+        return history+"Forced press-back narrows the active PU separation gap. Un-yielded elastic film is not modeled as a permanent record of prior lift.";
+      }
+      if(s.mode===2)return s.sweat?"The ink responds to fluid exposure, not a persistent geometric record of lift. Press-back cannot distinguish moisture from prior separation.":"A dry press-back can conceal prior edge lift. The ink does not provide a mechanical history.";
+      return "The edge is pressed flat after a prior lift. No permanent mechanical indicator is modeled. Apparent contact does not verify re-bonding.";
+    }
+    if(pc){
+      if(over)return "The applied snag exceeds the modeled 9.3 N/cm arrest capacity. The schematic shows inward progression beyond the arrest zone; film continuity alone does not establish a retained sub-film seal.";
+      const cue=!s.indicator?"The visual indicator is off; arrest and gentle tab removal remain active.":s.backing==="pe"?"Press back to inspect the permanent PE ridge.":"The ~1.3 mm active PU contrast gap indicates current separation, not irreversible history.";
+      return "At "+s.load.toFixed(1)+" N/cm, the proposed perimeter redirects the crack laterally before the inner collar. "+cue;
+    }
+    if(s.mode===1)return (over?"The applied challenge exceeds modeled arrest. ":"The challenge is within modeled arrest capacity. ")+(s.sweat?"Fluid has a potential direct path through backing slits.":"Through-cuts interrupt the top-film barrier regardless of the mechanical response.");
+    if(s.mode===2)return (s.sweat?"The ink responds to moisture even without confirmed peel. ":"Dry edge lift need not trigger a moisture signal. ")+(over?"The load exceeds the continuous-border resistance.":"The continuous adhesive remains below its modeled peel threshold.");
+    return over?"The load exceeds the modeled 2.4 N/cm continuous baseline. The crack advances inward without a dedicated deflection zone.":"The applied load is within the modeled continuous-border resistance. No dedicated crack-deflection or memory feature is present.";
+  }
+
+  function ui(){
+    const a=arch[s.mode],v=vertical[s.vert],pc=isPC(),tab=isTab(),press=isPress(),over=exceeded();
+    const pe=s.backing==="pe";
+    document.querySelectorAll("[data-mode],[data-action],[data-vert],[data-backing]").forEach(b=>{
+      const key=Object.keys(b.dataset)[0];
+      pressed(b,String(s[key])===b.dataset[key]);
+      if(key==="backing")b.disabled=!pc;
+    });
+    $("indicatorToggle").disabled=!pc;
+    pressed($("indicatorToggle"),s.indicator);
+    $("indicatorToggle").dataset.indicator=s.indicator?"on":"off";
+    assignment("indicatorLabel",s.indicator?"Indicator On":"Indicator Off");
+    assignment("backingHint",!pc?"Backing and indicator options apply to the PeelCue architecture.":!s.indicator?"Visual cue hidden. Modeled arrest and removal forces are unchanged.":pe?"Press back the lifted edge to inspect the modeled PE ridge and matte frost band.":"PU indicates active separation. Forced press-back reduces the gap without permanent memory.");
+    assignment("chipArch",a.name);
+    assignment("routeTag",pc?(pe?"Stock PE":"Elastic PU"):"Comparator");
+    assignment("sceneSubtitle",v.name+" · Schematic, not to scale");
+    let status,kind="good";
+    if(tab){
+      status=pc?"Directional release":"Tab removal";
+      kind=a.tab>2.5?"warn":"good";
+    }else if(press){
+      if(pc&&!s.indicator){status="Indicator off";kind="";}
+      else if(pc){status=pe?"Ridge persists":"Gap narrows";kind=pe?"good":"";}
+      else{status="Pressed flat";kind="";}
+    }else if(over){status="Arrest exceeded";kind="bad";}
+    else if(s.mode===2&&s.sweat){status="Moisture response";kind="warn";}
+    else if(pc)status="Crack redirected";
+    else{status="Within resistance";kind="";}
+    badge("chipStatus",status,kind);
+    const film=s.mode===1?"Through-cut film":"Unbroken stock film";
+    assignment("chipBarrier",film);
+    $("chipBarrier").className=s.mode===1?"bad":"";
+    assignment("kpiBarrierSub",s.mode===1?(s.sweat?"Fluid path through open slits.":"Slits interrupt the top-down barrier."):aperture()?"No through-cuts in the sealing field around the aperture.":"No through-cuts across the sealing field.");
+    let sealTitle,sealCopy,sealClass="";
+    if(tab){
+      sealTitle="Intentional release";
+      sealCopy="The bond is being peeled from the designated tab.";
+      sealClass="warn";
+    }else if(over){
+      sealTitle="Seal at risk";
+      sealCopy=press?"Press-back does not verify restored sealing.":"Inward progression exceeds modeled resistance.";
+      sealClass="bad";
+    }else if(pc){
+      sealTitle="360° lands + collar";
+      sealCopy="Uncut adhesive rings are intended to block lateral wicking.";
+    }else{
+      sealTitle=s.mode===1?"Interrupted field":"Continuous adhesive";
+      sealCopy=s.mode===1?"Through-cuts create potential ingress paths.":"No dedicated annular arrest structure.";
+      sealClass="warn";
+    }
+    assignment("sealStatus",sealTitle);
+    assignment("sealDetail",sealCopy);
+    $("sealStatus").className=sealClass;
+    assignment("resultCopy",outcome());
+    assignment("sceneDescription",a.name+". "+v.name+". "+status+". "+film+". "+sealTitle+". "+(s.sweat?"Fluid exposure shown.":"Dry condition."));
+    $("cueLegend").hidden=!showsCue();
+    assignment("heroMetricLabel",tab?"Modeled 180° tab removal force":"Modeled inward arrest capacity");
+    assignment("heroMetricValue",fmt(tab?a.tab:a.arrest));
+    assignment("heroMetricUnit","N/cm");
+    if(tab){
+      badge("heroMetricPill",pc?"~7.5× asymmetry":a.tab>2.5?"Above gentle ceiling":"Below gentle ceiling",a.tab>2.5?"warn":"good");
+      assignment("metricNote",pc?"Designated fold-back tab · Below 2.5 N/cm.":"Modeled intentional removal, not an applied snag.");
+    }else{
+      badge("heroMetricPill",over?"Capacity exceeded":pc?"3.9× vs baseline":s.mode===1?"Pierced backing":"Continuous baseline",over?"bad":pc?"good":"warn");
+      assignment("metricNote",press?"Prior snag reference. Press-back is an inspection, not a new peel test.":pc?"Indicator-independent containment · Modeled 2.4 N/cm baseline.":"Resistance is distinct from top-film barrier integrity.");
+    }
+    assignment("kpiAsym",a.asym);
+    assignment("kpiAsymSub","Modeled arrest vs. 180° removal.");
+    assignment("kpiTab",fmt(a.tab)+" N/cm");
+    assignment("kpiTabSub",a.tab<=2.5?"Modeled below the gentle ceiling.":"Modeled above the gentle ceiling.");
+    assignment("witnessLabel","Modeled visual cue");
+    if(pc){
+      if(!s.indicator){
+        assignment("kpiWitness","Off");
+        assignment("kpiWitnessSub","No visual cue. Mechanics unchanged.");
+      }else if(pe){
+        assignment("kpiWitness","~0.74 mm");
+        assignment("kpiWitnessSub","Permanent PE ridge after press-back.");
+      }else{
+        assignment("kpiWitness",press?"Reduced gap":"~1.3 mm");
+        assignment("kpiWitnessSub",press?"Forced flat · No permanent memory.":"Active PU separation gap when detached.");
+      }
+      assignment("kpiCogs",v.cost);
+      assignment("kpiCogsSub",v.note+(s.vert===0?"":" Reference: +$0.01–0.02."));
+    }else{
+      assignment("kpiWitness",s.mode===2?(s.sweat?"Ink response":"Moisture ink"):"None");
+      assignment("kpiWitnessSub",s.mode===2?"Fluid-sensitive, not mechanical memory.":"No permanent lift witness modeled.");
+      assignment("kpiCogs",a.cost);
+      assignment("kpiCogsSub",s.mode===0?"Continuous stock reference.":"Modeled comparator estimate.");
+    }
+    assignment("plotTitle",tab?"Tab release profile":"Radial resistance");
+    $("baselineLegend").hidden=!s.compare;
+    $("arrestLegend").hidden=!pc;
+    $("loadLegend").hidden=tab;
+    assignment("loadLegendText",(press?"Prior snag: ":"Snag: ")+s.load.toFixed(1)+" N/cm");
+    pressed($("compareButton"),s.compare);
+    pressed($("sweatButton"),s.sweat);
+    assignment("sweatLabel","Sweat / Fluid "+(s.sweat?"On":"Off"));
+    pressed($("playButton"),s.playing);
+    assignment("playLabel",s.playing?"Pause":"Play");
+    assignment("playIcon",s.playing?"Ⅱ":"▶");
+    $("playButton").setAttribute("aria-label",s.playing?"Pause animation":"Play animation");
+    assignment("loadLabel",tab?"Stored snag challenge":press?"Prior edge snag":"Applied edge snag");
+    assignment("loadHelp",tab?"Return to Snag to apply":"Modeled load · N/cm");
+    slider.disabled=tab;
+    slider.value=String(s.load);
+    slider.style.setProperty("--progress",((s.load-.8)/(10.5-.8)*100)+"%");
+    slider.setAttribute("aria-valuetext",s.load.toFixed(1)+" newtons per centimeter");
+    assignment("snagOut",s.load.toFixed(1)+" N/cm");
+  }
+
+  function size(canvas){
+    const box=canvas.getBoundingClientRect();
+    const w=box.width,h=box.height,dpr=Math.min(window.devicePixelRatio||1,3);
+    if(!w||!h)return null;
+    const a=Math.round(w*dpr),b=Math.round(h*dpr);
+    if(canvas.width!==a||canvas.height!==b){canvas.width=a;canvas.height=b;}
+    const c=canvas.getContext("2d");
+    c.setTransform(a/w,0,0,b/h,0,0);
+    c.clearRect(0,0,w,h);
+    c.lineCap="butt";c.lineJoin="round";c.setLineDash([]);
+    return {c,w,h};
+  }
+  function rect(c,x,y,w,h,r,fill,stroke,width=1){
+    if(w<=0||h<=0)return;
+    r=Math.min(r,w/2,h/2);
+    c.beginPath();
+    c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+    c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+    c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
+  }
+  function line(c,x1,y1,x2,y2,color,width=1,dash=[]){
+    c.save();c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.restore();
+  }
+  function circle(c,x,y,r,fill,stroke,width=1){
+    if(r<=0)return;
+    c.beginPath();c.arc(x,y,r,0,TAU);
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
+  }
+  function label(c,text,x,y,color=colors.muted,fontSize=11,weight=600,align="left",maxWidth=Infinity){
+    c.save();
+    c.fillStyle=color;c.textAlign=align;c.textBaseline="middle";
+    c.font=weight+" "+fontSize+"px -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif";
+    if(Number.isFinite(maxWidth))c.fillText(text,x,y,Math.max(1,maxWidth));
+    else c.fillText(text,x,y);
+    c.restore();
+  }
+  function arrow(c,x1,y1,x2,y2,color,width=2,head=5){
+    const a=Math.atan2(y2-y1,x2-x1);
+    line(c,x1,y1,x2,y2,color,width);
+    c.beginPath();c.moveTo(x2,y2);
+    c.lineTo(x2-head*Math.cos(a-.53),y2-head*Math.sin(a-.53));
+    c.lineTo(x2-head*Math.cos(a+.53),y2-head*Math.sin(a+.53));
+    c.closePath();c.fillStyle=color;c.fill();
+  }
+  function grad(c,y,h,top,bottom){
+    const g=c.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,top);g.addColorStop(1,bottom);return g;
+  }
+  function drop(c,x,y,r){
+    c.save();c.translate(x,y);
+    c.beginPath();c.moveTo(0,-r*1.55);
+    c.bezierCurveTo(-r*.3,-r*.7,-r,-r*.15,-r,r*.23);
+    c.bezierCurveTo(-r,r*1.35,r,r*1.35,r,r*.23);
+    c.bezierCurveTo(r,-r*.15,r*.3,-r*.7,0,-r*1.55);
+    c.fillStyle=grad(c,-r,r*2,"#89d8f7","#168cc5");c.fill();
+    c.strokeStyle="#1383b1";c.lineWidth=.7;c.stroke();
+    circle(c,-r*.3,0,r*.2,"#ffffffd9");c.restore();
+  }
+  function ring(c,x,y,r,color,width,start=0,end=TAU){
+    c.beginPath();c.arc(x,y,r,start,end);
+    c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  function leader(c,x,y,ex,ey,color){
+    c.save();c.lineCap="round";
+    const mid=ex-8;
+    line(c,x,y,mid,ey,color,1);
+    line(c,mid,ey,ex,ey,color,1);
+    circle(c,x,y,2.2,color,"#fff",.8);c.restore();
+  }
+
+  function drawScene(){
+    const area=size(scene);if(!area)return;
+    const {c,w,h}=area;
+    const narrow=w<440,pc=isPC(),pe=s.backing==="pe",tab=isTab(),press=isPress();
+    const over=exceeded(),cue=showsCue();
+    const t=s.time;
+    const cycle=(t%6)/6;
+    const ramp=smooth(cycle/.36);
+    const phase=.5+.5*Math.sin(t*1.8);
+    const progress=s.playing?(.42+.58*ramp):1;
+    const visual=s.press;
+    const split=narrow?204:200;
+    const p=narrow?15:23;
+    const span=w-2*p;
+    const base=split-49;
+    const filmY=base-29;
+    const center=p+span*.31;
+    const front=tab?p+span*(.74-.39*progress):over?p+span*(.34+.40*progress):pc?center:p+span*(.08+.15*clamp(s.load/arch[s.mode].arrest,0,1));
+    const lift=tab?0:(1-visual)*(pc?22:18)*(over?1.48:1)*(.76+.24*phase)*(.68+.32*clamp(s.load/5.2,0,1));
+    const ridge=cue&&pe?visual*23:0;
+    const gap=cue?(pe?mix(22,16,visual):mix(27,4,visual)):0;
+    const filmColor=grad(c,filmY-6,12,"#1c9ad0","#05699c");
+    const adhesive=grad(c,filmY,30,"#ead4af","#cfae7c");
+
+    c.fillStyle=grad(c,0,split,"#f9fcfd","#eff5f8");c.fillRect(0,0,w,split);
+    c.fillStyle=grad(c,split,h-split,"#f6f9fb","#edf3f6");c.fillRect(0,split,w,h-split);
+    line(c,0,split+.5,w,split+.5,"#d6e3ea");
+    label(c,"A  /  CROSS-SECTION",p,18,colors.muted,10,750,"left",span*.54);
+    label(c,tab?"180° FOLD-BACK":press?"PRESS-BACK":"20° EDGE SNAG",w-p,18,colors.deep,10,750,"right",span*.43);
+    const topText=tab?"Designated tab release":pc?(cue?(pe?(press?"~0.74 mm  ·  PE ridge + frost":"PE bridge  ·  active lift"):(press?"PU gap  ·  reduced":"~1.3 mm  ·  active PU gap")):"Visual indicator off"):s.mode===1?"Through-cut backing":s.mode===2?(s.sweat?"Moisture response":"Moisture-sensitive dot"):"Continuous backing";
+    label(c,topText,w/2,43,colors.deep,narrow?11.5:12,700,"center",span);
+    const subH=22;
+    rect(c,p,base,span,subH,3,grad(c,base,subH,"#e2ebf0","#d2dfe7"),"#bfced8");
+    c.save();c.clip();
+    for(let x=p-20;x<w-p+20;x+=10)line(c,x,base+subH,x+12,base,"#b1c4d0",.8);
+    c.restore();
+    line(c,p,base,w-p,base,"#819dad",1.1);
+    label(c,vertical[s.vert].substrate,p,split-13,colors.muted,10.5,600,"left",span*.59);
+    label(c,aperture()?"Toward collar →":"Toward core →",w-p,split-13,colors.muted,10.5,600,"right",span*.40);
+
+    if(tab){
+      const fx=front,rr=17,fy=filmY;
+      rect(c,p,fy+4,fx-p,base-fy-4,1,adhesive,"#c4a77a",.7);
+      if(pc){
+        const lock=p+span*.25;
+        rect(c,lock,fy+4,Math.max(0,Math.min(18,fx-lock)),base-fy-4,1,"#9acfb7");
+      }
+      c.save();
+      c.strokeStyle=filmColor;c.lineWidth=8;c.lineCap="round";
+      c.beginPath();c.moveTo(p,fy);c.lineTo(fx,fy);
+      c.bezierCurveTo(fx+rr*1.45,fy,fx+rr*1.45,fy-rr*2,fx,fy-rr*2);
+      c.lineTo(p+span*.12,fy-rr*2);c.stroke();
+      c.translate(0,-2);c.strokeStyle="#92d8f1";c.lineWidth=1.3;c.stroke();c.restore();
+      rect(c,p+span*.12,fy-rr*2-12,Math.max(0,fx-(p+span*.12)),8,2,"#ddc6a0");
+      arrow(c,fx-6,fy-rr*2-19,p+span*.12,fy-rr*2-19,colors.deep,1.8,6);
+      line(c,fx,fy+5,fx,base,colors.red,2,[3,3]);
+      circle(c,fx,base,3.5,colors.red,"white",1);
+      if(s.sweat){
+        drop(c,p+span*.81,filmY-12,4.1);
+        drop(c,p+span*.91,filmY-8,3.2);
+      }
+    }else{
+      const hinge=over?front:center;
+      const bridgeX=pc?hinge:front;
+      const gapHalf=gap/2;
+      const leftEnd=Math.max(p+8,bridgeX-gapHalf);
+      const rightStart=Math.min(w-p-3,bridgeX+gapHalf);
+      const yAt=x=>x>=bridgeX?filmY:filmY-lift*Math.pow(clamp((bridgeX-x)/Math.max(1,bridgeX-p),0,1),1.15);
+      const leftY=yAt(leftEnd);
+      const sectionPath=(x0,x1,top,bot,fill)=>{
+        if(x1<=x0)return;
+        c.beginPath();c.moveTo(x0,yAt(x0)+top);
+        const n=24;
+        for(let i=1;i<=n;i++){const x=mix(x0,x1,i/n);c.lineTo(x,yAt(x)+top);}
+        for(let i=n;i>=0;i--){const x=mix(x0,x1,i/n);c.lineTo(x,yAt(x)+bot);}
+        c.closePath();c.fillStyle=fill;c.fill();
+      };
+      sectionPath(p,leftEnd,4,29,adhesive);
+      sectionPath(rightStart,w-p,4,29,adhesive);
+      if(pc){
+        const inner=p+span*.76;
+        const innerW=Math.min(26,span*.065);
+        if(inner>rightStart&&inner<w-p-innerW){
+          rect(c,inner,filmY+4,innerW,25,1,grad(c,filmY,29,"#b5dfca","#89bea8"));
+          line(c,inner,filmY+5,inner,base-1,"#72ac95",.8);
+        }
+      }
+      if(cue&&gap>1){
+        const gx=bridgeX-gapHalf;
+        const gy=Math.min(leftY,filmY)+4;
+        const wide=gap;
+        rect(c,gx,gy,wide,base-gy,1,grad(c,gy,base-gy,pe&&press?"#e2f1f7":"#184e70",pe&&press?"#f3f8fb":"#0c344e"));
+        if(!pe||!press){
+          line(c,gx+1,gy+1,gx+1,base-1,"#7ed9ff",1.2);
+          line(c,gx+wide-1,gy+1,gx+wide-1,base-1,"#7ed9ff",1.2);
+        }
+      }
+      function filmPath(){
+        c.beginPath();c.moveTo(p,yAt(p));
+        const stop=pc?leftEnd:bridgeX;
+        for(let i=1;i<=30;i++){
+          const x=mix(p,stop,i/30);c.lineTo(x,yAt(x));
+        }
+        if(pc&&ridge>.01){
+          const rx=Math.max(11,gapHalf+4);
+          c.lineTo(bridgeX-rx,filmY);
+          c.bezierCurveTo(bridgeX-rx*.42,filmY,bridgeX-rx*.45,filmY-ridge,bridgeX,filmY-ridge);
+          c.bezierCurveTo(bridgeX+rx*.45,filmY-ridge,bridgeX+rx*.42,filmY,bridgeX+rx,filmY);
+        }else if(pc){
+          c.quadraticCurveTo(bridgeX,filmY-2*(1-visual),rightStart,filmY);
+        }
+        c.lineTo(w-p,filmY);
+      }
+      c.save();
+      if(s.mode===1){
+        const cuts=[p+span*.36,p+span*.65];
+        c.beginPath();
+        c.rect(p-5,48,cuts[0]-p,base-45);
+        c.rect(cuts[0]+5,48,cuts[1]-cuts[0]-10,base-45);
+        c.rect(cuts[1]+5,48,w-p-cuts[1],base-45);c.clip();
+      }
+      filmPath();c.lineWidth=8.5;c.strokeStyle=filmColor;c.stroke();
+      c.translate(0,-2.1);filmPath();c.lineWidth=1.3;c.strokeStyle="#8ed4ef";c.stroke();c.restore();
+      if(s.mode===1){
+        [p+span*.36,p+span*.65].forEach((x,i)=>{
+          const y=yAt(x);
+          rect(c,x-4,y-5,8,base-y+4,0,"#edf4f8");
+          line(c,x-4,y-4,x-4,base,"#9b8061",.9);
+          line(c,x+4,y-4,x+4,base,"#9b8061",.9);
+          if(s.sweat){
+            const flow=(t*.52+i*.4)%1;
+            drop(c,x,y-6+flow*(base-y+8),3.2);
+          }
+        });
+      }
+      if(s.mode===2){
+        const x=p+span*.63;
+        circle(c,x,yAt(x),7,s.sweat?"#bd5549":"#cfdbdf","#fff",1.6);
+        if(s.sweat)circle(c,x,yAt(x),10+phase*2,null,"#bd554951",1.3);
+      }
+      if(cue&&pe&&visual>.01){
+        c.save();c.globalAlpha=visual;
+        c.lineCap="round";
+        c.beginPath();
+        c.moveTo(bridgeX-11,filmY-2);
+        c.bezierCurveTo(bridgeX-6,filmY-6,bridgeX-5,filmY-ridge-1,bridgeX,filmY-ridge-1);
+        c.bezierCurveTo(bridgeX+5,filmY-ridge-1,bridgeX+6,filmY-6,bridgeX+11,filmY-2);
+        c.strokeStyle="#d9f0f9";c.lineWidth=5;c.stroke();
+        c.strokeStyle="#fff";c.lineWidth=1.3;c.setLineDash([1.5,2.5]);c.stroke();
+        c.restore();
+      }
+      if(cue){
+        const tx=bridgeX;
+        const targetY=pe&&press?filmY-ridge-6:filmY-7;
+        const fromX=clamp(tx,p+16,w-p-16);
+        line(c,fromX,56,tx,targetY,"#78abc5",1,[2,3]);
+        circle(c,tx,targetY,2.3,colors.blue,"#fff",.8);
+      }
+      if(press){
+        const px=p+Math.max(19,(bridgeX-p)*.43);
+        arrow(c,px,65,px,Math.max(73,yAt(px)-10),"#7b93a3",1.6,5);
+      }else{
+        const x=p+Math.min(49,span*.15);
+        arrow(c,x,yAt(x)-11,p+1,yAt(x)-26,colors.deep,1.8,6);
+      }
+      if(!press||over){
+        const fx=pc?bridgeX:front;
+        line(c,p+2,base-1,fx,base-1,colors.red,2.2,press?[3,4]:[]);
+        circle(c,fx,base-1,3.6,colors.red,"#fff",1.2);
+      }
+      if(s.sweat){
+        [.19,.54,.79,.91].forEach((u,i)=>{
+          const x=p+span*u;
+          const yy=yAt(x)-12-3*Math.sin(t*1.6+i);
+          drop(c,x,yy,3.3+(i%2)*.8);
+        });
+        for(let i=0;i<3;i++){
+          const x=p+span*(.25+.25*i);
+          const yy=base+13+Math.sin(t*1.7+i)*2;
+          drop(c,x,yy,2.5);
+        }
+      }
+    }
+    drawPlan(c,w,h,split,p,progress,phase,visual);
+  }
+
+  function drawPlan(c,w,h,split,p,progress,phase,visual){
+    const pc=isPC(),tab=isTab(),press=isPress(),over=exceeded();
+    const narrow=w<440;
+    const zoneH=h-split;
+    const R=Math.min((zoneH-49)/2,narrow?w*.265:w*.23,93);
+    const cx=narrow?p+R+4:p+Math.min(w*.27,170);
+    const cy=split+29+(zoneH-36)/2;
+    const tx=cx+R+Math.max(17,w*.045);
+    const maxText=w-p-tx;
+    const coreR=R*.32;
+    const red=colors.red;
+    const angle=PI;
+    const title=narrow?"B  /  PLAN VIEW":"B  /  PLAN VIEW · ADHESIVE LAYER";
+    label(c,title,p,split+17,colors.muted,10,750,"left",w*.62);
+    label(c,tab?"Tab release":over?"Inward path":pc?"Lateral path":"Edge path",w-p,split+17,over&&!tab?red:colors.deep,10,700,"right",w*.32);
+
+    c.save();
+    c.shadowColor="#17344816";c.shadowBlur=8;c.shadowOffsetY=3;
+    circle(c,cx,cy,R,"#fff","#b9cedb",1.2);
+    c.restore();
+    circle(c,cx,cy,R-3,"#f2e7d4","#dac5a1",.9);
+    const sealColor="#16866d";
+    if(pc){
+      ring(c,cx,cy,R*.88,"#f9f3e8",R*.12);
+      ring(c,cx,cy,R*.58,"#f9f3e8",R*.12);
+      [0,1].forEach(row=>{
+        const rr=R*(row?.60:.84);
+        const count=row?10:13;
+        const step=TAU/count;
+        const offset=row?.34:.03;
+        c.save();c.lineCap="round";
+        for(let i=0;i<count;i++){
+          const start=i*step+offset,end=start+step*.68;
+          c.beginPath();
+          for(let j=0;j<=15;j++){
+            const f=j/15,a=mix(start,end,f);
+            const radial=rr+R*.032*Math.sin(PI*f)*(.5+f);
+            const x=cx+radial*Math.cos(a),y=cy+radial*Math.sin(a);
+            if(!j)c.moveTo(x,y);else c.lineTo(x,y);
+          }
+          c.strokeStyle="#b99663";c.lineWidth=Math.max(4,R*.075);c.stroke();
+          c.strokeStyle="#e5cda4";c.lineWidth=Math.max(2,R*.045);c.stroke();
+        }
+        c.restore();
+      });
+      ring(c,cx,cy,R*.725,"#b9dfcf",R*.105);
+      ring(c,cx,cy,R*.725,sealColor,1.5);
+      ring(c,cx,cy,R*.46,"#a8d7c6",R*.16);
+      ring(c,cx,cy,R*.46,"#08765e",1.6);
+      ring(c,cx,cy,R*.96,"#529fbb",1.3);
+    }else if(s.mode===1){
+      for(let i=0;i<12;i++){
+        const a=i*TAU/12;
+        const x1=cx+Math.cos(a)*R*.64,y1=cy+Math.sin(a)*R*.64;
+        const x2=cx+Math.cos(a+.15)*R*.91,y2=cy+Math.sin(a+.15)*R*.91;
+        line(c,x1,y1,x2,y2,"#fff",5.5);
+        line(c,x1,y1,x2,y2,"#8ba2b0",1.3);
+      }
+    }else{
+      ring(c,cx,cy,R*.8,"#ddc8a5",1);
+      if(s.mode===2)circle(c,cx+R*.5,cy-R*.47,6,s.sweat?red:"#cbd8de","#fff",1.5);
+    }
+    if(aperture()){
+      circle(c,cx,cy,coreR,"#f8fbfc","#7298a9",1.2);
+      circle(c,cx,cy,coreR-4,"#fff","#d3e2eb",1);
+    }else{
+      circle(c,cx,cy,coreR,over&&!tab?"#f6d8d4":"#d4ede3",over&&!tab?red:colors.green,1.1);
+    }
+    label(c,vertical[s.vert].core,cx,cy,over&&!tab?red:colors.ink,narrow?9:10,700,"center",coreR*1.85);
+    if(pc&&showsCue()){
+      if(s.backing==="pe"&&press){
+        ring(c,cx,cy,R*.84,"#eefaff",5.5,PI-.34,PI+.34);
+        ring(c,cx,cy,R*.84,"#6fb9d9",1.2,PI-.34,PI+.34);
+      }else{
+        const spread=(s.backing==="pu"?mix(.31,.055,visual):.23);
+        ring(c,cx,cy,R*.91,"#0b496c",Math.max(2,5*(1-.6*visual)),PI-spread,PI+spread);
+        ring(c,cx,cy,R*.91,"#a6e5ff",1.3,PI-spread,PI+spread);
+      }
+    }
+    if(tab){
+      const a=-.7+progress*1.1;
+      const rr=R*(.92-.44*progress);
+      c.save();c.lineCap="round";
+      ring(c,cx,cy,rr,colors.blue,3.5,-1.1,a+.85);
+      const ex=cx+rr*Math.cos(a+.85),ey=cy+rr*Math.sin(a+.85);
+      circle(c,ex,ey,3.2,colors.blue,"white",1);
+      c.restore();
+      arrow(c,cx+R-5,cy,cx+R+12,cy,colors.deep,2,5);
+    }else if(pc&&!over){
+      const rr=R*.84;
+      const spread=(.33+.82*progress+.04*phase);
+      c.save();c.lineCap="round";
+      c.globalAlpha=press?.67:1;
+      if(press)c.setLineDash([3,3]);
+      line(c,cx-R-5,cy,cx-rr,cy,red,2.8);
+      ring(c,cx,cy,rr,red,2.8,angle-spread,angle+spread);
+      for(const sign of [-1,1]){
+        const a=PI+sign*spread;
+        const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
+        circle(c,x,y,3.5,red,"#fff",1.2);
+        const a0=a-sign*.12;
+        arrow(c,cx+rr*Math.cos(a0),cy+rr*Math.sin(a0),x,y,red,2,5);
+      }
+      c.restore();
+    }else{
+      const distance=over?R*(.24+.43*progress):R*.15;
+      const fx=cx-R+distance;
+      line(c,cx-R-5,cy,fx,cy,red,2.8,press?[4,3]:[]);
+      circle(c,fx,cy,3.5,red,"white",1.1);
+      if(over&&pc){
+        ring(c,cx,cy,R*.84,red,2.2,PI-.24,PI+.24);
+      }
+    }
+    if(s.sweat){
+      const dx=cx-R*.89,dy=cy+R*.43;
+      drop(c,dx,dy,3.4);
+      if(pc&&!over&&!tab){
+        const ex=cx-R*.73;
+        arrow(c,cx-R*.95,cy+R*.21,ex,cy+R*.21,"#1598cb",1.6,4);
+      }
+    }
+
+    const top=cy-R*.66,mid=cy,bottom=cy+R*.66;
+    const callout=(text,sub,y,rr,theta,color)=>{
+      const sx=cx+rr*Math.cos(theta),sy=cy+rr*Math.sin(theta);
+      leader(c,sx,sy,tx-5,y,color);
+      label(c,text,tx,y-3,color,narrow?10.5:11.5,700,"left",maxText);
+      label(c,sub,tx,y+12,colors.muted,narrow?9.5:10.5,500,"left",maxText);
+    };
+    if(pc){
+      callout(narrow?"Staggered rings":"Staggered adhesive rings",narrow?"Non-intersecting":"Non-intersecting segments",top,R*.85,-.76,colors.deep);
+      callout("360° lands",narrow?"Uncut adhesive":"Continuous adhesive annuli",mid,R*.725,-.04,colors.green);
+      callout("Inner collar",aperture()?"Around aperture":"Around core",bottom,R*.46,.83,colors.green);
+    }else{
+      callout(s.mode===1?"Through-cuts":"Stock backing",s.mode===1?"Film interrupted":"Film uncut",top,R*.87,-.76,s.mode===1?colors.red:colors.deep);
+      callout(s.mode===2?"Ink response":"Adhesive",s.mode===2?(s.sweat?"Fluid present":"Dry state"):s.mode===1?"Slit pattern":"Continuous field",mid,R*.69,0,colors.muted);
+      callout(aperture()?"Aperture":"Core region",over&&!tab?"At risk":"Reference zone",bottom,coreR,.85,over&&!tab?colors.red:colors.green);
+    }
+  }
+
+  function drawPlot(){
+    const area=size(plot);if(!area)return;
+    const {c,w,h}=area;
+    const left=31,right=20,top=19,bottom=32;
+    const cw=w-left-right,ch=h-top-bottom;
+    const y=v=>top+ch*(1-v/11.5);
+    const x=i=>left+cw*i/3;
+    const vals=profile();
+    plotGeometry={left,cw,x,y,w,h};
+    const base=y(0);
+    const bandTop=y(2.5);
+    c.fillStyle=grad(c,bandTop,base-bandTop,"#d5f0e5","#eef9f4");
+    c.fillRect(left,bandTop,cw,base-bandTop);
+    c.save();
+    c.beginPath();c.rect(left,top,cw,ch);c.clip();
+    for(let i=0;i<=12;i++){
+      const xx=left+cw*i/12;
+      line(c,xx,top,xx,base,i%4===0?"#d8e5ec":"#ebf1f5",i%4===0?1:.8);
+    }
+    for(let i=0;i<=20;i++){
+      const yy=y(i*.5);
+      line(c,left,yy,w-right,yy,i%5===0?"#d9e5eb":"#e9eff3",i%5===0?1:.65);
+    }
+    c.restore();
+    [0,2.5,5,7.5,10].forEach(v=>{
+      label(c,String(v),left-7,y(v),colors.muted,10,550,"right",left-9);
+    });
+    const smoothPath=()=>{
+      c.beginPath();c.moveTo(x(0),y(vals[0]));
+      for(let i=1;i<4;i++){
+        const mid=(x(i-1)+x(i))/2;
+        c.bezierCurveTo(mid,y(vals[i-1]),mid,y(vals[i]),x(i),y(vals[i]));
+      }
+    };
+    smoothPath();
+    c.lineTo(x(3),base);c.lineTo(x(0),base);c.closePath();
+    c.fillStyle=grad(c,top,ch,"#168dca35","#168dca04");c.fill();
+    line(c,left,bandTop,w-right,bandTop,"#369981",1.2);
+    if(isPC()){
+      line(c,left,y(9.3),w-right,y(9.3),"#08765e",1.25);
+      const lx=left+5,ly=y(9.3)-12;
+      rect(c,lx-3,ly-7,66,14,3,"#e6f5ee");
+      label(c,"9.3 arrest",lx,ly,"#08765e",10,700);
+    }
+    if(!isTab()){
+      line(c,left,y(s.load),w-right,y(s.load),"#b5762c",1.45,[5,4]);
+    }
+    if(s.compare){
+      line(c,left,y(2.4),w-right,y(2.4),"#718898",1.8,[4,4]);
+    }
+    c.save();c.lineCap="round";c.lineJoin="round";
+    smoothPath();c.strokeStyle="#ffffff";c.lineWidth=5;c.stroke();
+    smoothPath();c.strokeStyle=colors.blue;c.lineWidth=2.8;c.stroke();
+    c.restore();
+    if(s.hover>=0){
+      const hx=x(s.hover);
+      line(c,hx,top,hx,base,"#5d91aa",1.1,[3,3]);
+    }
+    vals.forEach((v,i)=>{
+      const active=s.hover===i;
+      if(active)circle(c,x(i),y(v),9,"#087eb91b");
+      circle(c,x(i),y(v),active?5:3.8,active?colors.blue:"#fff",colors.blue,2);
+    });
+    line(c,left,base,w-right,base,"#bfcfda",1);
+    label(c,"N/cm",left,8,colors.muted,9.5,650);
+    const axis=isTab()?["Tab","Bridge","Anchor","Inner"]:shortStations;
+    axis.forEach((name,i)=>{
+      const xx=i===3?w-3:i===0?left-5:x(i);
+      label(c,name,xx,h-13,colors.muted,10.5,600,i===3?"right":i===0?"left":"center",cw/3-4);
+    });
+    if(s.hover>=0){
+      const i=s.hover,tip=$("plotTooltip");
+      const name=isTab()&&i===0?"Designated tab":stations[i];
+      const val=fmt(vals[i])+" N/cm";
+      assignment("zoneName",name);
+      assignment("zoneValue",val);
+      plot.setAttribute("aria-valuenow",String(i));
+      plot.setAttribute("aria-valuetext",name+", modeled "+val);
+      tip.replaceChildren();
+      const add=(tag,text)=>{
+        const n=document.createElement(tag);n.textContent=text;tip.appendChild(n);
+      };
+      add("strong",name);
+      add("span","Modeled: "+val);
+      if(s.compare)add("span","Baseline: 2.4 N/cm");
+      if(isPC()&&!isTab()&&i===3)add("span","Arrest reference");
+      tip.style.display="block";
+      const tw=tip.offsetWidth,th=tip.offsetHeight;
+      const leftPos=clamp(x(i)+(i>=2?-tw-12:12),4,Math.max(4,w-tw-4));
+      const topPos=clamp(y(vals[i])-th-12,5,Math.max(5,h-th-32));
+      tip.style.left=leftPos+"px";
+      tip.style.top=topPos+"px";
+    }else{
+      $("plotTooltip").style.display="none";
+      assignment("zoneName","Hover or touch a station");
+      assignment("zoneValue","— N/cm");
+      plot.setAttribute("aria-valuenow",String(s.focusIndex));
+      plot.setAttribute("aria-valuetext",stations[s.focusIndex]+", modeled "+fmt(vals[s.focusIndex])+" N/cm");
+    }
+  }
+
+  function draw(){
+    if(document.hidden||s.skipped)return;
+    drawScene();drawPlot();
+  }
+  function refresh(){
+    ui();draw();schedule();
+  }
+  function active(){
+    return !s.offscreen&&!s.skipped&&!document.hidden;
+  }
+  function schedule(){
+    if(raf)return;
+    if(active()&&(s.playing||Math.abs(s.press-s.pressTarget)>.001)){
+      raf=requestAnimationFrame(frame);
+    }
+  }
+  function frame(ts){
+    raf=0;
+    if(!active()){last=0;return;}
+    const dt=last?Math.min(.05,(ts-last)/1000):.016;
+    last=ts;
+    if(s.playing)s.time+=dt;
+    if(motion.matches||!s.playing)s.press=s.pressTarget;
+    else{
+      s.press=mix(s.press,s.pressTarget,1-Math.exp(-dt*9));
+      if(Math.abs(s.press-s.pressTarget)<.001)s.press=s.pressTarget;
+    }
+    drawScene();
+    schedule();
+  }
+  function visibility(){
+    if(!active()){
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;last=0;
+    }else{
+      last=0;draw();schedule();
+    }
+  }
+  function change(key,value){
+    if(s[key]===value)return;
+    s[key]=value;
+    if(key==="action"){
+      s.pressTarget=isPress()?1:0;
+      if(motion.matches||!s.playing||isTab())s.press=s.pressTarget;
+    }
+    if(key==="mode"||key==="action"||key==="backing"){
+      s.time=motion.matches?2.4:0;
+      s.hover=-1;
+    }
+    refresh();
+  }
+  ["mode","action","vert","backing"].forEach(key=>{
+    document.querySelectorAll("[data-"+key+"]").forEach(b=>{
+      b.addEventListener("click",()=>change(key,key==="backing"?b.dataset[key]:Number(b.dataset[key])));
+    });
+  });
+  $("indicatorToggle").addEventListener("click",()=>change("indicator",!s.indicator));
+  $("sweatButton").addEventListener("click",()=>change("sweat",!s.sweat));
+  $("compareButton").addEventListener("click",()=>change("compare",!s.compare));
+  slider.addEventListener("input",()=>{
+    s.load=Number(slider.value);
+    refresh();
+  });
+  $("playButton").addEventListener("click",()=>{
+    s.playing=!s.playing;
+    if(!s.playing){
+      s.press=s.pressTarget;
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;
+    }
+    last=0;refresh();
+  });
+  $("resetButton").addEventListener("click",()=>{
+    const offscreen=s.offscreen,skipped=s.skipped;
+    Object.assign(s,defaults(),{offscreen,skipped});
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;last=0;refresh();
+  });
+
+  function inspect(e){
+    if(!plotGeometry)return;
+    const b=plot.getBoundingClientRect();
+    const px=e.clientX-b.left;
+    const i=clamp(Math.round((px-plotGeometry.left)/plotGeometry.cw*3),0,3);
+    if(i!==s.hover){
+      s.hover=i;s.focusIndex=i;drawPlot();
+    }
+  }
+  function clearInspect(){
+    s.hover=-1;drawPlot();
+  }
+  plot.addEventListener("pointerdown",e=>{
+    inspect(e);
+    if(e.pointerType!=="mouse"&&plot.setPointerCapture)plot.setPointerCapture(e.pointerId);
+  });
+  plot.addEventListener("pointermove",inspect);
+  plot.addEventListener("pointerleave",e=>{
+    if(e.pointerType==="mouse"&&document.activeElement!==plot)clearInspect();
+  });
+  plot.addEventListener("pointercancel",clearInspect);
+  plot.addEventListener("focus",()=>{
+    if(s.hover<0){s.hover=s.focusIndex;drawPlot();}
+  });
+  plot.addEventListener("blur",clearInspect);
+  plot.addEventListener("keydown",e=>{
+    let i=s.hover<0?s.focusIndex:s.hover;
+    if(e.key==="ArrowRight"||e.key==="ArrowUp")i++;
+    else if(e.key==="ArrowLeft"||e.key==="ArrowDown")i--;
+    else if(e.key==="Home")i=0;
+    else if(e.key==="End")i=3;
+    else if(e.key==="Escape"){clearInspect();return;}
+    else return;
+    e.preventDefault();
+    s.hover=s.focusIndex=clamp(i,0,3);drawPlot();
+  });
+  document.addEventListener("pointerdown",e=>{
+    if(e.target!==plot&&s.hover>=0)clearInspect();
+  });
+
+  const stage=$("simStage");
+  stage.addEventListener("contentvisibilityautostatechange",e=>{
+    s.skipped=e.skipped;visibility();
+  });
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      s.offscreen=!entries[0].isIntersecting;visibility();
+    },{rootMargin:"100px"});
+    observer.observe(stage);
+  }
+  document.addEventListener("visibilitychange",visibility);
+  if("ResizeObserver" in window){
+    const ro=new ResizeObserver(()=>{if(!s.skipped)draw();});
+    ro.observe(scene);ro.observe(plot);
+  }else{
+    window.addEventListener("resize",draw);
+  }
+  const motionChange=e=>{
+    if(e.matches){
+      s.playing=false;s.press=s.pressTarget;s.time=2.4;
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;last=0;
+    }
+    refresh();
+  };
+  if(motion.addEventListener)motion.addEventListener("change",motionChange);
+  else if(motion.addListener)motion.addListener(motionChange);
+  refresh();
+})();
+</script>
+</body>
+</html>
