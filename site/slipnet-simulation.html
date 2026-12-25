@@ -1,2049 +1,1621 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>SLIP-NET™ V3 — Interactive Barrier Architecture &amp; Two-Zone Cure Simulation</title>
-  <style>
-    :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --ink: #0f172a;
-      --ink-2: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --brand: #0b5d47;
-      --brand-dark: #073d2f;
-      --brand-bright: #10b981;
-      --brand-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --blue: #0284c7;
-      --blue-soft: #f0f9ff;
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.10);
-      --max-w: 1180px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 4.5rem;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    /* ================= Scroll progress bar (pure CSS, opt-in motion) ================= */
-    .scroll-progress {
-      position: fixed;
-      inset-block-start: 0;
-      inset-inline: 0;
-      block-size: 3px;
-      background: linear-gradient(90deg, var(--brand-bright), #34d399, var(--amber));
-      transform-origin: left center;
-      transform: scaleX(0);
-      z-index: 200;
-      pointer-events: none;
-    }
-    @supports (animation-timeline: scroll()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .scroll-progress {
-          animation: scrollGrow linear both;
-          animation-timeline: scroll(root block);
-        }
-      }
-    }
-    @keyframes scrollGrow {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
-    /* ================= Responsive Site Navigation (modern-web-guidance navbar) ================= */
-    .site-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-block-end: 1px solid var(--border);
-    }
-    .header-inner {
-      max-inline-size: var(--max-w);
-      margin-inline: auto;
-      padding: 0.65rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .header-inner > * {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .site-header.is-measuring * {
-      transition: none !important;
-    }
-    .site-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 1.02rem;
-      letter-spacing: -0.02em;
-    }
-    .logo-mark {
-      inline-size: 26px;
-      block-size: 26px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--brand-dark), var(--brand-bright));
-      display: inline-grid;
-      place-items: center;
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-    .logo-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--brand);
-      background: var(--brand-soft);
-      border: 1px solid #a7f3d0;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-    }
-    .menu-button {
-      anchor-name: --menu-button;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-    .menu-button:hover { background: var(--surface-soft); }
-
-    .site-menu {
-      list-style: none;
-      margin: 0;
-      padding: 0.5rem;
-      position: fixed;
-      inset: auto;
-      inset-block-start: 3.85rem;
-      inset-block-start: anchor(--menu-button bottom);
-      inset-inline-end: 1rem;
-      inline-size: min(84dvw, 18rem);
-      max-inline-size: calc(100dvw - 2rem);
-      block-size: fit-content;
-      max-block-size: calc(100dvh - 5rem);
-      margin-block-start: 0.45rem;
-      overflow: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-    @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) { display: none; }
-    }
-    .site-menu[popover]:is(:popover-open, .\:popover-open) {
-      display: grid;
-      gap: 0.25rem;
-    }
-    .site-menu a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.48rem 0.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--ink-2);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .site-menu a:hover {
-      background: var(--surface-soft);
-      color: var(--ink);
-    }
-    .site-menu a[aria-current="page"],
-    .site-menu a.is-active {
-      color: var(--brand-dark);
-      background: var(--brand-soft);
-      box-shadow: inset 0 -2px 0 var(--brand);
-    }
-    .site-menu a.nav-cta {
-      background: var(--brand);
-      color: #ffffff;
-      padding-inline: 0.95rem;
-    }
-    .site-menu a.nav-cta:hover {
-      background: var(--brand-dark);
-      color: #ffffff;
-    }
-
-    .site-header.is-wide .menu-button { display: none; }
-    .site-header.is-wide .site-menu {
-      position: static;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      inline-size: auto;
-      max-inline-size: none;
-      block-size: auto;
-      max-block-size: none;
-      overflow: visible;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-    .site-header.is-wide .site-menu::backdrop { display: none; }
-
-    @media (forced-colors: active) {
-      .site-menu a[aria-current="page"],
-      .site-menu a.is-active {
-        border: 2px solid Highlight;
-      }
-    }
-
-    /* ================= Compact Executive Hero ================= */
-    .hero {
-      background: linear-gradient(135deg, #062c22 0%, #0b4a39 55%, #0f5f49 100%);
-      color: #ffffff;
-      padding: 2.1rem 1.25rem 2.3rem;
-      border-block-end: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .hero-inner {
-      max-inline-size: var(--max-w);
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 1.75rem;
-      align-items: center;
-    }
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 1.25rem; }
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #a7f3d0;
-      margin: 0 0 0.55rem;
-    }
-    .hero h1 {
-      margin: 0 0 0.65rem;
-      font-size: clamp(1.55rem, 2.7vw, 2.25rem);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      font-weight: 800;
-    }
-    .hero-sub {
-      margin: 0 0 1rem;
-      color: #d1fae5;
-      font-size: 0.97rem;
-      max-inline-size: 58ch;
-    }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.28rem 0.68rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(167, 243, 208, 0.35);
-      color: #ecfdf5;
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-    }
-    @media (max-width: 520px) {
-      .hero-metrics { grid-template-columns: 1fr; }
-    }
-    .metric-tile {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 0.85rem 0.9rem;
-    }
-    .metric-val {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #6ee7b7;
-      line-height: 1.15;
-    }
-    .metric-lbl {
-      font-size: 0.74rem;
-      color: #e2e8f0;
-      margin-block-start: 0.25rem;
-      line-height: 1.3;
-    }
-
-    /* ================= Main Container & Sections ================= */
-    main {
-      max-inline-size: var(--max-w);
-      margin-inline: auto;
-      padding: 1.35rem 1.25rem 3.5rem;
-      display: grid;
-      gap: 1.75rem;
-    }
-
-    .notice-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 0.7rem 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-inline-start: 4px solid var(--amber);
-      border-radius: 10px;
-      font-size: 0.84rem;
-      color: var(--ink-2);
-      box-shadow: var(--shadow-sm);
-    }
-    .notice-bar strong { color: var(--ink); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-block-end: 1rem;
-    }
-    .section-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--brand);
-      margin: 0 0 0.2rem;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(1.2rem, 2vw, 1.5rem);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .section-lead {
-      margin: 0.3rem 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-inline-size: 68ch;
-    }
-
-    /* ================= Simulator Layout ================= */
-    .regime-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-end: 1rem;
-      padding: 0.45rem;
-      background: var(--surface-soft);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .regime-btn {
-      flex: 1 1 200px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      padding: 0.6rem 0.9rem;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: start;
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    }
-    .regime-btn small {
-      font-weight: 500;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .regime-btn:hover { background: rgba(255, 255, 255, 0.7); }
-    .regime-btn.is-active {
-      background: var(--surface);
-      border-color: var(--brand);
-      color: var(--brand-dark);
-      box-shadow: var(--shadow-sm);
-    }
-    .regime-btn.is-trap.is-active {
-      border-color: var(--danger);
-      color: #991b1b;
-      background: var(--danger-soft);
-    }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
-      gap: 1.15rem;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .sim-grid { grid-template-columns: 1fr; }
-    }
-
-    .stepper-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-block-end: 0.75rem;
-    }
-    .stage-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-    .stage-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-2);
-      padding: 0.42rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .stage-btn:hover { background: var(--surface-soft); }
-    .stage-btn[aria-current="step"] {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #ffffff;
-    }
-
-    .playback-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .ctrl-btn {
-      border: 1px solid var(--border);
-      background: var(--ink);
-      color: #ffffff;
-      padding: 0.42rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-    .ctrl-btn:hover { background: #1e293b; }
-    .ctrl-btn.secondary {
-      background: var(--surface);
-      color: var(--ink-2);
-    }
-    .ctrl-btn.secondary:hover { background: var(--surface-soft); }
-    .ctrl-btn.secondary.is-on {
-      background: var(--brand-soft);
-      border-color: var(--brand);
-      color: var(--brand-dark);
-    }
-
-    .canvas-shell {
-      position: relative;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      overflow: hidden;
-    }
-    .canvas-shell canvas {
-      display: block;
-      inline-size: 100%;
-      block-size: auto;
-      aspect-ratio: 760 / 430;
-    }
-    .stage-caption {
-      padding: 0.8rem 1rem;
-      background: var(--surface);
-      border-block-start: 1px solid var(--border);
-    }
-    .stage-caption h3 {
-      margin: 0 0 0.25rem;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-    .stage-caption p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--ink-2);
-    }
-
-    /* ================= Controls & Live Telemetry Panel ================= */
-    .panel {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .panel-title {
-      margin: 0;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .slider-group {
-      display: grid;
-      gap: 0.3rem;
-    }
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-    .slider-val {
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      color: var(--brand-dark);
-      font-size: 0.84rem;
-    }
-    input[type="range"] {
-      inline-size: 100%;
-      accent-color: var(--brand);
-      cursor: pointer;
-    }
-    .slider-hint {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.71rem;
-      color: var(--muted);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.62rem 0.72rem;
-    }
-    .kpi-k {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .kpi-v {
-      font-size: 1.02rem;
-      font-weight: 800;
-      margin-block-start: 0.15rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi-sub {
-      font-size: 0.72rem;
-      color: var(--ink-2);
-      margin-block-start: 0.1rem;
-    }
-    .status-good { color: var(--brand); }
-    .status-warn { color: var(--amber); }
-    .status-bad { color: var(--danger); }
-
-    .verdict-box {
-      padding: 0.7rem 0.8rem;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.4;
-      border: 1px solid #a7f3d0;
-      background: var(--brand-soft);
-      color: var(--brand-dark);
-    }
-    .verdict-box.is-trap {
-      border-color: #fecaca;
-      background: var(--danger-soft);
-      color: #991b1b;
-    }
-
-    /* ================= Physics Section ================= */
-    .physics-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: 1.25rem;
-      align-items: center;
-    }
-    @media (max-width: 900px) {
-      .physics-grid { grid-template-columns: 1fr; }
-    }
-    .chart-shell {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 0.75rem;
-    }
-    .chart-shell canvas {
-      display: block;
-      inline-size: 100%;
-      block-size: auto;
-      aspect-ratio: 620 / 330;
-    }
-    .insight-list {
-      display: grid;
-      gap: 0.75rem;
-    }
-    .insight-item {
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-    }
-    .insight-item h3 {
-      margin: 0 0 0.25rem;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-    .insight-item p {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--ink-2);
-    }
-
-    /* ================= Responsive Data Table (modern-web-guidance responsive-table) ================= */
-    .table-wrapper {
-      overflow: auto;
-      max-inline-size: 100%;
-      max-block-size: min(560px, 80dvh);
-      container-type: inline-size;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-    }
-    .score-table {
-      inline-size: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.84rem;
-      --label-2: "PFAS Barrier";
-      --label-3: "PE / Synthetic Latex";
-      --label-4: "Carbonate Biopolymer";
-      --label-5: "SLIP-NET™ V3 Target";
-    }
-    .score-table caption {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .score-table thead {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 2;
-    }
-    .score-table th, .score-table td {
-      padding: 0.72rem 0.85rem;
-      text-align: start;
-      border-block-end: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .score-table thead th {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.02em;
-    }
-    .score-table thead th:last-child {
-      background: var(--brand);
-    }
-    .score-table tbody th {
-      position: sticky;
-      inset-inline-start: 0;
-      z-index: 1;
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--ink);
-      min-inline-size: 11.5rem;
-    }
-    .score-table tbody td:last-child {
-      background: var(--brand-soft);
-      color: var(--brand-dark);
-      font-weight: 600;
-    }
-    .tag {
-      display: inline-block;
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .tag-pass { background: #d1fae5; color: #065f46; }
-    .tag-fail { background: #fee2e2; color: #991b1b; }
-    .tag-warn { background: #fef3c7; color: #92400e; }
-
-    @container (width < 660px) {
-      .score-table, .score-table thead, .score-table tbody, .score-table tr, .score-table th, .score-table td {
-        display: block;
-      }
-      .score-table thead { display: none; }
-      .score-table tr {
-        margin-block-end: 0.85rem;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-      .score-table tbody th {
-        position: sticky;
-        inset-block-start: 0;
-        z-index: 2;
-        background: #0f172a;
-        color: #ffffff;
-      }
-      .score-table td {
-        display: grid;
-        grid-template-columns: 10.5rem 1fr;
-        gap: 0.5rem;
-      }
-      .score-table td::before {
-        font-weight: 700;
-        color: var(--muted);
-        font-size: 0.78rem;
-      }
-      .score-table td:nth-child(2)::before { content: var(--label-2) ": "; }
-      .score-table td:nth-child(3)::before { content: var(--label-3) ": "; }
-      .score-table td:nth-child(4)::before { content: var(--label-4) ": "; }
-      .score-table td:nth-child(5)::before { content: var(--label-5) ": "; color: var(--brand-dark); }
-    }
-
-    /* ================= Evaluation Steps & CTA ================= */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
-      margin-block-end: 1.25rem;
-    }
-    @media (max-width: 800px) {
-      .steps-grid { grid-template-columns: 1fr; }
-    }
-    .step-card {
-      border: 1px solid var(--border);
-      border-block-start: 3px solid var(--brand);
-      border-radius: 12px;
-      padding: 1rem;
-      background: var(--surface-soft);
-    }
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      inline-size: 24px;
-      block-size: 24px;
-      border-radius: 6px;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-block-end: 0.45rem;
-    }
-    .step-card h3 {
-      margin: 0 0 0.3rem;
-      font-size: 0.94rem;
-    }
-    .step-card p {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--ink-2);
-    }
-
-    .cta-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #073d2f 100%);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 1.25rem 1.4rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .cta-banner h3 {
-      margin: 0 0 0.2rem;
-      font-size: 1.08rem;
-    }
-    .cta-banner p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--brand-bright);
-      color: #052e16;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: 9px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .btn-primary:hover { background: #34d399; }
-    @media (prefers-reduced-motion: no-preference) {
-      .btn-primary:hover { transform: translateY(-1px); }
-    }
-
-    .site-footer {
-      max-inline-size: var(--max-w);
-      margin-inline: auto;
-      padding: 0 1.25rem 2.2rem;
-      color: var(--muted);
-      font-size: 0.78rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f5f8fa">
+<title>Patent #2 — SLIP-NET™ V3 | Interactive Barrier Architecture</title>
+<style>
+:root{
+  --bg:#f5f8fa;--white:#ffffff;--ink:#102235;--text:#344c60;--muted:#576e81;
+  --line:#dce5ec;--blue:#087bb8;--green:#087d62;--ice:#edf6fb;--mint:#edf8f4;
+  --gold:#ae701e;--amber:#96520d;--rust:#a54738;--soft:#f7fafc;
+  --shadow:0 3px 8px #10223503,0 12px 34px #10223505;
+  --radius:18px;--max:1192px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,a{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer;color:inherit}
+a{color:var(--blue);text-underline-offset:4px}
+button{background:white;border:1px solid var(--line);border-radius:9px;font-weight:600;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+button:hover{border-color:#a5c5d7;background:#f4f9fc}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #258ec7;outline-offset:4px}
+button:active{transform:translateY(1px)}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,4.2vw,62px);font-weight:670;letter-spacing:-.059em}
+h2{font-size:clamp(24px,2.35vw,32px);font-weight:660}
+h3{font-size:17px;font-weight:650;letter-spacing:-.022em}
+p{color:var(--text)}
+sub{line-height:0}
+.wrap{width:min(var(--max),calc(100% - 80px));margin-inline:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);line-height:1.5}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.dot{display:inline-block;height:7px;width:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:650;line-height:1.4;letter-spacing:.025em;padding:5px 10px;border-radius:30px;border:1px solid #d5e7f2;background:var(--ice);color:#08689b}
+.badge.green{color:var(--green);background:var(--mint);border-color:#d2eae0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;min-height:44px;font-size:13px;font-weight:650;line-height:1.4;border-radius:9px;text-decoration:none;transition:background .2s,box-shadow .2s}
+.primary{background:var(--ink);color:white;border:1px solid var(--ink)}
+.primary:hover{background:#203f58;box-shadow:0 4px 12px #10223519}
+.green-btn{background:var(--green);color:white;border:1px solid var(--green)}
+.green-btn:hover{background:#06684f}
+.topbar{background:#ffffffef;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.navinner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-size:18px;font-weight:750;letter-spacing:-.055em;text-decoration:none;white-space:nowrap}
+.brandmark{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:var(--ink);color:white}
+.version{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--muted);padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+.navlinks{display:flex;align-items:center;gap:27px}
+.navlinks a{font-size:13px;font-weight:550;color:var(--muted);text-decoration:none}
+.navlinks a:hover,.navlinks a[aria-current]{color:var(--blue)}
+.menu-btn{display:none;width:42px;height:42px;align-items:center;justify-content:center}
+.hero{padding:55px 0 31px;display:grid;grid-template-columns:1.42fr 1fr;gap:60px;align-items:center}
+.hero .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.hero .eyebrow:before{content:"";display:block;height:2px;width:24px;background:var(--blue)}
+.hero h1 span{display:block;color:var(--blue)}
+.hero .lead{font-size:16px;line-height:1.65;margin-top:18px;max-width:58ch}
+.application{font-size:12px;font-weight:550;color:var(--muted);margin-top:17px}
+.hero-summary{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px 25px;box-shadow:var(--shadow)}
+.summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px}
+.summary-top h2{font-size:14px;letter-spacing:-.01em}
+.summary-item{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:15px;border-top:1px solid #e7edf2;padding:15px 0}
+.summary-item:last-child{padding-bottom:2px}
+.summary-item dt{font-size:31px;font-weight:650;letter-spacing:-.055em;line-height:1.1;color:var(--green)}
+.summary-item:first-child dt{color:var(--blue)}
+.summary-item dd{font-size:13px;color:var(--muted);line-height:1.45}
+.summary-item dd strong{display:block;color:var(--ink);font-weight:650;margin-bottom:2px}
+.notice{display:flex;align-items:flex-start;gap:15px;border:1px solid #cce1ee;background:#edf6fb;border-radius:13px;padding:19px 22px;margin-bottom:26px}
+.notice-icon{display:grid;place-items:center;color:var(--blue);background:#fff;border:1px solid #d6e8f3;width:33px;height:33px;border-radius:50%;flex-shrink:0}
+.notice h2{font-size:14px;letter-spacing:-.01em;margin:1px 0 5px}
+.notice p{font-size:13px;line-height:1.65;max-width:112ch}
+.notice a{font-weight:650;color:#076998}
+main{display:grid;gap:26px;padding-bottom:34px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:23px}
+.section-head .eyebrow{margin-bottom:7px}
+.section-head p:not(.eyebrow){font-size:14px;max-width:75ch;margin-top:8px;line-height:1.6}
+.section-head>.badge{margin-top:3px;flex-shrink:0}
+.regimes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.regime{padding:15px 16px;display:flex;align-items:flex-start;text-align:left;gap:11px;border-radius:12px;line-height:1.4}
+.radio{display:flex;justify-content:center;align-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid #b4c7d3;flex-shrink:0;margin-top:2px}
+.regime[aria-pressed="true"]{background:#f0f8fc;border-color:#72b7da;box-shadow:inset 0 0 0 .5px #72b7da}
+.regime[aria-pressed="true"] .radio{border-color:var(--blue)}
+.regime[aria-pressed="true"] .radio:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.regime strong,.regime small{display:block}
+.regime strong{font-size:14px;font-weight:650}
+.regime small{font-size:12px;font-weight:450;color:var(--muted);margin-top:4px}
+.regime:last-child[aria-pressed="true"]{background:#fff8f2;border-color:#dba67e;box-shadow:none}
+.regime:last-child[aria-pressed="true"] .radio{border-color:var(--amber)}
+.regime:last-child[aria-pressed="true"] .radio:after{background:var(--amber)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(315px,1fr);gap:22px;align-items:start}
+.stage-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:4px;background:#f1f5f8;border:1px solid #e6edf2;border-radius:11px;margin-bottom:12px}
+.stage-tabs button{background:transparent;border:1px solid transparent;font-size:12px;min-height:44px;padding:7px 3px;color:var(--muted);line-height:1.3}
+.stage-tabs button span{font-size:10px;margin-right:4px;color:#73899b}
+.stage-tabs button:hover{color:var(--blue)}
+.stage-tabs button[aria-pressed="true"]{background:white;color:var(--blue);border-color:#d5e4ed;box-shadow:0 2px 4px #10223509}
+.stage-tabs button[aria-pressed="true"] span{color:var(--blue)}
+.diagram{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#f7fafc}
+.figure-top{padding:15px 17px 9px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.figure-top strong{font-size:12px;font-weight:650}
+.figure-top span{font-size:11px;color:var(--muted)}
+.canvas-wrap{position:relative}
+canvas{display:block;width:100%;max-width:100%;height:100%}
+#stageCanvas{height:clamp(300px,26vw,350px)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 19px;padding:10px 14px 16px;font-size:11px;line-height:1.45;color:var(--text)}
+.legend span,.chart-legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.caption{background:white;border-top:1px solid var(--line);padding:17px 19px;min-height:116px}
+.caption .eyebrow{font-size:10px;margin-bottom:5px}
+.caption h3{font-size:16px;margin-bottom:6px}
+.caption p:last-child{font-size:13px;line-height:1.6}
+.transport{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px}
+.transport-group{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;min-height:40px;font-size:12px}
+.control[aria-pressed="true"]{background:var(--ice);color:var(--blue);border-color:#a5cee5}
+.control.primary{min-width:91px}
+.control.primary:hover{background:#203f58;color:white}
+.transport-status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.transport-status .dot{color:var(--green)}
+.transport-status.paused .dot{color:#8298aa}
+.tour-track{height:3px;background:#e8eff4;margin-top:12px;border-radius:3px;overflow:hidden}
+#tourProgress{width:100%;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fbfcfd}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:21px}
+.panel-heading h3{font-size:16px}
+.panel-heading span{font-size:11px;color:var(--muted)}
+.slider{margin-bottom:21px}
+.slider label{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slider output{font-size:14px;color:var(--blue);font-weight:700;white-space:nowrap}
+input[type=range]{display:block;appearance:none;-webkit-appearance:none;height:24px;width:100%;background:transparent;margin:7px 0 3px;cursor:pointer;--fill:50%}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--blue) 0 var(--fill),#dfe8ee var(--fill) 100%);border-radius:8px}
+input[type=range]::-moz-range-track{height:5px;background:linear-gradient(to right,var(--blue) 0 var(--fill),#dfe8ee var(--fill) 100%);border-radius:8px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid white;box-shadow:0 0 0 1px var(--blue),0 2px 4px #10223522;border-radius:50%;background:var(--blue);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid white;box-shadow:0 0 0 1px var(--blue);background:var(--blue);border-radius:50%}
+.hints{display:flex;justify-content:space-between;gap:5px;font-size:10.5px;line-height:1.4;color:var(--muted)}
+.hints span:nth-child(2){text-align:center}
+.hints span:last-child{text-align:right}
+.hints .target{color:var(--green);font-weight:600}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.kpi-head{font-size:11px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.kpi{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.kpi dt{font-size:11px;color:var(--muted);font-weight:550}
+.kpi dd{font-size:21px;letter-spacing:-.04em;font-weight:650;line-height:1.3;margin:4px 0;color:var(--green)}
+.kpi small{font-size:10.5px;color:var(--muted);line-height:1.35;display:block}
+.kpi dd.warn{color:var(--amber)}
+.kpi dd.bad{color:var(--rust)}
+.kpi dd.words{font-size:17px;min-height:27px;display:flex;align-items:center}
+.verdict{margin-top:12px;background:var(--mint);border:1px solid #cee9df;padding:13px;border-radius:10px}
+.verdict strong{display:block;font-size:13px;color:var(--green);margin-bottom:4px}
+.verdict p{font-size:12px;line-height:1.55}
+.verdict.caution{background:#fff8ee;border-color:#eedcc2}
+.verdict.caution strong{color:var(--amber)}
+.panel-note{font-size:11px;margin-top:12px;color:var(--muted)}
+.model-foot{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted)}
+.model-foot svg{margin-top:2px}
+.model-foot p{font-size:12px;color:var(--muted)}
+.chart-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:28px;align-items:start}
+.chart-box{border:1px solid var(--line);border-radius:13px;padding:18px;background:white}
+.chart-box h3{font-size:15px}
+.chart-legend{display:flex;gap:9px 18px;flex-wrap:wrap;font-size:11px;color:var(--text);margin-top:14px}
+.linekey{width:19px;border-top:3px solid var(--green);display:inline-block}
+.linekey.dry{border-color:#a96443;border-top-style:dashed}
+.linekey.live{border-color:var(--blue);border-top-style:dotted}
+.chart-area{position:relative;margin-top:7px}
+#kineticsCanvas{height:290px;touch-action:pan-y;cursor:crosshair;border-radius:5px}
+.tooltip{position:absolute;pointer-events:none;z-index:2;background:#102235f5;color:white;border:1px solid #30475a;border-radius:10px;padding:11px 13px;width:174px;max-width:calc(100% - 8px);font-size:11px;box-shadow:0 6px 18px #10223522}
+.tooltip[hidden]{display:none}
+.tooltip strong{display:block;margin-bottom:6px;font-size:12px}
+.tooltip div{display:flex;justify-content:space-between;gap:6px;margin-top:3px;color:#e3edf4}
+.tooltip b{color:white}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0;border-block:1px solid var(--line);gap:8px;margin-top:3px}
+.readout div{font-size:11px;color:var(--muted)}
+.readout b{display:block;color:var(--ink);font-size:16px;font-weight:650;letter-spacing:-.025em}
+.readout div:last-child b{color:var(--blue)}
+.chart-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+.insights{display:grid;gap:0}
+.insight{display:grid;grid-template-columns:30px 1fr;gap:13px;padding:19px 0;border-bottom:1px solid var(--line)}
+.insight:first-child{padding-top:5px}
+.insight:last-child{border-bottom:none;padding-bottom:4px}
+.num{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font-size:12px;font-weight:700;color:var(--blue);background:var(--ice)}
+.insight h3{font-size:16px;margin:4px 0 7px}
+.insight p{font-size:13px;line-height:1.65}
+.insight strong{color:var(--ink);font-weight:650}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:600}
+details p{font-size:13px;line-height:1.65;margin-top:10px;max-width:100ch}
+.table-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:13px;line-height:1.5}
+th,td{text-align:left;padding:16px 15px;vertical-align:top;border-bottom:1px solid #e5ecf1;overflow-wrap:anywhere}
+thead th{font-size:12px;background:#f4f7f9;color:var(--text);font-weight:650;vertical-align:middle}
+thead th:first-child{width:20%}
+thead th:last-child{width:24%;background:#e2f4ec;color:#075f4c}
+tbody th{font-weight:650;color:var(--ink)}
+tbody td{color:var(--text)}
+tbody td:last-child{background:#f0f9f5;color:#08634f;font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>th,tbody tr:hover>td:not(:last-child){background:#f7fafc}
+td small{display:block;font-size:11.5px;font-weight:450;margin-top:3px;color:var(--muted)}
+.table-note{font-size:12px;color:var(--muted);margin-top:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.step{background:var(--soft);border:1px solid #e2eaf0;border-radius:12px;padding:20px}
+.step .num{background:white;border:1px solid #d6e7f0;margin-bottom:15px}
+.step h3{font-size:16px;margin-bottom:9px}
+.step p{font-size:13px;line-height:1.65}
+.cta{background:var(--ink);color:white;border-radius:13px;padding:26px 27px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.cta h3{font-size:22px;margin-bottom:8px}
+.cta p{font-size:13px;color:#c7d8e6;max-width:60ch}
+.cta .btn{background:white;color:var(--ink);font-size:14px;padding:13px 18px}
+.cta .btn:hover{background:#e8f5fc}
+.cta-actions{display:grid;justify-items:center;gap:9px}
+.cta-actions>a:not(.btn){color:#d2e8f5;font-size:12px;text-decoration:none;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:0 0 34px}
+footer a{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:1050px){
+  .wrap{width:calc(100% - 48px)}
+  .hero{gap:32px}
+  .navlinks{gap:17px}
+  .navlinks a{font-size:12px}
+  .card{padding:23px}
+  .labgrid{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(298px,1fr)}
+  .panel{padding:16px}
+  .stage-tabs button span{display:block;margin:0 0 3px}
+  .summary-item{grid-template-columns:85px 1fr}
+  .summary-item dt{font-size:27px}
+  .hero-summary{padding:20px}
+  .regime{padding:13px 12px}
+  .chart-grid{gap:20px}
+  th,td{padding:13px 11px}
+}
+@media(max-width:880px){
+  .navinner{height:64px;gap:12px}
+  .navlinks{display:none}
+  .menu-btn{display:flex}
+  .navlinks.open{display:grid;position:absolute;top:calc(100% + 6px);right:24px;padding:8px;background:white;border:1px solid var(--line);border-radius:12px;width:min(260px,calc(100% - 48px));box-shadow:0 12px 30px #10223515;gap:2px}
+  .navlinks a{padding:12px 14px;font-size:14px;border-radius:7px}
+  .navlinks a:hover{background:var(--ice)}
+  .navinner>.btn{margin-left:auto}
+  .hero{grid-template-columns:1fr;gap:26px;padding:38px 0 25px}
+  .hero h1 span{display:inline}
+  .hero .lead{max-width:68ch}
+  .hero-summary dl{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+  .summary-item{display:block;padding:14px 0 0}
+  .summary-item dt{margin-bottom:7px}
+  .labgrid,.chart-grid{grid-template-columns:1fr}
+  .stage-tabs button span{display:inline;margin:0 4px 0 0}
+  .panel{padding:21px}
+  .slider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .slider{margin:0}
+  .slider label{display:grid;gap:4px}
+  .hints{font-size:10px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .chart-grid{gap:24px}
+  .insights{grid-template-columns:repeat(3,1fr);gap:18px}
+  .insight,.insight:first-child{display:block;padding:0;border-bottom:none}
+  .insight .num{margin-bottom:12px}
+  #stageCanvas{height:350px}
+  .regime strong{font-size:13px}
+  .regime small{font-size:11px}
+  .steps{gap:10px}
+  .step{padding:15px}
+}
+@media(max-width:720px){
+  .regimes{grid-template-columns:1fr;gap:7px;margin-bottom:17px}
+  .regime{padding:12px 14px}
+  .regime small{font-size:12px}
+  .regime strong{font-size:14px}
+  .slider-grid{grid-template-columns:1fr;gap:20px}
+  .slider label{display:flex}
+  .hints{font-size:11px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .steps,.insights{grid-template-columns:1fr}
+  .insight,.insight:first-child{display:grid;grid-template-columns:30px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:17px}
+  .insight:last-child{border:0;padding-bottom:0}
+  .section-head{flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .section-head>.badge{margin-top:0}
+  .table-frame{border:0;border-radius:0;overflow:visible}
+  table,tbody,tr,th,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody{display:grid;gap:14px}
+  tbody tr{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  tbody th{background:#f0f5f8;font-size:14px;padding:13px 14px}
+  tbody td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:12px 14px;font-size:12px}
+  tbody td:before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:11.5px}
+  tbody td:last-child:before{color:var(--green)}
+  tbody tr td:last-child{border-bottom:0}
+  tbody tr:last-child>*:not(:last-child){border-bottom:1px solid #e5ecf1}
+  .step{padding:18px}
+  .step .num{margin-bottom:12px}
+  .cta{padding:23px;gap:18px}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 28px)}
+  html{scroll-padding-top:76px}
+  .navinner{height:59px;gap:8px}
+  .brand{font-size:16px;gap:7px}
+  .brandmark{width:30px;height:30px;border-radius:8px}
+  .brandmark svg{width:21px}
+  .version{display:none}
+  .navinner>.btn{font-size:11px;padding:9px 11px;min-height:37px}
+  .navinner>.btn svg{display:none}
+  .menu-btn{width:37px;height:37px}
+  .navlinks.open{right:14px}
+  .hero{padding:32px 2px 21px;gap:21px}
+  .hero .eyebrow{font-size:10px;gap:7px;margin-bottom:11px}
+  h1{font-size:clamp(34px,9.5vw,44px);line-height:1.1}
+  .hero .lead{font-size:14px;margin-top:15px}
+  .application{font-size:11px;margin-top:13px}
+  .hero-summary{padding:16px;border-radius:13px}
+  .summary-top{padding-bottom:10px}
+  .summary-top h2{font-size:13px}
+  .summary-top .badge{font-size:10px;padding:4px 8px}
+  .hero-summary dl{grid-template-columns:1fr;gap:0}
+  .summary-item{display:grid;grid-template-columns:76px 1fr;padding:12px 0;gap:10px}
+  .summary-item dt{font-size:25px;margin:0}
+  .summary-item dd{font-size:12px}
+  .notice{padding:15px 14px;gap:10px;margin-bottom:17px}
+  .notice-icon{width:25px;height:25px}
+  .notice-icon svg{width:15px}
+  .notice h2{font-size:13px;line-height:1.4}
+  .notice p{font-size:12px}
+  main{gap:17px;padding-bottom:24px}
+  .card{padding:17px 14px;border-radius:15px}
+  .section-head p:not(.eyebrow){font-size:13px}
+  .section-head .eyebrow{font-size:10px}
+  .section-head h2{font-size:24px}
+  .regime{padding:12px;gap:10px}
+  .regime strong{font-size:13px}
+  .regime small{font-size:11.5px}
+  .stage-tabs{gap:2px;padding:3px}
+  .stage-tabs button{font-size:10.5px;font-weight:600;padding:7px 1px;min-height:49px;overflow-wrap:normal}
+  .stage-tabs button span{display:block;margin:0 0 4px;font-size:10px}
+  #stageCanvas{height:306px}
+  .figure-top{padding:13px 12px 6px}
+  .figure-top strong{font-size:11px}
+  .figure-top span{font-size:10px}
+  .legend{padding:9px 10px 14px;gap:7px 12px;font-size:10px}
+  .swatch{width:8px;height:8px}
+  .caption{padding:15px;min-height:0}
+  .caption h3{font-size:15px}
+  .caption p:last-child{font-size:12.5px}
+  .transport{gap:9px}
+  .transport-group{gap:5px;width:100%}
+  .control{font-size:11.5px;min-height:40px;gap:5px;padding:9px 10px;flex:1}
+  .control.primary{min-width:0}
+  .transport-status{font-size:11px}
+  .panel{padding:15px}
+  .hints{font-size:10px}
+  .kpi{padding:11px 10px}
+  .kpi dd{font-size:20px}
+  .kpi dd.words{font-size:16px}
+  .model-foot{margin-top:18px;padding-top:13px}
+  .model-foot p{font-size:11.5px}
+  .chart-box{padding:13px 10px}
+  .chart-box h3{font-size:14px}
+  .chart-legend{gap:7px 12px;font-size:10px}
+  .linekey{width:15px}
+  #kineticsCanvas{height:245px}
+  .readout{grid-template-columns:repeat(2,1fr);gap:11px}
+  .chart-note{font-size:11px}
+  .cta{padding:19px 16px}
+  .cta h3{font-size:20px}
+  .cta-actions{width:100%}
+  .cta .btn{width:100%;font-size:13px;padding:12px 9px}
+  footer{font-size:11px;gap:8px;padding-bottom:24px}
+}
+@media(max-width:355px){
+  .navinner>.btn{font-size:10px;padding:8px}
+  .brand{font-size:14px}
+  .stage-tabs button{font-size:9.5px}
+  .transport-group .control{padding:8px 4px;font-size:10px}
+  .slider label{font-size:12px}
+  .slider output{font-size:12px}
+  .kpi dd.words{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  button:active{transform:none}
+}
+@media(forced-colors:active){
+  button[aria-pressed=true]{outline:2px solid Highlight}
+  .swatch,.dot,.radio{border:1px solid CanvasText}
+}
+@media print{
+  .topbar,.transport,.tour-track,.menu-btn,.tooltip{display:none!important}
+  body{background:white}
+  .wrap{width:100%}
+  .card,.hero-summary{box-shadow:none;break-inside:avoid}
+  .hero{padding:15px 0}
+  .cta{background:white;color:var(--ink);border:1px solid var(--line)}
+  .cta p,.cta a{color:var(--ink)!important}
+}
+</style>
 </head>
-<body>
-  <div class="scroll-progress" aria-hidden="true"></div>
+<body id="top">
+<header class="topbar">
+  <div class="wrap navinner">
+    <a class="brand" href="#top" aria-label="SLIP-NET V3 overview">
+      <span class="brandmark" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 28 28" fill="none">
+          <path d="M3 9 14 3l11 6-11 6L3 9Z" stroke="#8ed7f6" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m3 14 11 6 11-6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m3 19 11 6 11-6" stroke="#6ddbb7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      SLIP-NET™ <span class="version">V3</span>
+    </a>
+    <nav class="navlinks" id="navigation" aria-label="Main navigation">
+      <a href="#simulator">Interactive lab</a>
+      <a href="#physics">Cure kinetics</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#evaluate">Evaluation</a>
+    </nav>
+    <a class="btn primary" href="mailto:david@surplusdocket.com?subject=SLIP-NET%20V3%20Mutual%20NDA%20%2F%20Bench%20Protocol">Request NDA
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="menu-btn" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner" id="headerInner">
-      <a class="site-logo" href="#top">
-        <span class="logo-mark" aria-hidden="true">SN</span>
-        <span>SLIP-NET™</span>
-        <span class="logo-badge">V3</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <span>Menu</span>
-        </button>
-
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#simulator" aria-current="page">Interactive Lab</a></li>
-          <li><a href="#physics">Why Dry Ovens Fail</a></li>
-          <li><a href="#scorecard">Scorecard</a></li>
-          <li><a href="#evaluate">Evaluation Path</a></li>
-          <li><a class="nav-cta" href="mailto:david@surplusdocket.com?subject=SLIP-NET%20V3%20Mutual%20NDA%20%2F%20Bench%20Protocol">Request NDA / Protocol</a></li>
-        </ul>
-      </nav>
+<div class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <p class="eyebrow">Patent #2 &nbsp; / &nbsp; Pre-NDA R&amp;D overview</p>
+      <h1 id="heroTitle">Paperboard barriers.<br><span>A two-zone cure.</span></h1>
+      <p class="lead">SLIP-NET™ V3 is a proposed PFAS-free, 100% latex-free architecture for grease and water holdout. A cold-mixed biopolymer and mineral layer pairs with a plant-wax seal to target crease integrity and fiber recovery.</p>
+      <p class="application">Patent pending &nbsp;·&nbsp; U.S. App. Nos. 64/199,413 &amp; 64/206,902</p>
     </div>
-  </header>
+    <aside class="hero-summary" aria-label="Modeled architecture highlights">
+      <div class="summary-top">
+        <h2>Architecture at a glance</h2>
+        <span class="badge"><i class="dot"></i>Modeled targets</span>
+      </div>
+      <dl>
+        <div class="summary-item">
+          <dt>~6.7×</dt>
+          <dd><strong>Crosslinking lift</strong>Humidified Zone 1 vs. dry-oven reference</dd>
+        </div>
+        <div class="summary-item">
+          <dt>0%</dt>
+          <dd><strong>PFAS and latex</strong>Design excludes fluorochemicals, synthetic latex and natural rubber latex</dd>
+        </div>
+        <div class="summary-item">
+          <dt>52°C</dt>
+          <dd><strong>Neutral OCC-E repulping</strong>Solid-wax recovery target below the ~84°C wax melt point</dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
+  <aside class="notice" role="note" aria-labelledby="noticeTitle">
+    <span class="notice-icon" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </span>
+    <div>
+      <h2 id="noticeTitle">Pre-NDA Epistemic Notice</h2>
+      <p>All performance metrics are computational projections or proposed engineering targets. They have not been physically validated in bench or mill trials and are not guaranteed. The schematics are conceptual, not experimental observations. We invite independent partner verification under a <a href="#evaluate">Mutual NDA</a>. Exact formulations and the 100 g bench protocol remain confidential.</p>
+    </div>
+  </aside>
+</div>
+
+<main class="wrap">
+  <section class="card" id="simulator" aria-labelledby="simTitle">
+    <div class="section-head">
       <div>
-        <p class="hero-eyebrow">Patent-Pending Barrier Platform &bull; U.S. App. Nos. 64/199,413 &amp; 64/206,902</p>
-        <h1>PFAS-Free, 100% Latex-Free Paperboard Barrier Architecture</h1>
-        <p class="hero-sub">
-          Cold-mixed natural biopolymer, platy mineral, and nonionic plant-wax barrier engineered for two-zone humidified curing, 180&deg; crease integrity, and clean 52&deg;C neutral OCC-E repulpability.
-        </p>
-        <div class="hero-pills">
-          <span class="pill">Zero PFAS &amp; Zero Latex</span>
-          <span class="pill">Ambient Tap-Water Mix</span>
-          <span class="pill">Single-Pass &amp; Two-Pass Tracks</span>
-          <span class="pill">Partner Evaluation Under $0 NDA</span>
+        <p class="eyebrow">01 &nbsp;/&nbsp; Interactive lab</p>
+        <h2 id="simTitle">Explore the barrier architecture</h2>
+        <p>Compare coating routes, adjust the drying conditions and follow the proposed film from cold mixing through repulping.</p>
+      </div>
+      <span class="badge green"><i class="dot"></i>Computational model</span>
+    </div>
+
+    <div class="regimes" role="group" aria-label="Coating route presets">
+      <button class="regime" data-regime="single" aria-pressed="true">
+        <span class="radio" aria-hidden="true"></span>
+        <span><strong>Single-pass · Two-zone</strong><small>Humidified pre-cure, then a dry 135°C wax melt.</small></span>
+      </button>
+      <button class="regime" data-regime="double" aria-pressed="false">
+        <span class="radio" aria-hidden="true"></span>
+        <span><strong>Two-pass · Pure wax</strong><small>Grease-resistant basecoat with a separate nonionic wax topcoat.</small></span>
+      </button>
+      <button class="regime" data-regime="dry" aria-pressed="false">
+        <span class="radio" aria-hidden="true"></span>
+        <span><strong>Dry-oven control</strong><small>Single-zone comparison at 0.02 atm and 130°C.</small></span>
+      </button>
+    </div>
+
+    <div class="labgrid">
+      <div>
+        <div class="stage-tabs" role="group" aria-label="Process stages">
+          <button data-stage="0" aria-pressed="false" aria-label="Stage 1, cold bath"><span>01</span>Bath</button>
+          <button data-stage="1" aria-pressed="false" aria-label="Stage 2, planar coating"><span>02</span>Coat</button>
+          <button data-stage="2" aria-pressed="true" aria-label="Stage 3, two-zone cure"><span>03</span>Cure</button>
+          <button data-stage="3" aria-pressed="false" aria-label="Stage 4, 180 degree fold and holdout"><span>04</span>Fold</button>
+          <button data-stage="4" aria-pressed="false" aria-label="Stage 5, 52 degree repulping"><span>05</span>Repulp</button>
         </div>
+
+        <figure class="diagram">
+          <div class="figure-top">
+            <strong id="figTitle">Film cross-section</strong>
+            <span>Conceptual · Not to scale</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="stageCanvas" role="img" aria-label="Conceptual two-zone cure cross-section" aria-describedby="stageDesc">Conceptual coating process schematic. See the stage description below.</canvas>
+          </div>
+          <div class="legend" id="stageLegend" aria-label="Schematic legend"></div>
+          <figcaption class="caption" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="stageIndex">Stage 03 / 05</p>
+            <h3 id="stageTitle">Humidified pre-cure → dry wax melt</h3>
+            <p id="stageDesc">Zone 1 retains liquid water while raising the wet-film temperature. Zone 2 then dries the film and melts the carnauba surface seal.</p>
+          </figcaption>
+        </figure>
+
+        <div class="transport">
+          <div class="transport-group" role="group" aria-label="Simulation playback">
+            <button id="playButton" class="control primary" aria-label="Pause simulation">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>
+              <span id="playLabel">Pause</span>
+            </button>
+            <button id="tourButton" class="control" aria-pressed="false" aria-label="Automatic stage tour">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11m-3-3 3 3-3 3M13.5 11.5h-11m3 3-3-3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Auto-tour
+            </button>
+            <button id="resetButton" class="control" aria-label="Reset simulation and all process inputs">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6a5.5 5.5 0 1 1-.1 4M3 2v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reset
+            </button>
+          </div>
+          <div class="transport-status" id="playStatus"><i class="dot"></i><span id="statusText">Playing</span></div>
+        </div>
+        <div class="tour-track" id="tourTrack" hidden aria-hidden="true"><div id="tourProgress"></div></div>
       </div>
 
-      <div class="hero-metrics" aria-label="Key architectural highlights">
-        <div class="metric-tile">
-          <div class="metric-val">~6.7&times;</div>
-          <div class="metric-lbl">Modeled crosslinking lift with humidified Zone 1 vs. dry lab oven</div>
+      <aside class="panel" aria-labelledby="controlTitle">
+        <div class="panel-heading">
+          <h3 id="controlTitle">Process inputs</h3>
+          <span id="presetStatus">Single-pass preset</span>
         </div>
-        <div class="metric-tile">
-          <div class="metric-val">0%</div>
-          <div class="metric-lbl">Fluorochemicals, synthetic latex, or natural rubber latex</div>
+        <div class="slider-grid">
+          <div class="slider">
+            <label for="humidity">Zone 1 water vapor <output id="humidityOut" for="humidity">0.40 atm</output></label>
+            <input type="range" id="humidity" min="0.02" max="0.60" step="0.02" value="0.40" aria-describedby="humidityHint">
+            <div class="hints" id="humidityHint"><span>0.02 dry</span><span class="target">0.35–0.45 target</span><span>0.60 steam</span></div>
+          </div>
+          <div class="slider">
+            <label for="temperature"><span id="tempLabel">Zone 2 peak temperature</span> <output id="tempOut" for="temperature">135°C</output></label>
+            <input type="range" id="temperature" min="70" max="160" step="5" value="135" aria-describedby="tempHint">
+            <div class="hints" id="tempHint"><span>70°C</span><span>~84°C melt</span><span class="target">135–150°C</span></div>
+          </div>
+          <div class="slider">
+            <label for="hardness">Water hardness <output id="hardOut" for="hardness">150 ppm</output></label>
+            <input type="range" id="hardness" min="0" max="250" step="25" value="150" aria-describedby="hardHint">
+            <div class="hints" id="hardHint"><span>0 DI</span><span>150 tap</span><span>250 ppm CaCO₃</span></div>
+          </div>
         </div>
-        <div class="metric-tile">
-          <div class="metric-val">52&deg;C</div>
-          <div class="metric-lbl">Solid-wax neutral OCC-E repulping (below carnauba T<sub>m</sub>)</div>
+
+        <div class="rule"></div>
+        <p class="kpi-head">Modeled outputs</p>
+        <dl class="kpis">
+          <div class="kpi">
+            <dt>Wet-bulb</dt>
+            <dd id="wetValue">—</dd>
+            <small id="wetSub">Zone 1 wet film</small>
+          </div>
+          <div class="kpi">
+            <dt>Projected cure</dt>
+            <dd id="cureValue">—</dd>
+            <small>Production / lab</small>
+          </div>
+          <div class="kpi">
+            <dt>Wax coalescence</dt>
+            <dd class="words" id="waxValue">—</dd>
+            <small id="waxSub">~84°C melt point</small>
+          </div>
+          <div class="kpi">
+            <dt>52°C repulp</dt>
+            <dd class="words">Solid wax</dd>
+            <small>Zero-stickies target</small>
+          </div>
+        </dl>
+        <div class="verdict" id="verdict" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="verdictTitle">Two-zone target window</strong>
+          <p id="verdictText">The selected conditions support the proposed pre-cure and wax-sealing sequence.</p>
         </div>
-      </div>
+        <p class="panel-note">Hardness changes the bath illustration. It is not a variable in the cure interpolation.</p>
+        <div id="modelAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      </aside>
+    </div>
+    <div class="model-foot">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 4.5v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <p><strong>How to read the model.</strong> The controls use the original illustrative interpolation. Reference projections, including ~82.7°C wet-bulb and ~69–90% cure, are shown separately from calculated slider outputs. Differences reflect the simplified interpolation, not measured variability.</p>
     </div>
   </section>
 
-  <main>
-    <div class="notice-bar" role="note">
+  <section class="card" id="physics" aria-labelledby="physicsTitle">
+    <div class="section-head">
       <div>
-        <strong>Pre-Trial Computational &amp; Conceptual Overview:</strong> Interactive visuals below illustrate qualitative V3 process mechanics and pre-trial bench targets—not completed physical lab test results. Exact formulations, stoichiometry, and the 100 g bench protocol are shared exclusively under a $0 Mutual NDA or partner CDA.
+        <p class="eyebrow">02 &nbsp;/&nbsp; Cure kinetics</p>
+        <h2 id="physicsTitle">The wet-bulb bottleneck</h2>
+        <p>Dry air can cool a wet coating faster than it heats. The proposed two-zone route separates crosslinking from the final wax melt.</p>
+      </div>
+      <span class="badge">Modeled comparison</span>
+    </div>
+
+    <div class="chart-grid">
+      <figure class="chart-box">
+        <h3>Crosslinking conversion vs. drying time</h3>
+        <div class="chart-legend" aria-label="Chart series">
+          <span><i class="linekey"></i>V3 reference</span>
+          <span><i class="linekey dry"></i>Dry control</span>
+          <span><i class="linekey live"></i>Current inputs</span>
+        </div>
+        <div class="chart-area" id="chartArea">
+          <canvas id="kineticsCanvas" tabindex="0" role="slider" aria-label="Inspect modeled crosslinking conversion by drying time" aria-valuemin="0" aria-valuemax="35" aria-valuenow="35" aria-describedby="chartHelp">Interactive modeled conversion chart. Dry-oven reference 10.4%, V3 production reference 69.2%.</canvas>
+          <div class="tooltip" id="chartTooltip" hidden aria-hidden="true">
+            <strong id="tipTime">35 s</strong>
+            <div>V3 reference <b id="tipV3"></b></div>
+            <div>Dry control <b id="tipDry"></b></div>
+            <div>Current inputs <b id="tipCurrent"></b></div>
+          </div>
+        </div>
+        <div class="readout" aria-label="Selected drying time and modeled conversion">
+          <div>Drying time<b id="timeReadout">35 s</b></div>
+          <div>V3 reference<b id="refReadout">69.2%</b></div>
+          <div>Dry control<b id="dryReadout">10.4%</b></div>
+          <div>Current inputs<b id="liveReadout">—</b></div>
+        </div>
+        <figcaption id="chartHelp" class="chart-note">Hover, tap or use the arrow keys to inspect the curves. The 20 s divider marks the modeled zone transition. Production time: 0–35 s. Lab-oven reference: 45 s + 60 s. Curves are illustrative, not trial data.</figcaption>
+      </figure>
+
+      <div class="insights">
+        <article class="insight">
+          <span class="num">01</span>
+          <div><h3>Dry air limits the cure</h3>
+          <p>At ~0.02 atm water vapor, the modeled wet film stays near <strong>51°C</strong>. Early drying can trap ammonia and limit projected crosslinking to <strong>~10–16%</strong>.</p></div>
+        </article>
+        <article class="insight">
+          <span class="num">02</span>
+          <div><h3>Humidity preserves mobility</h3>
+          <p>Zone 1 water vapor of ≥0.15 atm, with a <strong>~0.35–0.45 atm target</strong>, is projected to raise the wet film to ~80–85°C. Reference cure is ~69% in production and ~75–90% in lab convection, a ~6.7× production lift over the dry control.</p></div>
+        </article>
+        <article class="insight">
+          <span class="num">03</span>
+          <div><h3>Dry heat closes the surface</h3>
+          <p>A <strong>135°C</strong> dry finishing zone is intended to melt carnauba above its ~84°C transition. The cooled wax is expected to remain solid in <strong>52°C</strong> neutral OCC-E repulping.</p></div>
+        </article>
+      </div>
+    </div>
+    <details>
+      <summary>Model scope and interpretation</summary>
+      <p>The source model uses an illustrative humidity interpolation for wet-bulb temperature and production/lab conversion, with the original 10.4% and 69.2% production reference curves. The time plot is a sigmoidal visualization of conversion, not a new kinetic solution or a physical measurement.</p>
+      <p>The dry-trap indicator activates below 0.14 atm. The wax display distinguishes below-melt conditions, partial melting from 84°C to below 95°C, and full coalescence at 95°C or above in the illustrative model. The proposed finishing range is ≥110–135°C, with 135–150°C shown as the higher operating target. Neither wax state nor projected crosslinking establishes a verified barrier or repulpability result.</p>
+    </details>
+  </section>
+
+  <section class="card" id="scorecard" aria-labelledby="scoreTitle">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 &nbsp;/&nbsp; Executive scorecard</p>
+        <h2 id="scoreTitle">Barrier performance targets</h2>
+        <p>Compare the proposed V3 evaluation criteria with qualitative incumbent profiles. The highlighted column defines partner verification objectives.</p>
+      </div>
+      <span class="badge green">Pre-trial targets</span>
+    </div>
+
+    <div class="table-frame">
+      <table>
+        <caption class="sr-only">Qualitative paperboard barrier comparison and unvalidated SLIP-NET V3 targets</caption>
+        <thead>
+          <tr>
+            <th scope="col">Evaluation criterion</th>
+            <th scope="col">PFAS barrier</th>
+            <th scope="col">PE / synthetic latex</th>
+            <th scope="col">Carbonate biopolymer</th>
+            <th scope="col">SLIP-NET™ V3 target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">PFAS &amp; latex profile</th>
+            <td data-label="PFAS barrier"><span>Ban / phase-out exposure</span></td>
+            <td data-label="PE / synthetic latex"><span>Plastic / EU SUPD risk</span></td>
+            <td data-label="Carbonate biopolymer"><span>PFAS-free</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>0% PFAS · 0% latex</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Ambient tap-water pot stability</th>
+            <td data-label="PFAS barrier"><span>Stable</span></td>
+            <td data-label="PE / synthetic latex"><span>Stable</span></td>
+            <td data-label="Carbonate biopolymer"><span>CO₂ open-pan skinning risk</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>24–72 h covered pot<small>Up to 250 ppm CaCO₃</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Thermal cure &amp; film integrity</th>
+            <td data-label="PFAS barrier"><span>Film-free</span></td>
+            <td data-label="PE / synthetic latex"><span>Film coalescence</span></td>
+            <td data-label="Carbonate biopolymer"><span>CO₂ crater / pinhole risk</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>Zero-CO₂ two-zone cure<small>Non-chelating architecture</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Grease &amp; water holdout</th>
+            <td data-label="PFAS barrier"><span>Kit 12<small>Poor water holdout</small></span></td>
+            <td data-label="PE / synthetic latex"><span>Kit 12<small>Low Cobb</small></span></td>
+            <td data-label="Carbonate biopolymer"><span>Crease cracking risk</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>Kit ≥ 9–12<small>Cobb₆₀ &lt; 10–15 g/m²</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">52°C neutral OCC-E repulp</th>
+            <td data-label="PFAS barrier"><span>Repulps</span></td>
+            <td data-label="PE / synthetic latex"><span>Film rejects / stickies</span></td>
+            <td data-label="Carbonate biopolymer"><span>Repulps</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>≤ 15 wt% pass criterion<small>Solid carnauba · zero stickies target</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Coater architecture</th>
+            <td data-label="PFAS barrier"><span>Size press</span></td>
+            <td data-label="PE / synthetic latex"><span>Extrusion / blade</span></td>
+            <td data-label="Carbonate biopolymer"><span>Blade / rod</span></td>
+            <td data-label="SLIP-NET™ V3 target"><span>Rod / blade / curtain<small>1- or 2-pass drop-in target</small></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Qualitative comparison only. Incumbent performance and regulatory applicability vary by formulation, substrate and jurisdiction. No comparative physical trials or compliance certifications are represented.</p>
+  </section>
+
+  <section class="card" id="evaluate" aria-labelledby="evalTitle">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">04 &nbsp;/&nbsp; Partner evaluation</p>
+        <h2 id="evalTitle">From projection to independent verification</h2>
+        <p>A staged bench screen is proposed before pilot-coater time or licensing discussions. Partners may use a $0 Mutual NDA or their own CDA.</p>
       </div>
     </div>
 
-    <!-- ================= SECTION 1: INTERACTIVE ANIMATED SIMULATOR ================= -->
-    <section class="card" id="simulator" aria-labelledby="sim-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">1. Interactive Process Visualization</p>
-          <h2 id="sim-heading">Explore SLIP-NET™ V3 vs. the Dry-Oven Failure Trap</h2>
-          <p class="section-lead">Switch coating regimes or adjust Zone 1 humidity and Zone 2 temperature to see how wet-bulb control unlocks rapid zero-CO<sub>2</sub> crosslinking and full wax coalescence.</p>
-        </div>
+    <div class="steps">
+      <article class="step">
+        <span class="num">01</span>
+        <h3>Agree on confidentiality</h3>
+        <p>Use a 2-page Mutual NDA or partner CDA to access the 4-variant, 100 g V3 bench protocol, commercial-grade specifications and FDA 21 CFR mapping.</p>
+      </article>
+      <article class="step">
+        <span class="num">02</span>
+        <h3>Screen the cure mechanism</h3>
+        <p>Proposed Day-1 gate: a 60-second clear-brine compatibility screen and 2-sheet A/B drawdown comparing dry and humidified curing on C1S, SBS or MG kraft.</p>
+      </article>
+      <article class="step">
+        <span class="num">03</span>
+        <h3>Verify the scorecard</h3>
+        <p>Assess flat and 180° creased Kit, Cobb₆₀, WVTR, stack blocking, 52°C OCC-E and alkaline broke recovery. Advance only if the agreed criteria are met.</p>
+      </article>
+    </div>
+    <div class="cta">
+      <div>
+        <h3>Review the V3 bench protocol</h3>
+        <p>Request a confidential technical review and independent screening plan.</p>
+        <p style="margin-top:9px">David Mahler · Principal Inventor · East Sandwich, MA</p>
       </div>
-
-      <div class="regime-bar" role="group" aria-label="Process regime presets">
-        <button type="button" class="regime-btn is-active" data-regime="v3_single">
-          <span>SLIP-NET™ V3 — Single-Pass Two-Zone</span>
-          <small>Humidified Zone 1 (~82&deg;C wet-bulb) + Dry 135&deg;C Carnauba Melt</small>
-        </button>
-        <button type="button" class="regime-btn" data-regime="v3_twopass">
-          <span>SLIP-NET™ V3 — Two-Pass Pure-Wax Topcoat</span>
-          <small>Crosslinked OGR Basecoat + Pure Nonionic Wax Topcoat (0% Polymer Emulsion)</small>
-        </button>
-        <button type="button" class="regime-btn is-trap" data-regime="dry_trap">
-          <span>Failure Mode — Dry Single-Zone Lab Oven</span>
-          <small>Evaporative cooling pins wet film at ~51&deg;C, stalling cure near ~10–16%</small>
-        </button>
+      <div class="cta-actions">
+        <a class="btn" href="mailto:david@surplusdocket.com?subject=SLIP-NET%20V3%20Mutual%20NDA%20%2F%20Bench%20Protocol&amp;body=David%2C%0A%0AI%20would%20like%20to%20review%20the%20SLIP-NET%20V3%20Mutual%20NDA%20and%20bench%20protocol%20for%20independent%20partner%20evaluation.%0A%0AOrganization%3A%0AContact%3A">
+          Request NDA &amp; Bench Protocol
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="mailto:david@surplusdocket.com">david@surplusdocket.com</a>
       </div>
+    </div>
+  </section>
+</main>
 
-      <div class="sim-grid">
-        <div>
-          <div class="stepper-row">
-            <div class="stage-tabs" role="group" aria-label="Five process stages">
-              <button type="button" class="stage-btn" data-stage="0" aria-current="step">1. Cold Bath</button>
-              <button type="button" class="stage-btn" data-stage="1">2. Planar Coat</button>
-              <button type="button" class="stage-btn" data-stage="2">3. Two-Zone Cure</button>
-              <button type="button" class="stage-btn" data-stage="3">4. 180&deg; Fold &amp; Oil</button>
-              <button type="button" class="stage-btn" data-stage="4">5. 52&deg;C Repulp</button>
-            </div>
-            <div class="playback-controls">
-              <button type="button" class="ctrl-btn secondary" id="btnAutoTour">Auto-Tour</button>
-              <button type="button" class="ctrl-btn" id="btnPlayPause">Pause</button>
-            </div>
-          </div>
+<footer class="wrap">
+  <span>SLIP-NET™ V3 · Non-confidential R&amp;D overview<br>U.S. App. Nos. 64/199,413 &amp; 64/206,902</span>
+  <span>Unlisted partner evaluation · Computational projections only<br><a href="mailto:david@surplusdocket.com">david@surplusdocket.com</a></span>
+</footer>
 
-          <div class="canvas-shell">
-            <canvas id="stageCanvas" width="760" height="430" aria-label="Animated cross-section of SLIP-NET V3 barrier coating process"></canvas>
-            <div class="stage-caption">
-              <h3 id="stageTitle">Stage 1: Ambient Cold Tap-Water Dispersion</h3>
-              <p id="stageDesc">Trace orthophosphate suppresses free tap-water Ca²⁺ while nonionic carnauba wax stays electrolyte-stable—preventing premature tank gelation and open-pan skinning.</p>
-            </div>
-          </div>
-        </div>
+<script>
+(function(){
+"use strict";
 
-        <aside class="panel" aria-label="Interactive process controls and telemetry">
-          <h3 class="panel-title">
-            <span>Live Process Controls</span>
-            <span style="font-size:0.72rem;font-weight:600;color:var(--muted);">Illustrative Model</span>
-          </h3>
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+const mix = (a,b,t) => a+(b-a)*t;
+const TAU = Math.PI*2;
+const smooth = x => x*x*(3-2*x);
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const C = {
+  ink:"#102235",text:"#344c60",muted:"#576e81",line:"#dce5ec",
+  blue:"#087bb8",blueDeep:"#076b9f",green:"#087d62",greenDeep:"#06614d",
+  wax:"#ce913b",waxDark:"#9b631e",mineral:"#607b90",fiber:"#b48c57",
+  rust:"#a54738",water:"#60b6db",white:"#ffffff"
+};
 
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="slHumidity">Zone 1 Water Vapor (p<sub>H2O</sub>)</label>
-              <span class="slider-val" id="valHumidity">0.40 atm</span>
-            </div>
-            <input type="range" id="slHumidity" min="0.02" max="0.60" step="0.02" value="0.40" />
-            <div class="slider-hint"><span>0.02 (Dry Oven)</span><span>0.35–0.45 (V3 Target)</span><span>0.60 (Steam)</span></div>
-          </div>
+const menu=$("navigation"),menuButton=$("menuButton");
+function closeMenu(){
+  menu.classList.remove("open");
+  menuButton.setAttribute("aria-expanded","false");
+  menuButton.setAttribute("aria-label","Open navigation");
+}
+menuButton.addEventListener("click",()=>{
+  const open=menu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(open));
+  menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+});
+document.addEventListener("click",e=>{
+  if(!menuButton.contains(e.target)&&!menu.contains(e.target))closeMenu();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&menu.classList.contains("open")){closeMenu();menuButton.focus();}
+});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+if("IntersectionObserver" in window){
+  const navObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        menu.querySelectorAll("a").forEach(a=>{
+          if(a.getAttribute("href")==="#"+entry.target.id)a.setAttribute("aria-current","location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    });
+  },{rootMargin:"-15% 0px -65% 0px"});
+  all("main>section").forEach(s=>navObserver.observe(s));
+}
 
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="slTemp">Zone 2 Peak Temp (&deg;C)</label>
-              <span class="slider-val" id="valTemp">135&deg;C</span>
-            </div>
-            <input type="range" id="slTemp" min="70" max="160" step="5" value="135" />
-            <div class="slider-hint"><span>70&deg;C (Below T<sub>m</sub>)</span><span>84&deg;C Wax Melt</span><span>135–150&deg;C</span></div>
-          </div>
+const presets={
+  single:{h:.40,T:135,name:"Single-pass preset"},
+  double:{h:.40,T:135,name:"Two-pass preset"},
+  dry:{h:.02,T:130,name:"Dry-oven preset"}
+};
+const defaults=()=>({
+  regime:"single",stage:2,h:.40,T:135,hard:150,
+  playing:!motion.matches,tour:false,elapsed:0,t:0
+});
+let state=defaults();
+const stageCanvas=$("stageCanvas"),chartCanvas=$("kineticsCanvas");
+const stageCtx=stageCanvas.getContext("2d");
+const chartCtx=chartCanvas.getContext("2d");
+const regimeButtons=all("[data-regime]");
+const stageButtons=all("[data-stage]");
+const sliders=[$("humidity"),$("temperature"),$("hardness")];
+let stageSize={w:0,h:0}, chartSize={w:0,h:0};
+let displayed={h:state.h,T:state.T,hard:state.hard};
+let chartTime=35, chartActive=false;
+let chartGeom=null;
+let lastTime=0,raf=0,annTimer=0;
+let stageVisible=true;
+const TOUR_SECONDS=5.5;
 
-          <div class="slider-group">
-            <div class="slider-label">
-              <label for="slHardness">Tap-Water Hardness (CaCO<sub>3</sub>)</label>
-              <span class="slider-val" id="valHardness">150 ppm</span>
-            </div>
-            <input type="range" id="slHardness" min="0" max="250" step="25" value="150" />
-            <div class="slider-hint"><span>0 ppm (DI)</span><span>150 ppm (Tap)</span><span>250 ppm (Hard)</span></div>
-          </div>
+function metrics(h=state.h,T=state.T){
+  const twet=51.0+42.5*Math.pow(Math.max(0,h-.02)/.58,.72);
+  const prod=Math.min(92,Math.max(10.4,10.4+138*Math.pow(Math.max(0,h-.02),.88)));
+  const lab=Math.min(96,Math.max(15,prod*1.28));
+  return {twet,prod,lab,full:T>=95,partial:T>=84&&T<95,dry:h<.14};
+}
+function waxName(m){
+  return m.full?"Full seal":m.partial?"Partial melt":"Uncoalesced";
+}
+function setText(id,value){
+  const el=$(id);
+  if(el.textContent!==value)el.textContent=value;
+}
+function setSlider(el,value,formatted){
+  el.value=String(value);
+  el.style.setProperty("--fill",100*(value-Number(el.min))/(Number(el.max)-Number(el.min))+"%");
+  el.setAttribute("aria-valuetext",formatted);
+}
+function announce(){
+  clearTimeout(annTimer);
+  annTimer=setTimeout(()=>{
+    const m=metrics();
+    setText("modelAnnouncement",`Modeled wet-bulb ${m.twet.toFixed(1)} degrees Celsius. Projected cure ${Math.round(m.prod)} to ${Math.round(m.lab)} percent. Wax: ${waxName(m)}.`);
+  },350);
+}
 
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="kpi-k">Zone 1 Wet-Bulb</div>
-              <div class="kpi-v status-good" id="kpiTwet">82.7&deg;C</div>
-              <div class="kpi-sub" id="kpiTwetSub">Rapid NH<sub>3</sub> strip</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-k">Modeled Cure</div>
-              <div class="kpi-v status-good" id="kpiCure">69%–90%</div>
-              <div class="kpi-sub" id="kpiCureSub">Prod / Lab range</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-k">Wax Coalescence</div>
-              <div class="kpi-v status-good" id="kpiWax">Full Seal</div>
-              <div class="kpi-sub" id="kpiWaxSub">Above 84&deg;C T<sub>m</sub></div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-k">52&deg;C Repulp</div>
-              <div class="kpi-v status-good" id="kpiRepulp">Clean Solid</div>
-              <div class="kpi-sub">Zero soft stickies</div>
-            </div>
-          </div>
-
-          <div class="verdict-box" id="verdictBox">
-            <strong>V3 Target Window Active:</strong> Humidified Zone 1 keeps the film fluid near 83&deg;C so NH<sub>3</sub> strips cleanly and Ca(Alg)<sub>2</sub> crosslinks before Zone 2 melts the carnauba seal.
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================= SECTION 2: WHY DRY OVENS FAIL ================= -->
-    <section class="card" id="physics" aria-labelledby="physics-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">2. First-Principles Kinetic Discovery</p>
-          <h2 id="physics-heading">Why Conventional Dry Lab Ovens Stall — and How Two-Zone Fixes It</h2>
-          <p class="section-lead">Coupled thermodynamic &amp; evaporation modeling revealed a hidden wet-bulb bottleneck that explains why dry-oven bench drawdowns under-cure—and how a simple bench steam pan resolves it.</p>
-        </div>
-      </div>
-
-      <div class="physics-grid">
-        <div class="chart-shell">
-          <canvas id="kineticsCanvas" width="620" height="330" aria-label="Comparison chart of wet-film temperature and crosslinking conversion for Two-Zone humidified cure versus dry lab oven"></canvas>
-        </div>
-
-        <div class="insight-list">
-          <div class="insight-item">
-            <h3>1. The ~51&deg;C Evaporative-Cooling Trap</h3>
-            <p>In a dry forced-air oven (p<sub>H2O</sub> &approx; 0.02 atm), rapid evaporation cools the wet coating to ~51&deg;C regardless of dwell time. Ammonia stays trapped and the film dries solid at only ~10–16% modeled crosslinking.</p>
-          </div>
-          <div class="insight-item">
-            <h3>2. Humidified Zone 1 Unlocks 6.7&times; Higher Cure</h3>
-            <p>Raising Zone 1 water vapor pressure (&ge; 0.15 atm; ~0.35–0.45 atm target) elevates wet-film temperature to ~80–85&deg;C while keeping liquid water present—driving ~69% cure on production dryers and ~75–90% in lab convection ovens.</p>
-          </div>
-          <div class="insight-item">
-            <h3>3. Dry Zone 2 Seals Carnauba Above T<sub>m</sub> (~84&deg;C)</h3>
-            <p>Once crosslinked, dry 135&deg;C Zone 2 air finishes drying and melts the nonionic carnauba wax into a continuous moisture barrier that re-solidifies into non-tacky flakes for 52&deg;C neutral OCC-E repulping.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SECTION 3: RESPONSIVE EXECUTIVE SCORECARD ================= -->
-    <section class="card" id="scorecard" aria-labelledby="scorecard-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">3. Comparative Evaluation Matrix</p>
-          <h2 id="scorecard-heading">Target Performance vs. Incumbent Barrier Approaches</h2>
-          <p class="section-lead">Qualitative engineering comparison of target SLIP-NET™ V3 bench criteria against incumbent paperboard barrier systems.</p>
-        </div>
-      </div>
-
-      <div tabindex="0" role="region" aria-labelledby="scorecard-caption" class="table-wrapper">
-        <table class="score-table">
-          <caption id="scorecard-caption">Qualitative comparison of PFAS, PE/synthetic latex, carbonate biopolymer, and SLIP-NET V3 target criteria</caption>
-          <thead>
-            <tr>
-              <th scope="col">Evaluation Criterion</th>
-              <th scope="col">PFAS Barrier</th>
-              <th scope="col">PE / Synthetic Latex</th>
-              <th scope="col">Carbonate Biopolymer</th>
-              <th scope="col">SLIP-NET™ V3 Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">PFAS &amp; Latex Compliance</th>
-              <td><span class="tag tag-fail">Banned / Phased Out</span></td>
-              <td><span class="tag tag-warn">Plastic / EU SUPD Risk</span></td>
-              <td><span class="tag tag-pass">PFAS-Free</span></td>
-              <td><span class="tag tag-pass">0% PFAS &bull; 0% Latex</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Ambient Tap-Water Pot Stability</th>
-              <td><span class="tag tag-pass">Stable</span></td>
-              <td><span class="tag tag-pass">Stable</span></td>
-              <td><span class="tag tag-fail">CO<sub>2</sub> Open-Pan Skinning</span></td>
-              <td><span class="tag tag-pass">24–72 h Covered Pot</span> (up to 250 ppm CaCO<sub>3</sub>)</td>
-            </tr>
-            <tr>
-              <th scope="row">Thermal Cure &amp; Film Integrity</th>
-              <td><span class="tag tag-pass">Film-Free</span></td>
-              <td><span class="tag tag-pass">Coalesces</span></td>
-              <td><span class="tag tag-fail">CO<sub>2</sub> Crater Pinholes</span></td>
-              <td><span class="tag tag-pass">Zero-CO<sub>2</sub> Two-Zone</span> (Non-Chelating Cure)</td>
-            </tr>
-            <tr>
-              <th scope="row">Grease (Kit) &amp; Water (Cobb<sub>60</sub>)</th>
-              <td><span class="tag tag-warn">Kit 12 / Poor Water</span></td>
-              <td><span class="tag tag-pass">Kit 12 / Low Cobb</span></td>
-              <td><span class="tag tag-warn">Crease Cracking</span></td>
-              <td><span class="tag tag-pass">Target Kit &ge; 9–12</span> &bull; Cobb<sub>60</sub> &lt; 10–15 g/m&sup2;</td>
-            </tr>
-            <tr>
-              <th scope="row">52&deg;C Neutral OCC-E Repulp</th>
-              <td><span class="tag tag-pass">Repulps</span></td>
-              <td><span class="tag tag-fail">Film Rejects / Stickies</span></td>
-              <td><span class="tag tag-pass">Repulps</span></td>
-              <td><span class="tag tag-pass">&le; 15 wt% Pass</span> (Solid Carnauba, Zero Stickies)</td>
-            </tr>
-            <tr>
-              <th scope="row">Coater Architecture</th>
-              <td>Size Press</td>
-              <td>Extrusion / Blade</td>
-              <td>Blade / Rod</td>
-              <td><span class="tag tag-pass">Drop-In Rod / Blade / Curtain</span> (1- or 2-Pass)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ================= SECTION 4: PARTNER EVALUATION PATH ================= -->
-    <section class="card" id="evaluate" aria-labelledby="eval-heading">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">4. Joint Bench Screening Path</p>
-          <h2 id="eval-heading">Fast, Low-Friction Lab Validation ($0 Mutual NDA / CDA)</h2>
-          <p class="section-lead">Designed so an application lab can verify emulsion stability and Two-Zone crosslinking in a single afternoon before committing pilot coater time.</p>
-        </div>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>$0 Mutual NDA / Partner CDA</h3>
-          <p>Sign your standard CDA (or a 2-page mutual NDA) to receive the complete V3 4-variant 100 g bench protocol, commercial grade specs, and FDA 21 CFR mapping.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Day-1 Emulsion &amp; A/B Cure Gate</h3>
-          <p>Run a 60-second clear-brine emulsion compatibility gate, followed by a 2-sheet A/B drawdown (Dry Oven vs. Two-Zone Humidified Cure) on target C1S / SBS / MG kraft.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Scorecard &amp; Pilot Scale-Up</h3>
-          <p>Evaluate flat &amp; 180&deg; creased Kit, Cobb<sub>60</sub>, WVTR, stack blocking, and dual repulpability (52&deg;C OCC-E &amp; alkaline broke), then advance to pilot coater and licensing terms.</p>
-        </div>
-      </div>
-
-      <div class="cta-banner">
-        <div>
-          <h3>Ready to Review the V3 Bench Protocol Under NDA?</h3>
-          <p>David Mahler &bull; Principal Inventor, SLIP-NET™ &bull; East Sandwich, MA &bull; U.S. App. Nos. 64/199,413 &amp; 64/206,902</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn-primary" href="mailto:david@surplusdocket.com?subject=SLIP-NET%20V3%20Mutual%20NDA%20%2F%20Bench%20Protocol">Request NDA &amp; Protocol</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>SLIP-NET™ V3 Non-Confidential Technical Overview &bull; U.S. App. Nos. 64/199,413 &amp; 64/206,902</span>
-    <span>Unlisted Partner Evaluation Page (noindex) &bull; david@surplusdocket.com</span>
-  </footer>
-
-  <script>
-    // Feature-detect Popover API per modern-web-guidance navbar
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      const s = document.createElement("script");
-      s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
-      document.head.appendChild(s);
+function stageContent(){
+  const m=metrics(),two=state.regime==="double";
+  const good=!m.dry&&m.full;
+  const content=[
+    {
+      fig:"Covered dispersion vessel",
+      title:"Ambient cold tap-water dispersion",
+      desc:`The proposed 20–1,200 cP bath uses a covered vessel near pH 8.2. Trace orthophosphate is intended to control free calcium at up to 250 ppm CaCO₃ while the nonionic wax remains dispersed. Selected hardness: ${state.hard} ppm.`,
+      legend:[[C.mineral,"Platy mineral"],[C.blue,"Bound Ca²⁺"],[C.wax,"Carnauba wax"]]
+    },
+    {
+      fig:"Planar film deposition",
+      title:two?"Basecoat followed by pure wax":"Single-pass planar coating",
+      desc:two?"A grease-resistant basecoat receives a second, pure nonionic carnauba topcoat with 0% polymer emulsion. The schematic separates the passes for clarity.":"A non-atomized rod, blade, air-knife or curtain lays down a continuous film. Platy minerals are intended to align below CPVC across the moving paperboard.",
+      legend:[[C.mineral,"Platy mineral"],[C.wax,"Wax"],["#c8aa7a","Paperboard"]]
+    },
+    {
+      fig:"Film cross-section",
+      title:m.dry?"Evaporative cooling limits crosslinking":!m.full?"Pre-cure with incomplete wax melting":"Humidified pre-cure → dry wax melt",
+      desc:m.dry?"The low-vapor condition is modeled to form a dry surface skin before sufficient NH₃ escapes. A hot oven alone does not remove this wet-film limitation.":!m.full?"The wet-film cure and wax seal are separate steps. The current temperature leaves the wax partially melted or discrete, so water holdout remains uncertain.":`Humidified Zone 1 is intended to promote zero-CO₂ Ca(Alg)₂ crosslinking while the film remains mobile. Dry heat then coalesces ${two?"the separate pure-wax topcoat":"the carnauba surface seal"}.`,
+      legend:[[C.green,"Crosslinks"],[C.mineral,"Mineral"],[C.wax,"Carnauba"],["#c8aa7a","Board"]]
+    },
+    {
+      fig:"Crease holdout concept",
+      title:good?"180° fold · grease and water holdout target":"Crease vulnerability · wicking risk",
+      desc:good?"A flexible mineral–biopolymer layer and wax surface are proposed to resist grease wicking and water uptake after a 180° fold. Beading is conceptual; Kit and Cobb₆₀ require physical testing.":"An under-cured or incompletely sealed film may re-wet or wick at a crease. The schematic illustrates a possible failure mode, not a measured contact angle or penetration result.",
+      legend:[["#bf812a","Hot oil / grease"],[C.blue,"Water"],[good?C.green:C.rust,good?"Barrier target":"Wicking risk"]]
+    },
+    {
+      fig:"Neutral OCC-E pulper",
+      title:"52°C repulping · solid-wax recovery target",
+      desc:"Carnauba is expected to remain solid below its ~84°C melt point. Partner verification includes a 0.010″ (0.254 mm) slot screen, a zero-soft-stickies target and alkaline broke dispersion at pH 10.",
+      legend:[[C.fiber,"Cellulose fiber"],[C.wax,"Solid wax"],[C.blue,"Water"]]
     }
+  ];
+  return content[state.stage];
+}
 
-    (() => {
-      // ================= 1. Responsive Navbar (ResizeObserver, no hard breakpoint) =================
-      const header = document.getElementById("siteHeader");
-      const inner = document.getElementById("headerInner");
-      const menu = document.getElementById("site-menu");
-      let lastCollapsedWidth = 0;
+function syncStage(){
+  const d=stageContent();
+  stageButtons.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.stage)===state.stage)));
+  setText("figTitle",d.fig);
+  setText("stageIndex",`Stage 0${state.stage+1} / 05`);
+  setText("stageTitle",d.title);
+  setText("stageDesc",d.desc);
+  stageCanvas.setAttribute("aria-label",d.title+". Conceptual, not to scale.");
+  const legend=$("stageLegend");
+  const key=JSON.stringify(d.legend);
+  if(legend.dataset.key!==key){
+    legend.dataset.key=key;
+    legend.replaceChildren();
+    d.legend.forEach(([color,label])=>{
+      const s=document.createElement("span"),i=document.createElement("i");
+      i.className="swatch";i.style.background=color;i.setAttribute("aria-hidden","true");
+      s.append(i,document.createTextNode(label));legend.append(s);
+    });
+  }
+}
 
-      function syncNavLayout() {
-        const wasWide = header.classList.contains("is-wide");
-        const curW = inner.clientWidth;
-        if (!wasWide && curW <= lastCollapsedWidth && lastCollapsedWidth > 0) return;
+function syncPlayback(){
+  setText("playLabel",state.playing?"Pause":"Play");
+  $("playButton").setAttribute("aria-label",state.playing?"Pause simulation":"Play simulation");
+  $("playIcon").setAttribute("d",state.playing?"M3 2h3v10H3zM8 2h3v10H8z":"M3 1.5 12 7 3 12.5z");
+  $("tourButton").setAttribute("aria-pressed",String(state.tour));
+  $("playStatus").classList.toggle("paused",!state.playing);
+  setText("statusText",state.playing?(state.tour?"Tour playing":motion.matches?"Static view":"Playing"):(state.tour?"Tour paused":"Paused"));
+  $("tourTrack").hidden=!state.tour||motion.matches;
+  $("tourProgress").style.transform=`scaleX(${state.elapsed/TOUR_SECONDS})`;
+}
 
-        const wasOpen = menu.matches(":popover-open") || menu.classList.contains(":popover-open");
-        header.classList.add("is-measuring", "is-wide");
-        menu.removeAttribute("popover");
-        const fits = inner.scrollWidth <= inner.clientWidth + 1;
+function syncInputs(){
+  const m=metrics(),p=presets[state.regime];
+  const h=state.h.toFixed(2)+" atm",temp=state.T+"°C",hard=state.hard+" ppm";
+  setSlider(sliders[0],state.h,h);setSlider(sliders[1],state.T,temp);setSlider(sliders[2],state.hard,hard);
+  setText("humidityOut",h);setText("tempOut",temp);setText("hardOut",hard);
+  setText("tempLabel",state.regime==="dry"?"Oven peak temperature":"Zone 2 peak temperature");
+  setText("presetStatus",Math.abs(state.h-p.h)<.0001&&state.T===p.T&&state.hard===150?p.name:"Custom inputs");
+  regimeButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.regime===state.regime)));
+  setText("wetValue",m.twet.toFixed(1)+"°C");
+  setText("wetSub",m.dry?"Evaporative stall":"Zone 1 wet film");
+  setText("cureValue",`${Math.round(m.prod)}–${Math.round(m.lab)}%`);
+  setText("waxValue",waxName(m));
+  setText("waxSub",m.full?"Above ~84°C melt":m.partial?"~84°C melt threshold":"Below ~84°C melt");
+  $("wetValue").className=m.dry?"bad":"";
+  $("cureValue").className=m.dry?"bad":m.prod<45?"warn":"";
+  $("waxValue").className="words"+(m.full?"":m.partial?" warn":" bad");
+  let title,body,caution=false;
+  if(m.dry){
+    title="Dry-oven stall risk";
+    body="Low water vapor promotes early skinning. The model projects limited crosslinking"+(!m.full?" and an incomplete wax melt.":", even with a melted wax surface.");
+    caution=true;
+  }else if(!m.full){
+    title="Incomplete wax seal";
+    body="The selected peak temperature leaves the wax "+(m.partial?"partially melted.":"below its melt point.")+" The proposed finishing step uses higher dry heat.";
+    caution=true;
+  }else if(state.h<.35||state.h>.45){
+    title="Outside the humidity target";
+    body="Compare the projected cure with the proposed 0.35–0.45 atm Zone 1 window. A higher calculated conversion is not evidence of better barrier performance.";
+    caution=true;
+  }else if(state.T<135||state.T>150){
+    title="Custom finishing conditions";
+    body="The model indicates wax coalescence. The selected temperature is outside the highlighted 135–150°C finishing range.";
+  }else if(state.regime==="double"){
+    title="Two-pass target window";
+    body="The proposed basecoat provides grease resistance; the separate pure-wax topcoat targets lower liquid-water uptake.";
+  }else if(state.regime==="dry"){
+    title="Modified control conditions";
+    body="The selected humidity no longer represents the dry-oven control. Restore the dry preset to compare the evaporation stall.";
+  }else{
+    title="Two-zone target window";
+    body="The selected settings support the proposed humidified pre-cure and dry wax-sealing sequence.";
+  }
+  $("verdict").classList.toggle("caution",caution);
+  setText("verdictTitle",title);setText("verdictText",body);
+  syncStage();
+}
 
-        if (fits) {
-          header.classList.add("is-wide");
-          lastCollapsedWidth = 0;
-        } else {
-          header.classList.remove("is-wide");
-          menu.setAttribute("popover", "auto");
-          lastCollapsedWidth = curW;
-          if (wasOpen && typeof menu.showPopover === "function") {
-            try { menu.showPopover(); } catch (_) {}
-          }
-        }
-        requestAnimationFrame(() => header.classList.remove("is-measuring"));
+function syncAll(){
+  syncInputs();syncPlayback();drawStage();drawChart();
+}
+
+function fitCanvas(canvas,ctx){
+  const rect=canvas.getBoundingClientRect();
+  const w=rect.width,h=rect.height;
+  if(w<1||h<1)return {w:0,h:0};
+  const dpr=Math.max(1,window.devicePixelRatio||1);
+  const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+  if(canvas.width!==pw||canvas.height!==ph){
+    canvas.width=pw;canvas.height=ph;
+  }
+  ctx.setTransform(pw/w,0,0,ph/h,0,0);
+  return {w,h};
+}
+function resize(){
+  stageSize=fitCanvas(stageCanvas,stageCtx);
+  chartSize=fitCanvas(chartCanvas,chartCtx);
+  drawStage();drawChart();
+}
+function rectPath(g,x,y,w,h,r=0){
+  r=Math.min(Math.max(0,r),Math.abs(w)/2,Math.abs(h)/2);
+  g.beginPath();g.moveTo(x+r,y);
+  g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);
+  g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+}
+function box(g,x,y,w,h,fill,r=0,stroke=null,lw=1){
+  if(w<=0||h<=0)return;
+  rectPath(g,x,y,w,h,r);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke();}
+}
+function line(g,x1,y1,x2,y2,color,width=1,dash=[]){
+  g.save();g.strokeStyle=color;g.lineWidth=width;g.lineCap="round";g.setLineDash(dash);
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore();
+}
+function circle(g,x,y,r,fill,stroke=null,lw=1){
+  if(r<=0)return;
+  g.beginPath();g.arc(x,y,r,0,TAU);
+  if(fill){g.fillStyle=fill;g.fill();}
+  if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke();}
+}
+function gradient(g,y,h,a,b){
+  const grad=g.createLinearGradient(0,y,0,y+h);
+  grad.addColorStop(0,a);grad.addColorStop(1,b);return grad;
+}
+function label(g,text,x,y,size=12,color=C.text,weight=550,align="center",maxWidth=Infinity){
+  g.save();
+  g.font=`${weight} ${size}px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif`;
+  g.textAlign=align;g.textBaseline="middle";g.fillStyle=color;
+  if(Number.isFinite(maxWidth))g.fillText(text,x,y,Math.max(1,maxWidth));
+  else g.fillText(text,x,y);
+  g.restore();
+}
+function arrow(g,x1,y1,x2,y2,color,width=1.5,head=5){
+  const a=Math.atan2(y2-y1,x2-x1);
+  line(g,x1,y1,x2,y2,color,width);
+  line(g,x2,y2,x2-head*Math.cos(a-.55),y2-head*Math.sin(a-.55),color,width);
+  line(g,x2,y2,x2-head*Math.cos(a+.55),y2-head*Math.sin(a+.55),color,width);
+}
+function bead(g,x,y,r,base,light){
+  const grad=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  grad.addColorStop(0,light);grad.addColorStop(1,base);
+  circle(g,x,y,r,grad,"#ffffffa0",.8);
+}
+function grid(g,w,h){
+  g.fillStyle=gradient(g,0,h,"#f7fafc","#eff5f8");g.fillRect(0,0,w,h);
+  const step=w<400?20:25;
+  for(let x=step/2;x<w;x+=step){
+    for(let y=step/2;y<h;y+=step)circle(g,x,y,.7,"#c9dce780");
+  }
+}
+function board(g,x,y,w,h){
+  box(g,x,y,w,h,gradient(g,y,h,"#eddfc4","#d6b98c"),4,"#c4a276",.8);
+  g.save();rectPath(g,x+1,y+1,w-2,h-2,3);g.clip();
+  const n=Math.ceil(w/27);
+  for(let i=0;i<n*3;i++){
+    const fx=x+((i*47.7+13)%w),fy=y+6+((i*17.8)%(h-10));
+    g.strokeStyle=i%3?"#98704340":"#ffffff70";
+    g.lineWidth=1.2;g.beginPath();g.moveTo(fx-8,fy);
+    g.quadraticCurveTo(fx+4,fy+Math.sin(i*2)*5,fx+16,fy+Math.cos(i)*2);g.stroke();
+  }
+  g.restore();
+}
+function plank(g,x,y,w,h=5){
+  box(g,x,y,w,h,gradient(g,y,h,"#829bad","#526d82"),h/2);
+  line(g,x+3,y+.9,x+w-3,y+.9,"#c1d3df",.7);
+}
+function waxBand(g,x,y,w,h){
+  box(g,x,y,w,h,gradient(g,y,h,"#f0c879","#c78c35"),2,"#b78034",.7);
+  line(g,x+2,y+1.5,x+w-2,y+1.5,"#fff2cd",1);
+}
+function network(g,x,y,w,h,strength,t,wet){
+  const cols=Math.max(3,Math.floor(w/52));
+  const cw=w/cols;
+  for(let i=0;i<cols;i++){
+    const x0=x+cw*(i+.5);
+    const pw=cw*.70;
+    const yy=y+8;
+    const bottom=y+h-12;
+    const intensity=clamp(strength,0,1);
+    if(i/cols<intensity||strength>.75){
+      g.save();g.globalAlpha=.35+intensity*.55;
+      const pulse=wet?Math.sin(t*2+i)*1.5:0;
+      line(g,x0-pw*.27,yy+3,x0+pulse,(yy+bottom)/2,C.green,1.7);
+      line(g,x0+pw*.28,yy+3,x0+pulse,(yy+bottom)/2,C.green,1.7);
+      line(g,x0+pulse,(yy+bottom)/2,x0-pw*.24,bottom,C.green,1.7);
+      line(g,x0+pulse,(yy+bottom)/2,x0+pw*.26,bottom,C.green,1.7);
+      circle(g,x0+pulse,(yy+bottom)/2,3.1,C.green,"#e5fbf3",.9);
+      g.restore();
+    }
+    plank(g,x0-pw/2,yy,pw,4.5);
+    plank(g,x0-pw/2+cw*.04,bottom,pw*.92,4.5);
+  }
+}
+
+function drawCure(g,w,h,t,m){
+  const mobile=w<450;
+  const pad=mobile?10:19;
+  const split=w/2;
+  const span=split-pad;
+  const top=7,base=h-48;
+  const filmY=base-(mobile?59:68);
+  const boardH=35;
+  const c1=(pad+split)/2,c2=(split+w-pad)/2;
+  const singleDry=state.regime==="dry"&&m.dry;
+  const two=state.regime==="double";
+  const leftColor=m.dry?C.rust:C.green;
+  const rightColor=m.full?C.blueDeep:C.waxDark;
+  box(g,pad,top,span-2,base-top,m.dry?"#fdf1ec":"#e5f5ef",10,m.dry?"#eccdc1":"#cbe8dc");
+  box(g,split+2,top,span-2,base-top,m.full?"#e8f3fa":"#f4f0e9",10,m.full?"#cde4f1":"#e6d9c9");
+  const titleSize=mobile?10:11;
+  label(g,singleDry?"DRY OVEN":m.dry?"ZONE 1 · DRY":"ZONE 1 · HUMID",c1,top+19,titleSize,leftColor,700,"center",span-12);
+  label(g,singleDry?"SAME OVEN":"ZONE 2 · DRY",c2,top+19,titleSize,rightColor,700,"center",span-12);
+  label(g,`${m.twet.toFixed(1)}°C`,c1,top+45,mobile?21:25,C.ink,650);
+  label(g,`${state.T}°C`,c2,top+45,mobile?21:25,C.ink,650);
+  label(g,"Wet-film temperature",c1,top+65,mobile?10:11,C.muted,500,"center",span-12);
+  label(g,"Peak air temperature",c2,top+65,mobile?10:11,C.muted,500,"center",span-12);
+  const flowTop=top+85,flowBottom=filmY-30;
+  const n=mobile?4:6;
+  for(let i=0;i<n;i++){
+    const x=pad+span*(i+.5)/n;
+    const phase=(t*.22+i*.213)%1;
+    const rise=smooth(phase);
+    if(!m.dry){
+      g.save();g.globalAlpha=.25+.65*Math.sin(Math.PI*phase);
+      const yy=mix(flowBottom,flowTop,rise);
+      circle(g,x+Math.sin(t*1.5+i)*3,yy,3.1+(i%2),i%2?"#7fc7b4":"#1f9a7c","#ffffff",.8);
+      g.restore();
+      if(i%2===0)arrow(g,x,flowBottom,x,flowTop+3,"#319a7c80",1.2,4);
+    }else{
+      circle(g,x,filmY+7+Math.sin(t+i)*1.2,3.5,"#b96650");
+      line(g,x-5,flowBottom-4,x+5,flowBottom-4,"#bb7b66",1.4);
+    }
+    const rightX=split+span*(i+.5)/n;
+    const offset=Math.sin(t*1.65+i)*3;
+    const a=m.full?"#549cbf":"#b9a486";
+    arrow(g,rightX,flowTop+offset,rightX,flowBottom-1+offset,a,1.55,5);
+  }
+  const small=mobile?10:11.5;
+  label(g,m.dry?"NH₃ retention":"NH₃ release ↑",c1,filmY-17,small,leftColor,650,"center",span-10);
+  label(g,m.full?(two?"Pure-wax seal":"Wax surface seal"):m.partial?"Partial melt":"Discrete wax",c2,filmY-23,small,m.full?C.waxDark:C.rust,650,"center",span-10);
+  const leftW=span,rightW=span;
+  box(g,pad,filmY,leftW,base-filmY,gradient(g,filmY,base-filmY,m.dry?"#dcebf0":"#bce6d7",m.dry?"#c9dbe4":"#daefe7"),0);
+  box(g,split,filmY+3,rightW,base-filmY-3,gradient(g,filmY,base-filmY,"#b8dcd4","#d6ece7"),0);
+  network(g,pad+3,filmY+3,leftW-6,base-filmY-4,m.prod/78,t,true);
+  network(g,split+3,filmY+6,rightW-6,base-filmY-7,m.prod/78,t,false);
+  if(m.dry)line(g,pad,filmY,split,filmY,"#ba6952",3);
+  else line(g,pad,filmY,split,filmY,"#66ae98",1.2);
+  if(m.full){
+    const waxH=two?14:8;
+    waxBand(g,split,filmY+3-waxH,rightW,waxH);
+  }else{
+    const count=mobile?6:9;
+    for(let i=0;i<count;i++){
+      const x=split+rightW*(i+.5)/count;
+      if(m.partial)box(g,x-rightW/count*.38,filmY-3,rightW/count*.76,6,"#d8a64d",3);
+      else bead(g,x,filmY-3,5,C.wax,"#f9e1a0");
+    }
+  }
+  line(g,split,top+5,split,base,"#8ba9b9",1,[3,4]);
+  board(g,pad,base,w-2*pad,boardH);
+  const tagW=Math.min(164,w-2*pad-24);
+  box(g,w/2-tagW/2,base+7,tagW,20,"#f5ead6e8",5);
+  label(g,mobile?"Paperboard":"Cellulosic paperboard",w/2,base+17,11,"#725936",650,"center",tagW-8);
+}
+
+function drawBath(g,w,h,t){
+  const mobile=w<450;
+  const bw=Math.min(w-42,480),x=(w-bw)/2;
+  const y=68,bottom=h-28,bh=bottom-y;
+  label(g,"Covered cold-water bath",w/2,19,mobile?14:16,C.ink,650);
+  label(g,`${state.hard} ppm CaCO₃   ·   pH ~8.2`,w/2,41,12,C.blueDeep,600);
+  box(g,x+4,y+8,bw,bh,"#d8e5ed",16);
+  box(g,x,y,bw,bh,gradient(g,y,bh,"#edf9fd","#bee1f1"),15,"#7ca9bf",1.5);
+  g.save();rectPath(g,x+3,y+4,bw-6,bh-8,13);g.clip();
+  g.beginPath();g.moveTo(x,y+21);
+  for(let i=0;i<=bw;i+=3)g.lineTo(x+i,y+21+Math.sin(i*.045+t)*2);
+  g.lineTo(x+bw,bottom);g.lineTo(x,bottom);g.closePath();
+  g.fillStyle=gradient(g,y+20,bh,"#c2e8f6","#a2d2e6");g.fill();
+  const cols=mobile?3:5,rows=3;
+  const cellW=(bw-34)/cols,cellH=(bh-42)/rows;
+  const calciumCount=Math.round(cols*rows*displayed.hard/250);
+  for(let i=0;i<cols*rows;i++){
+    const px=x+17+cellW*(i%cols+.5)+Math.sin(t*.65+i*1.7)*4;
+    const py=y+29+cellH*(Math.floor(i/cols)+.5)+Math.cos(t*.75+i)*3;
+    const pw=Math.min(38,cellW*.58);
+    g.save();g.translate(px,py);g.rotate(.16*Math.sin(i+t*.5));
+    plank(g,-pw/2,-2,pw,5);g.restore();
+    bead(g,px-pw*.35,py-12,5.8,C.wax,"#fff0b9");
+    if((i*7)%(cols*rows)<calciumCount){
+      circle(g,px+pw*.35,py+11,8.5,"#3aaf8c30",C.green,.8);
+      bead(g,px+pw*.35,py+11,4.6,C.blue,"#b9e5f7");
+    }
+  }
+  g.restore();
+  box(g,x-6,y-5,bw+12,12,gradient(g,y-5,12,"#536e82","#2e495f"),5);
+  box(g,w/2-27,y-12,54,8,"#688497",4);
+  line(g,x+5,y+24,x+5,bottom-17,"#ffffffb0",2);
+  label(g,"20–1,200 cP  ·  Covered stability target",w/2,h-12,11,C.muted,550,"center",w-24);
+}
+
+function drawCoat(g,w,h,t){
+  const mobile=w<450;
+  const pad=mobile?14:24,span=w-2*pad;
+  const two=state.regime==="double";
+  const base=h-72,film=base-50;
+  const travel=.5-.5*Math.cos(t*.93);
+  const x=pad+span*(.20+.68*travel);
+  const radius=mobile?20:26;
+  label(g,two?"Two-pass deposition":"Single-pass deposition",w/2,22,mobile?15:17,C.ink,650);
+  label(g,two?"Basecoat + pure nonionic wax":"Continuous film · No atomization",w/2,44,12,C.muted,500,"center",w-24);
+  arrow(g,pad+12,75,w-pad-12,75,C.blue,1.5,6);
+  label(g,"Web direction",w/2,91,11,C.blueDeep,600);
+  board(g,pad,base,span,43);
+  box(g,pad,film,x-pad,base-film,gradient(g,film,base-film,"#b4deed","#d6ede8"),2);
+  g.save();g.beginPath();g.rect(pad,film,x-pad,base-film);g.clip();
+  const count=Math.max(4,Math.floor(span/47));
+  const step=span/count;
+  for(let i=0;i<count;i++){
+    const px=pad+step*(i+.5);
+    plank(g,px-step*.34,film+10,step*.65,4.5);
+    plank(g,px-step*.27,film+32,step*.60,4.5);
+    if(!two)bead(g,px+2,film+23,4.7,C.wax,"#fce6ab");
+  }
+  g.restore();
+  if(two)waxBand(g,pad,film-10,x-pad,10);
+  const cy=film-radius-(two?10:0);
+  line(g,x,cy-40,x,cy,"#849eaf",6);
+  line(g,x-15,cy-40,x+15,cy-40,"#49677d",8);
+  const rg=g.createRadialGradient(x-radius*.35,cy-radius*.4,2,x,cy,radius);
+  rg.addColorStop(0,"#aec2d0");rg.addColorStop(.6,"#607c90");rg.addColorStop(1,"#304c62");
+  circle(g,x,cy,radius,rg,"#274759",1.2);
+  circle(g,x,cy,radius*.55,"#d6e2e9","#fff",1);
+  const spin=t*1.2;
+  line(g,x,cy,x+Math.cos(spin)*radius*.43,cy+Math.sin(spin)*radius*.43,"#58788b",2);
+  circle(g,x,cy,3,C.ink);
+  label(g,"Paperboard web",w/2,base+22,12,"#654e31",650);
+  label(g,two?"Pass 2: 0% polymer emulsion":"Rod / blade / air-knife / curtain",w/2,h-13,11,C.muted,550,"center",w-28);
+}
+
+function drawFold(g,w,h,t,m){
+  const mobile=w<450;
+  const good=!m.dry&&m.full;
+  const pad=mobile?24:45,cx=w*.5;
+  const endY=h*.55+Math.sin(t*1.1)*3;
+  const midY=h*.71;
+  const thickness=mobile?32:39;
+  label(g,"180° crease evaluation",cx,22,mobile?15:17,C.ink,650);
+  label(g,good?"Holdout target":"Potential re-wetting and wicking",cx,45,12,good?C.green:C.rust,600,"center",w-24);
+  const points=[[pad,endY],[cx,midY],[w-pad,endY]];
+  function foldPath(offset){
+    g.beginPath();g.moveTo(points[0][0],points[0][1]+offset);
+    g.lineTo(cx-8,midY-3+offset);
+    g.quadraticCurveTo(cx,midY+offset,cx+8,midY-3+offset);
+    g.lineTo(w-pad,endY+offset);
+  }
+  g.save();
+  foldPath(0);g.lineTo(w-pad,endY+thickness);g.lineTo(cx,midY+thickness);g.lineTo(pad,endY+thickness);g.closePath();
+  g.fillStyle=gradient(g,endY,midY+thickness-endY,"#e7d2ab","#c9a879");g.fill();
+  g.strokeStyle="#b79360";g.lineWidth=1.2;g.stroke();
+  for(let i=1;i<=3;i++){
+    foldPath(i*thickness/4);g.strokeStyle="#99734640";g.lineWidth=1.1;g.stroke();
+  }
+  foldPath(0);g.lineJoin="round";g.lineWidth=9;g.strokeStyle=good?C.green:"#b36350";g.stroke();
+  if(m.full){foldPath(-5);g.lineWidth=3.5;g.strokeStyle="#e5b254";g.stroke();}
+  g.restore();
+  const drops=[
+    {x:pad+(cx-pad)*.43,name:"Hot oil",c:"#bb7926",light:"#f8d590"},
+    {x:cx,name:"Water",c:C.blue,light:"#a2ddf8"},
+    {x:w-pad-(cx-pad)*.43,name:"Grease",c:"#bb7926",light:"#f8d590"}
+  ];
+  drops.forEach((d,i)=>{
+    const sy=midY-(midY-endY)*Math.abs(d.x-cx)/(cx-pad);
+    const r=mobile?12:15;
+    const dy=sy-r-7+Math.sin(t*1.2+i)*1.1;
+    const labelY=mobile?81:87;
+    label(g,d.name,d.x,labelY,11.5,C.text,650);
+    line(g,d.x,labelY+12,d.x,dy-r-7,"#9ab1c0",1,[3,3]);
+    if(good){
+      bead(g,d.x,dy,r,d.c,d.light);
+      circle(g,d.x-r*.33,dy-r*.36,r*.2,"#ffffffa6");
+    }else{
+      g.save();g.translate(d.x,sy+1);
+      g.rotate(i===0?.25:i===2?-.25:0);
+      g.beginPath();g.ellipse(0,0,r*1.35,6,0,0,TAU);g.fillStyle=d.c+"b0";g.fill();
+      for(let j=-1;j<=1;j++){
+        const length=9+(j+1)*3+Math.sin(t+j)*2;
+        line(g,j*5,2,j*5+2,length,d.c+"a0",2.4);
       }
-
-      const ro = new ResizeObserver(syncNavLayout);
-      ro.observe(header);
-      ro.observe(menu);
-      syncNavLayout();
-
-      // Close mobile popover when clicking a nav jump link
-      menu.querySelectorAll("a[href^='#']").forEach((a) => {
-        a.addEventListener("click", () => {
-          if (!header.classList.contains("is-wide") && typeof menu.hidePopover === "function") {
-            try { menu.hidePopover(); } catch (_) {}
-          }
-        });
-      });
-
-      // Scroll-spy active link
-      const sections = ["simulator", "physics", "scorecard", "evaluate"]
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-      const navLinks = new Map(
-        Array.from(menu.querySelectorAll("a[href^='#']")).map((a) => [a.getAttribute("href").slice(1), a])
-      );
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            navLinks.forEach((link, id) => {
-              const active = id === e.target.id;
-              link.classList.toggle("is-active", active);
-              if (active) link.setAttribute("aria-current", "page");
-              else link.removeAttribute("aria-current");
-            });
-          }
-        }
-      }, { rootMargin: "-30% 0px -55% 0px" });
-      sections.forEach((sec) => io.observe(sec));
-
-      // ================= 2. Interactive V3 Simulation State =================
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const state = {
-        regime: "v3_single", // v3_single | v3_twopass | dry_trap
-        stage: 2,            // start right on Stage 3 (Two-Zone Cure) so executives see the hero breakthrough immediately!
-        humidity: 0.40,
-        temp: 135,
-        hardness: 150,
-        playing: !reducedMotion,
-        autoTour: false,
-        t: 0,
-        stageTimer: 0,
-      };
-
-      const STAGES = [
-        {
-          title: "Stage 1: Ambient Cold Tap-Water Dispersion (20–1,200 cP)",
-          desc: "Trace orthophosphate locks ambient tap-water Ca²⁺ (up to 250 ppm CaCO₃) while nonionic carnauba wax remains electrolyte-stable—preventing premature tank gelation and open-pan skinning."
-        },
-        {
-          title: "Stage 2: Non-Atomized Planar Coating (Single-Pass or Two-Pass)",
-          desc: "Applied as a continuous planar film on existing rod, blade, air-knife, or curtain coaters. Platy mineral sheets align horizontally below CPVC (or receive a Pass-2 pure nonionic carnauba topcoat)."
-        },
-        {
-          title: "Stage 3: Two-Zone Humidified Pre-Cure → Dry Wax Melt Coalescence",
-          desc: "Humidified Zone 1 raises wet-bulb temperature to ~80–85°C while liquid water remains, stripping NH₃ to drive rapid zero-CO₂ Ca(Alg)₂ crosslinking before dry Zone 2 (>84°C) melts the carnauba seal."
-        },
-        {
-          title: "Stage 4: 180° Fold Ductility & Hot Oil / Water Holdout",
-          desc: "Sub-CPVC platy mineral bridges, bio-based polyol plasticizer, and coalesced carnauba wax endure sharp 180° carton folds while resisting grease wicking and liquid water penetration."
-        },
-        {
-          title: "Stage 5: Dual Fiber Recovery — 52°C Neutral OCC-E & Alkaline Broke",
-          desc: "Because carnauba melts near 84°C, it remains a hard crystalline solid during 52°C neutral OCC-E pulping—separating cleanly with zero soft-wax stickies while dispersing rapidly in alkaline mill broke."
-        }
-      ];
-
-      // DOM refs
-      const regimeBtns = document.querySelectorAll(".regime-btn");
-      const stageBtns = document.querySelectorAll(".stage-btn");
-      const btnPlayPause = document.getElementById("btnPlayPause");
-      const btnAutoTour = document.getElementById("btnAutoTour");
-      const slHumidity = document.getElementById("slHumidity");
-      const slTemp = document.getElementById("slTemp");
-      const slHardness = document.getElementById("slHardness");
-      const valHumidity = document.getElementById("valHumidity");
-      const valTemp = document.getElementById("valTemp");
-      const valHardness = document.getElementById("valHardness");
-      const kpiTwet = document.getElementById("kpiTwet");
-      const kpiTwetSub = document.getElementById("kpiTwetSub");
-      const kpiCure = document.getElementById("kpiCure");
-      const kpiCureSub = document.getElementById("kpiCureSub");
-      const kpiWax = document.getElementById("kpiWax");
-      const kpiWaxSub = document.getElementById("kpiWaxSub");
-      const verdictBox = document.getElementById("verdictBox");
-      const stageTitle = document.getElementById("stageTitle");
-      const stageDesc = document.getElementById("stageDesc");
-
-      function computeMetrics() {
-        const h = state.humidity;
-        const T = state.temp;
-        // Smooth physical interpolation matching M4 Radau sweep (0.02->51.7C/10%, 0.40->82.7C/69% prod & 90% lab, 0.60->90C/88%)
-        const twet = 51.0 + 42.5 * Math.pow(Math.max(0, h - 0.02) / 0.58, 0.72);
-        const cureProd = Math.min(92, Math.max(10.4, 10.4 + 138 * Math.pow(Math.max(0, h - 0.02), 0.88)));
-        const cureLab = Math.min(96, Math.max(15, cureProd * 1.28));
-        const waxCoalesced = T >= 95;
-        const waxPartial = T >= 84 && T < 95;
-        const dryTrap = h < 0.14;
-        return { twet, cureProd, cureLab, waxCoalesced, waxPartial, dryTrap };
-      }
-
-      function syncUI() {
-        valHumidity.textContent = `${state.humidity.toFixed(2)} atm`;
-        valTemp.textContent = `${state.temp}°C`;
-        valHardness.textContent = `${state.hardness} ppm`;
-
-        stageBtns.forEach((b) => {
-          const active = Number(b.dataset.stage) === state.stage;
-          if (active) b.setAttribute("aria-current", "step");
-          else b.removeAttribute("aria-current");
-        });
-        stageTitle.textContent = STAGES[state.stage].title;
-        stageDesc.textContent = STAGES[state.stage].desc;
-
-        btnPlayPause.textContent = state.playing ? "Pause" : "Play";
-        btnAutoTour.classList.toggle("is-on", state.autoTour);
-
-        const m = computeMetrics();
-        kpiTwet.textContent = `${m.twet.toFixed(1)}°C`;
-        kpiTwet.className = "kpi-v " + (m.dryTrap ? "status-bad" : "status-good");
-        kpiTwetSub.innerHTML = m.dryTrap ? "Evaporative stall" : "Rapid NH<sub>3</sub> strip";
-
-        kpiCure.textContent = m.dryTrap ? `${Math.round(m.cureProd)}–${Math.round(m.cureLab)}%` : `${Math.round(m.cureProd)}–${Math.round(m.cureLab)}%`;
-        kpiCure.className = "kpi-v " + (m.dryTrap ? "status-bad" : (m.cureProd < 45 ? "status-warn" : "status-good"));
-        kpiCureSub.textContent = m.dryTrap ? "Under-cured film" : "Prod / Lab range";
-
-        kpiWax.textContent = m.waxCoalesced ? "Full Seal" : (m.waxPartial ? "Partial Melt" : "Uncoalesced");
-        kpiWax.className = "kpi-v " + (m.waxCoalesced ? "status-good" : (m.waxPartial ? "status-warn" : "status-bad"));
-        kpiWaxSub.innerHTML = m.waxCoalesced ? "Above 84&deg;C T<sub>m</sub>" : "Raise Zone 2 &ge; 110&deg;C";
-
-        if (m.dryTrap) {
-          verdictBox.className = "verdict-box is-trap";
-          verdictBox.innerHTML = "<strong>Dry-Oven Trap Detected:</strong> Low Zone 1 humidity pins wet-film temp near ~51&deg;C—flash-drying the matrix before ammonia escapes or calcium crosslinks.";
-        } else if (!m.waxCoalesced) {
-          verdictBox.className = "verdict-box is-trap";
-          verdictBox.innerHTML = "<strong>Incomplete Wax Melt:</strong> Zone 1 crosslinks cleanly, but Zone 2 must exceed carnauba's ~84&deg;C melting point (&ge; 110–135&deg;C) for full moisture sealing.";
-        } else if (state.regime === "v3_twopass") {
-          verdictBox.className = "verdict-box";
-          verdictBox.innerHTML = "<strong>Two-Pass Pure-Wax Mode:</strong> Crosslinked clay-alginate Pass-1 basecoat + pure nonionic carnauba Pass-2 topcoat maximizes simultaneous Kit 12 &amp; low Cobb<sub>60</sub>.";
-        } else {
-          verdictBox.className = "verdict-box";
-          verdictBox.innerHTML = "<strong>V3 Target Window Active:</strong> Humidified Zone 1 strips NH<sub>3</sub> at ~82&deg;C wet-bulb for rapid Ca(Alg)<sub>2</sub> crosslinking, then Zone 2 coalesces the carnauba seal.";
-        }
-      }
-
-      regimeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          regimeBtns.forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          state.regime = btn.dataset.regime;
-          if (state.regime === "dry_trap") {
-            state.humidity = 0.02;
-            state.temp = 130;
-          } else {
-            state.humidity = 0.40;
-            state.temp = 135;
-          }
-          slHumidity.value = state.humidity;
-          slTemp.value = state.temp;
-          syncUI();
-          drawStage();
-          drawKinetics();
-        });
-      });
-
-      stageBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.stage = Number(btn.dataset.stage);
-          state.stageTimer = 0;
-          syncUI();
-          drawStage();
-        });
-      });
-
-      btnPlayPause.addEventListener("click", () => {
-        state.playing = !state.playing;
-        syncUI();
-      });
-
-      btnAutoTour.addEventListener("click", () => {
-        state.autoTour = !state.autoTour;
-        state.stageTimer = 0;
-        if (state.autoTour && !state.playing) state.playing = true;
-        syncUI();
-      });
-
-      slHumidity.addEventListener("input", () => {
-        state.humidity = parseFloat(slHumidity.value);
-        syncUI();
-        drawStage();
-        drawKinetics();
-      });
-      slTemp.addEventListener("input", () => {
-        state.temp = parseInt(slTemp.value, 10);
-        syncUI();
-        drawStage();
-      });
-      slHardness.addEventListener("input", () => {
-        state.hardness = parseInt(slHardness.value, 10);
-        syncUI();
-        drawStage();
-      });
-
-      // ================= 3. Animated 60fps HiDPI Cross-Section Canvas =================
-      const canvas = document.getElementById("stageCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = 760, H = 430;
-
-      function setupHiDPI(c, w, h) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        c.width = w * dpr;
-        c.height = h * dpr;
-        const g = c.getContext("2d");
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return g;
-      }
-      setupHiDPI(canvas, W, H);
-
-      function drawSubstrate(yTop, height, bend = 0) {
-        ctx.save();
-        if (bend === 0) {
-          const grad = ctx.createLinearGradient(0, yTop, 0, yTop + height);
-          grad.addColorStop(0, "#e5cba3");
-          grad.addColorStop(1, "#d1b07d");
-          ctx.fillStyle = grad;
-          ctx.fillRect(28, yTop, W - 56, height);
-          ctx.strokeStyle = "#b58d58";
-          ctx.lineWidth = 1.4;
-          ctx.strokeRect(28, yTop, W - 56, height);
-          // Cellulose fiber lines
-          ctx.strokeStyle = "rgba(120, 79, 34, 0.28)";
-          ctx.lineWidth = 1.6;
-          for (let i = 0; i < 14; i++) {
-            const fy = yTop + 14 + (i % 4) * 16;
-            const fx = 48 + ((i * 53) % (W - 140));
-            ctx.beginPath();
-            ctx.moveTo(fx, fy);
-            ctx.quadraticCurveTo(fx + 24, fy + (i % 2 ? 5 : -5), fx + 52, fy);
-            ctx.stroke();
-          }
-          ctx.fillStyle = "#5c3d1e";
-          ctx.font = "700 12px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText("Cellulosic Paperboard Substrate (SBS / C1S / MG Kraft)", 42, yTop + height - 12);
-        }
-        ctx.restore();
-      }
-
-      function drawStage() {
-        const m = computeMetrics();
-        const t = state.t;
-        const isTwoPass = state.regime === "v3_twopass";
-
-        ctx.clearRect(0, 0, W, H);
-        // Clean lab backdrop
-        const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, "#f8fafc");
-        bg.addColorStop(1, "#eef2f6");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle grid
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-        ctx.lineWidth = 1;
-        for (let x = 40; x < W; x += 40) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-        }
-
-        if (state.stage === 0) {
-          // STAGE 1: COLD TAP-WATER BATH
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText("Ambient Cold Tap-Water Pot (" + state.hardness + " ppm CaCO₃) — Covered Stability", 32, 34);
-
-          // Beaker / Tank
-          const bx = 90, by = 68, bw = W - 180, bh = 305;
-          const liq = ctx.createLinearGradient(0, by, 0, by + bh);
-          liq.addColorStop(0, "#e0f2fe");
-          liq.addColorStop(1, "#bae6fd");
-          ctx.fillStyle = liq;
-          ctx.beginPath();
-          ctx.roundRect(bx, by + 22, bw, bh - 22, 14);
-          ctx.fill();
-          ctx.strokeStyle = "#0284c7";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          // Covered lid bar
-          ctx.fillStyle = "#334155";
-          ctx.fillRect(bx - 10, by + 8, bw + 20, 12);
-          ctx.fillStyle = "#0b5d47";
-          ctx.font = "700 11px sans-serif";
-          ctx.fillText("Covered vessel holds pH ~8.2 (prevents ambient NH₃ drift)", bx + 14, by + 44);
-
-          // Floating platy mineral + phosphate-locked Ca + nonionic wax
-          for (let i = 0; i < 12; i++) {
-            const px = bx + 48 + (i % 4) * 132 + Math.sin(t * 1.1 + i) * 10;
-            const py = by + 95 + Math.floor(i / 4) * 76 + Math.cos(t * 1.3 + i * 1.7) * 6;
-            // Platy mineral sheet
-            ctx.fillStyle = "#64748b";
-            ctx.fillRect(px - 28, py - 3, 56, 6);
-            // Phosphate-locked Ca2+ node with soft emerald halo
-            const pulse = 1 + 0.14 * Math.sin(t * 2.5 + i);
-            ctx.beginPath();
-            ctx.arc(px + 28, py + 16, 11 * pulse, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(px + 28, py + 16, 7, 0, Math.PI * 2);
-            ctx.fillStyle = "#0284c7";
-            ctx.fill();
-            // Golden nonionic Carnauba sphere
-            ctx.beginPath();
-            ctx.arc(px - 22, py - 18, 8.5, 0, Math.PI * 2);
-            ctx.fillStyle = "#d97706";
-            ctx.fill();
-            ctx.strokeStyle = "#fef3c7";
-            ctx.lineWidth = 1.8;
-            ctx.stroke();
-          }
-
-          // Legend strip
-          drawLegend([
-            ["#64748b", "Platy Mineral (< CPVC)"],
-            ["#0284c7", "Phosphate-Locked Ca²⁺"],
-            ["#d97706", "Nonionic Carnauba Wax"],
-          ]);
-
-        } else if (state.stage === 1) {
-          // STAGE 2: NON-ATOMIZED PLANAR COATING
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText(isTwoPass ? "Non-Atomized Two-Pass Coating: Basecoat + Pure Wax Topcoat" : "Non-Atomized Single-Pass Planar Coating (Rod / Blade / Curtain)", 32, 34);
-
-          drawSubstrate(315, 76);
-
-          const progress = (t * 0.22) % 1;
-          const rodX = 70 + progress * (W - 140);
-
-          // Wet laid coating behind rod
-          ctx.fillStyle = "rgba(14, 165, 233, 0.18)";
-          ctx.fillRect(28, 225, rodX - 28, 90);
-          ctx.strokeStyle = "#0284c7";
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(28, 225, Math.max(0, rodX - 28), 90);
-
-          // Aligned platelets behind rod
-          for (let i = 0; i < 16; i++) {
-            const px = 52 + (i % 8) * 86;
-            const py = 248 + Math.floor(i / 8) * 34;
-            if (px < rodX - 10) {
-              ctx.fillStyle = "#475569";
-              ctx.fillRect(px, py, 54, 5.5);
-              ctx.beginPath();
-              ctx.arc(px + 26, py - 10, 6.5, 0, Math.PI * 2);
-              ctx.fillStyle = "#d97706";
-              ctx.fill();
-            }
-          }
-
-          // Pass-2 pure wax topcoat preview
-          if (isTwoPass) {
-            ctx.fillStyle = "rgba(217, 119, 6, 0.28)";
-            ctx.fillRect(28, 198, Math.max(0, rodX - 28), 27);
-            ctx.fillStyle = "#92400e";
-            ctx.font = "700 11px sans-serif";
-            ctx.fillText("Pass-2 Pure Nonionic Carnauba Topcoat (0% Polymer Emulsion)", 42, 215);
-          }
-
-          // Metering Meyer rod / blade
-          ctx.fillStyle = "#1e293b";
-          ctx.beginPath();
-          ctx.arc(rodX, 198, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#94a3b8";
-          ctx.lineWidth = 3;
-          ctx.stroke();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 10px sans-serif";
-          ctx.fillText("ROD", rodX - 11, 202);
-
-          // Web motion arrow
-          ctx.fillStyle = "#0b5d47";
-          ctx.font = "700 12px sans-serif";
-          ctx.fillText("Continuous Planar Film → Zero Atomization", 32, 66);
-
-        } else if (state.stage === 2) {
-          // STAGE 3: TWO-ZONE HUMIDIFIED PRE-CURE -> DRY WAX COALESCENCE (HERO ANIMATION)
-          const splitX = 395;
-          const dryTrap = m.dryTrap;
-          const cureFrac = Math.min(1, m.cureProd / 78);
-
-          // Zone 1 background (Left)
-          ctx.fillStyle = dryTrap ? "rgba(239, 68, 68, 0.08)" : "rgba(16, 185, 129, 0.09)";
-          ctx.fillRect(28, 48, splitX - 28, 267);
-          // Zone 2 background (Right)
-          ctx.fillStyle = m.waxCoalesced ? "rgba(217, 119, 6, 0.09)" : "rgba(100, 116, 139, 0.08)";
-          ctx.fillRect(splitX, 48, W - 28 - splitX, 267);
-
-          // Divider
-          ctx.setLineDash([6, 5]);
-          ctx.strokeStyle = "#475569";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(splitX, 44); ctx.lineTo(splitX, 315); ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Zone Titles
-          ctx.fillStyle = dryTrap ? "#991b1b" : "#065f46";
-          ctx.font = "800 13px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText(dryTrap ? "ZONE 1: DRY OVEN TRAP (~51°C Wet-Bulb)" : `ZONE 1: HUMIDIFIED PRE-CURE (~${m.twet.toFixed(0)}°C Wet-Bulb)`, 40, 70);
-
-          ctx.fillStyle = m.waxCoalesced ? "#92400e" : "#475569";
-          ctx.fillText(`ZONE 2: DRY WAX MELT (${state.temp}°C > 84°C Tm)`, splitX + 14, 70);
-
-          drawSubstrate(315, 76);
-
-          // Coating Film Layer across both zones
-          ctx.fillStyle = dryTrap ? "rgba(186, 230, 253, 0.45)" : "rgba(167, 243, 208, 0.42)";
-          ctx.fillRect(28, 215, splitX - 28, 100);
-          ctx.fillStyle = dryTrap ? "rgba(226, 232, 240, 0.7)" : "rgba(209, 250, 229, 0.72)";
-          ctx.fillRect(splitX, 225, W - 28 - splitX, 90);
-
-          // Animated Steam / NH3 escape in Zone 1
-          for (let i = 0; i < 7; i++) {
-            const x = 62 + i * 48;
-            const rise = ((t * (dryTrap ? 18 : 44) + i * 23) % 105);
-            const y = 210 - rise;
-            const alpha = Math.max(0, 1 - rise / 105);
-            if (!dryTrap) {
-              // Humid steam waves + escaping NH3 bubbles
-              ctx.beginPath();
-              ctx.arc(x + Math.sin(t * 2 + i) * 5, y, 5.5, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(16, 185, 129, ${alpha * 0.75})`;
-              ctx.fill();
-              if (i % 2 === 0) {
-                ctx.fillStyle = `rgba(6, 95, 70, ${alpha})`;
-                ctx.font = "700 10px sans-serif";
-                ctx.fillText("NH₃↑", x - 11, y - 8);
-              }
-            } else {
-              // Trapped NH3 bouncing back under dry flash skin
-              ctx.beginPath();
-              ctx.arc(x, 226 + (i % 2) * 14, 4.5, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(220, 38, 38, 0.65)";
-              ctx.fill();
-            }
-          }
-          if (dryTrap) {
-            // Dry flash skin line
-            ctx.fillStyle = "#dc2626";
-            ctx.fillRect(28, 214, splitX - 28, 4);
-            ctx.font = "700 11px sans-serif";
-            ctx.fillText("Flash-dried skin traps NH₃ & halts Ca²⁺ cure", 42, 202);
-          }
-
-          // Platelets + Ca(Alg)2 Crosslink Bridges across Zone 1 & Zone 2
-          for (let col = 0; col < 7; col++) {
-            for (let row = 0; row < 2; row++) {
-              const px = 48 + col * 98;
-              const py = 248 + row * 34;
-              ctx.fillStyle = "#475569";
-              ctx.fillRect(px, py, 64, 5.5);
-
-              // Emerald egg-box crosslinks
-              const shouldLink = !dryTrap || (col === 0 && row === 0);
-              if (shouldLink) {
-                const glow = 0.55 + 0.45 * Math.sin(t * 3 + col);
-                ctx.strokeStyle = `rgba(5, 150, 105, ${cureFrac * glow})`;
-                ctx.lineWidth = 2.4;
-                ctx.beginPath();
-                ctx.moveTo(px + 14, py + 6);
-                ctx.lineTo(px + 26, py + 28);
-                ctx.moveTo(px + 48, py + 6);
-                ctx.lineTo(px + 38, py + 28);
-                ctx.stroke();
-              }
-            }
-          }
-
-          // Zone 2 Heat Waves + Carnauba Wax Coalescence Layer
-          for (let i = 0; i < 6; i++) {
-            const hx = splitX + 35 + i * 54;
-            const hy = 105 + Math.sin(t * 4 + i) * 6;
-            ctx.strokeStyle = m.waxCoalesced ? "rgba(217, 119, 6, 0.7)" : "rgba(100, 116, 139, 0.5)";
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(hx, hy);
-            ctx.lineTo(hx, hy + 46);
-            ctx.lineTo(hx - 5, hy + 38);
-            ctx.moveTo(hx, hy + 46);
-            ctx.lineTo(hx + 5, hy + 38);
-            ctx.stroke();
-          }
-
-          // Coalesced continuous golden wax top layer in Zone 2 (thicker in Two-Pass)
-          if (m.waxCoalesced) {
-            const waxH = isTwoPass ? 22 : 12;
-            const wg = ctx.createLinearGradient(0, 225 - waxH, 0, 225);
-            wg.addColorStop(0, "#f59e0b");
-            wg.addColorStop(1, "#d97706");
-            ctx.fillStyle = wg;
-            ctx.fillRect(splitX, 225 - waxH, W - 28 - splitX, waxH);
-            ctx.fillStyle = "#92400e";
-            ctx.font = "700 11px sans-serif";
-            ctx.fillText(isTwoPass ? "Coalesced Pure Carnauba Topcoat" : "Coalesced Carnauba Surface Seal", splitX + 16, 225 - waxH - 8);
-          } else {
-            // Discrete unmelted wax beads
-            for (let i = 0; i < 7; i++) {
-              ctx.beginPath();
-              ctx.arc(splitX + 28 + i * 48, 217, 7, 0, Math.PI * 2);
-              ctx.fillStyle = "#b45309";
-              ctx.fill();
-            }
-          }
-
-          drawLegend([
-            ["#059669", "Ca(Alg)₂ Egg-Box Crosslinks"],
-            ["#475569", "Platy Mineral (< CPVC)"],
-            ["#d97706", "Melt-Coalesced Carnauba"],
-          ]);
-
-        } else if (state.stage === 3) {
-          // STAGE 4: 180° FOLD & HOT OIL / WATER HOLDOUT
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText("180° Carton Score Flexibility & Oil / Water Holdout Target", 32, 34);
-
-          const good = !m.dryTrap && m.waxCoalesced;
-          // Draw folded V-crease board
-          const cx = W / 2, baseY = 290;
-          const flex = Math.sin(t * 1.4) * 8;
-          ctx.save();
-          // Board body
-          ctx.beginPath();
-          ctx.moveTo(70, baseY - 25 + flex);
-          ctx.lineTo(cx, baseY + 35);
-          ctx.lineTo(W - 70, baseY - 25 + flex);
-          ctx.lineTo(W - 70, baseY + 28 + flex);
-          ctx.lineTo(cx, baseY + 88);
-          ctx.lineTo(70, baseY + 28 + flex);
-          ctx.closePath();
-          ctx.fillStyle = "#dbb887";
-          ctx.fill();
-          ctx.strokeStyle = "#a67c46";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          // Barrier film along crease
-          ctx.beginPath();
-          ctx.moveTo(70, baseY - 25 + flex);
-          ctx.lineTo(cx, baseY + 35);
-          ctx.lineTo(W - 70, baseY - 25 + flex);
-          ctx.strokeStyle = good ? "#059669" : "#dc2626";
-          ctx.lineWidth = 10;
-          ctx.lineJoin = "round";
-          ctx.stroke();
-
-          // Golden carnauba top sheen
-          if (m.waxCoalesced) {
-            ctx.beginPath();
-            ctx.moveTo(70, baseY - 31 + flex);
-            ctx.lineTo(cx, baseY + 29);
-            ctx.lineTo(W - 70, baseY - 31 + flex);
-            ctx.strokeStyle = "#f59e0b";
-            ctx.lineWidth = 4;
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          // Animated Oil & Water Droplets beading at crease
-          const drops = [
-            { x: cx - 105, y: baseY - 22 + flex * 0.5, col: "#f59e0b", lbl: "Hot Oil" },
-            { x: cx,       y: baseY + 18,             col: "#0284c7", lbl: "Water" },
-            { x: cx + 105, y: baseY - 22 + flex * 0.5, col: "#f59e0b", lbl: "Grease" },
-          ];
-          drops.forEach((d, idx) => {
-            ctx.beginPath();
-            if (good) {
-              // High-contact-angle bead
-              ctx.arc(d.x, d.y - 8, 13, 0, Math.PI * 2);
-              ctx.fillStyle = d.col;
-              ctx.fill();
-              ctx.fillStyle = "rgba(255,255,255,0.5)";
-              ctx.beginPath(); ctx.arc(d.x - 4, d.y - 12, 3.5, 0, Math.PI * 2); ctx.fill();
-            } else {
-              // Wicking / soaking stain
-              ctx.ellipse(d.x, d.y + 18, 28, 10, 0, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(220, 38, 38, 0.35)";
-              ctx.fill();
-            }
-            ctx.fillStyle = "#1e293b";
-            ctx.font = "700 11px sans-serif";
-            ctx.fillText(d.lbl, d.x - 16, d.y - 28);
-          });
-
-          ctx.fillStyle = good ? "#065f46" : "#991b1b";
-          ctx.font = "800 13px sans-serif";
-          ctx.fillText(
-            good ? "Ductile Sub-CPVC Fold: High-Angle Oil & Water Beading (Zero Micro-Cracks)"
-                 : "Under-Cured / Uncoalesced Film: Water Re-Wets & Wicks Along Fold",
-            32, 82
-          );
-
-        } else {
-          // STAGE 5: 52°C NEUTRAL OCC-E REPULPABILITY
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText("52°C Neutral WMU OCC-E Pulper — Solid-Wax Clean Fiber Recovery", 32, 34);
-
-          const cx = 250, cy = 225, R = 135;
-          // Pulper vessel
-          ctx.beginPath();
-          ctx.arc(cx, cy, R, 0, Math.PI * 2);
-          ctx.fillStyle = "#e0f2fe";
-          ctx.fill();
-          ctx.strokeStyle = "#0284c7";
-          ctx.lineWidth = 3;
-          ctx.stroke();
-
-          // Rotating vortex fibers + solid carnauba micro-flakes
-          for (let i = 0; i < 18; i++) {
-            const ang = t * 1.6 + (i / 18) * Math.PI * 2;
-            const rad = 36 + (i % 4) * 24;
-            const fx = cx + Math.cos(ang) * rad;
-            const fy = cy + Math.sin(ang) * rad;
-            // Recovered cellulose fiber
-            ctx.strokeStyle = "#85582d";
-            ctx.lineWidth = 2.4;
-            ctx.beginPath();
-            ctx.moveTo(fx - 9, fy - 4);
-            ctx.lineTo(fx + 9, fy + 4);
-            ctx.stroke();
-            // Hard crystalline Carnauba micro-flake (non-tacky at 52°C < 84°C Tm)
-            if (i % 3 === 0) {
-              ctx.fillStyle = "#d97706";
-              ctx.fillRect(fx + 6, fy - 6, 7, 7);
-            }
-          }
-
-          // Center rotor
-          ctx.beginPath();
-          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-          ctx.fillStyle = "#334155";
-          ctx.fill();
-
-          // Right-hand callout panel
-          const rx = 435;
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.roundRect(rx, 92, 295, 255, 12);
-          ctx.fill();
-          ctx.strokeStyle = "#cbd5e1";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.fillStyle = "#065f46";
-          ctx.font = "800 13px sans-serif";
-          ctx.fillText("Why Zero Stickies at 52°C:", rx + 18, 124);
-
-          const lines = [
-            "• Carnauba Tm (~84°C) > 52°C pulper",
-            "• Wax stays a hard crystalline solid",
-            "• Passes 0.010\" (0.254 mm) slot screen",
-            "• Zero synthetic latex or PE film chunks",
-            "• Rapid alkaline broke dispersion (pH 10)"
-          ];
-          ctx.fillStyle = "#334155";
-          ctx.font = "600 12px sans-serif";
-          lines.forEach((ln, idx) => ctx.fillText(ln, rx + 18, 158 + idx * 32));
-        }
-      }
-
-      function drawLegend(items) {
-        let lx = 34;
-        const ly = 408;
-        ctx.font = "600 11px -apple-system, BlinkMacSystemFont, sans-serif";
-        items.forEach(([col, text]) => {
-          ctx.fillStyle = col;
-          ctx.fillRect(lx, ly - 8, 11, 11);
-          ctx.fillStyle = "#334155";
-          ctx.fillText(text, lx + 16, ly + 1);
-          lx += ctx.measureText(text).width + 44;
-        });
-      }
-
-      // ================= 4. Kinetics Comparison Canvas (Section 2) =================
-      const kCanvas = document.getElementById("kineticsCanvas");
-      const kCtx = setupHiDPI(kCanvas, 620, 330);
-
-      function drawKinetics() {
-        const w = 620, h = 330;
-        const padL = 54, padR = 24, padT = 36, padB = 46;
-        const pw = w - padL - padR, ph = h - padT - padB;
-        const m = computeMetrics();
-
-        kCtx.clearRect(0, 0, w, h);
-        kCtx.fillStyle = "#ffffff";
-        kCtx.fillRect(0, 0, w, h);
-
-        // Title
-        kCtx.fillStyle = "#0f172a";
-        kCtx.font = "800 13px -apple-system, BlinkMacSystemFont, sans-serif";
-        kCtx.fillText("Modeled Ca(Alg)₂ Crosslinking (%) vs. Drying Time (M4 Stiff-Radau)", padL, 20);
-
-        // Gridlines
-        kCtx.strokeStyle = "#e2e8f0";
-        kCtx.lineWidth = 1;
-        kCtx.font = "600 11px sans-serif";
-        kCtx.fillStyle = "#64748b";
-        for (let pct = 0; pct <= 100; pct += 25) {
-          const y = padT + ph - (pct / 100) * ph;
-          kCtx.beginPath(); kCtx.moveTo(padL, y); kCtx.lineTo(w - padR, y); kCtx.stroke();
-          kCtx.fillText(`${pct}%`, 16, y + 4);
-        }
-
-        // Zone 1 / Zone 2 divider at t = 20s / 35s
-        const z1X = padL + (20 / 35) * pw;
-        kCtx.setLineDash([4, 4]);
-        kCtx.strokeStyle = "#94a3b8";
-        kCtx.beginPath(); kCtx.moveTo(z1X, padT); kCtx.lineTo(z1X, padT + ph); kCtx.stroke();
-        kCtx.setLineDash([]);
-        kCtx.fillStyle = "#475569";
-        kCtx.fillText("Zone 1 (Humid)", padL + 10, padT + 14);
-        kCtx.fillText("Zone 2 (Dry 135°C)", z1X + 10, padT + 14);
-
-        // Axes
-        kCtx.strokeStyle = "#334155";
-        kCtx.lineWidth = 1.5;
-        kCtx.beginPath();
-        kCtx.moveTo(padL, padT);
-        kCtx.lineTo(padL, padT + ph);
-        kCtx.lineTo(w - padR, padT + ph);
-        kCtx.stroke();
-        kCtx.fillStyle = "#334155";
-        kCtx.fillText("Production Drying Time (0 → 35 s)  |  Lab Ovens Scale to 45 s + 60 s", padL + 75, h - 12);
-
-        function plotCurve(finalVal, color, dash = [], label = "") {
-          kCtx.save();
-          kCtx.strokeStyle = color;
-          kCtx.lineWidth = 3;
-          kCtx.setLineDash(dash);
-          kCtx.beginPath();
-          for (let i = 0; i <= 70; i++) {
-            const s = (i / 70) * 35;
-            const x = padL + (s / 35) * pw;
-            // Sigmoidal cure rise in Zone 1, plateau in Zone 2
-            const frac = 1 / (1 + Math.exp(-(s - 10.5) / 2.8));
-            const val = finalVal * frac * (s < 20 ? 1 : 1);
-            const y = padT + ph - (Math.min(100, val) / 100) * ph;
-            if (i === 0) kCtx.moveTo(x, y); else kCtx.lineTo(x, y);
-          }
-          kCtx.stroke();
-          kCtx.restore();
-          const ly = padT + ph - (finalVal / 100) * ph;
-          kCtx.fillStyle = color;
-          kCtx.font = "700 11px sans-serif";
-          kCtx.fillText(label, w - padR - 175, ly - 6);
-        }
-
-        // 1. Dry-Oven Control (10.4%)
-        plotCurve(10.4, "#dc2626", [6, 4], "Dry Lab Oven (~10% stall)");
-        // 2. V3 Two-Zone Production (69.2%)
-        plotCurve(69.2, "#0b5d47", [], "V3 Two-Zone Prod (69%)");
-        // 3. Current Slider Setting live overlay
-        if (Math.abs(state.humidity - 0.40) > 0.03) {
-          plotCurve(m.cureProd, "#0284c7", [3, 3], `Current (${Math.round(m.cureProd)}%)`);
-        }
-      }
-
-      // ================= 5. Animation Loop (rAF, respects Play/Pause & reduced-motion) =================
-      let lastTs = 0;
-      function loop(ts) {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
-        lastTs = ts;
-        if (state.playing) {
-          state.t += dt;
-          if (state.autoTour) {
-            state.stageTimer += dt;
-            if (state.stageTimer > 5.5) {
-              state.stageTimer = 0;
-              state.stage = (state.stage + 1) % STAGES.length;
-              syncUI();
-            }
-          }
-          drawStage();
-        }
-        requestAnimationFrame(loop);
-      }
-
-      syncUI();
-      drawStage();
-      drawKinetics();
-      requestAnimationFrame(loop);
-    })();
-  </script>
+      g.restore();
+    }
+  });
+  const y=h-21;
+  label(g,good?"Crease integrity · Target only":"Under-cure / incomplete seal risk",cx,y,11.5,good?C.green:C.rust,600,"center",w-16);
+}
+
+function drawRepulp(g,w,h,t){
+  const mobile=w<450;
+  const cx=mobile?w/2:w*.31,cy=mobile?h*.49:h*.52;
+  const R=Math.min(mobile?w*.31:w*.225,mobile?h*.31:h*.36);
+  label(g,"Neutral OCC-E · 52°C",w/2,20,mobile?15:17,C.ink,650);
+  const water=g.createRadialGradient(cx,cy,0,cx,cy,R);
+  water.addColorStop(0,"#b0deed");water.addColorStop(.8,"#d9eff7");water.addColorStop(1,"#a7d3e5");
+  circle(g,cx+3,cy+5,R+3,"#d5e4ec");
+  circle(g,cx,cy,R+3,"#edf5f8","#8eacbc",1.3);
+  circle(g,cx,cy,R-2,water,"#75acc7",1.2);
+  for(let i=0;i<3;i++){
+    g.beginPath();g.arc(cx,cy,R*(.38+i*.19),t*.4+i*1.8,t*.4+i*1.8+4.1);
+    g.strokeStyle="#ffffffb0";g.lineWidth=1.6;g.stroke();
+  }
+  for(let i=0;i<31;i++){
+    const a=t*(.37+(i%4)*.072)+i*2.4;
+    const r=R*(.26+((i*17)%61)/100);
+    const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+    g.save();g.translate(x,y);g.rotate(a+Math.PI/2);
+    if(i%4===0){
+      box(g,-4,-3,8,6,"#d39a42",1,"#a46d27",.6);
+    }else{
+      g.beginPath();g.moveTo(-7,1);g.quadraticCurveTo(0,-3,7,1);
+      g.strokeStyle=i%3?"#9f7a46":"#b78e59";g.lineWidth=1.9;g.stroke();
+    }
+    g.restore();
+  }
+  g.save();g.translate(cx,cy);g.rotate(t*.72);
+  for(let i=0;i<4;i++){g.rotate(Math.PI/2);box(g,-4,-R*.28,8,R*.26,"#61889e",3);}
+  circle(g,0,0,R*.115,"#31556c","#e0edf4",1.5);g.restore();
+  if(mobile){
+    label(g,"Solid carnauba · ~84°C melt point",w/2,h-33,11.5,C.green,650,"center",w-18);
+    label(g,"0.010″ screen · Zero-stickies target",w/2,h-14,11,C.muted,550,"center",w-18);
+  }else{
+    const left=w*.57,ww=w-left-17;
+    const yy=cy-87;
+    box(g,left,yy,ww,174,"#ffffff",12,"#d4e4ed");
+    label(g,"Recovery targets",left+15,yy+23,14,C.ink,650,"left",ww-30);
+    const rows=[["Wax state","Solid at 52°C"],["Melt point","~84°C"],["Slot screen","0.254 mm"],["Alkaline broke","pH 10"]];
+    rows.forEach((row,i)=>{
+      const y=yy+50+i*29;
+      line(g,left+14,y-12,left+ww-14,y-12,"#e5edf2",1);
+      label(g,row[0],left+14,y+2,11,C.muted,500,"left",ww*.48-12);
+      label(g,row[1],left+ww-14,y+2,11.5,C.green,650,"right",ww*.5-10);
+    });
+    label(g,"Zero soft-stickies target",cx,h-13,11,C.green,600,"center",w*.50);
+  }
+}
+
+function drawStage(){
+  const g=stageCtx,{w,h}=stageSize;
+  if(!w||!h)return;
+  const t=motion.matches?0:state.t;
+  const m=metrics(displayed.h,displayed.T);
+  const exact=metrics();
+  m.dry=exact.dry;m.full=exact.full;m.partial=exact.partial;m.twet=exact.twet;
+  g.save();g.clearRect(0,0,w,h);grid(g,w,h);
+  if(state.stage===0)drawBath(g,w,h,t);
+  if(state.stage===1)drawCoat(g,w,h,t);
+  if(state.stage===2)drawCure(g,w,h,t,m);
+  if(state.stage===3)drawFold(g,w,h,t,m);
+  if(state.stage===4)drawRepulp(g,w,h,t);
+  g.restore();
+}
+
+function conversion(finalValue,time){
+  return finalValue/(1+Math.exp(-(time-10.5)/2.8));
+}
+function chartValues(time){
+  return [conversion(69.2,time),conversion(10.4,time),conversion(metrics().prod,time)];
+}
+function chartGeometry(w,h){
+  const compact=w<420;
+  const left=compact?37:44,right=compact?14:19,top=34,bottom=42;
+  const pw=w-left-right,ph=h-top-bottom;
+  return {left,right,top,bottom,pw,ph,compact,
+    x:t=>left+pw*t/35,y:v=>top+ph*(1-v/100)};
+}
+function drawChart(){
+  const g=chartCtx,{w,h}=chartSize;
+  if(!w||!h)return;
+  const geom=chartGeometry(w,h);
+  chartGeom=geom;
+  const {left,top,pw,ph,x,y,compact}=geom;
+  g.save();g.clearRect(0,0,w,h);
+  box(g,left,top,x(20)-left,ph,"#f1f9f6",0);
+  box(g,x(20),top,x(35)-x(20),ph,"#f2f7fb",0);
+  label(g,"Zone 1",x(10),15,11.5,C.green,650);
+  label(g,"Zone 2",x(27.5),15,11.5,C.blueDeep,650);
+  for(let pct=0;pct<=100;pct+=25){
+    line(g,left,y(pct),left+pw,y(pct),pct===0?"#9aafbd":"#dce7ed",1);
+    label(g,pct+"%",left-7,y(pct),compact?10:11,C.muted,500,"right");
+  }
+  line(g,x(20),top,x(20),top+ph,"#91aebe",1.15,[4,4]);
+  const ticks=compact?[0,5,10,15,20,25,30,35]:[0,5,10,15,20,25,30,35];
+  ticks.forEach(v=>{
+    line(g,x(v),top+ph,x(v),top+ph+4,"#9aafbd",1);
+    label(g,String(v),x(v),top+ph+15,compact?10:11,C.muted,500);
+  });
+  label(g,"Drying time (s)",left+pw/2,h-6,11,C.text,550);
+  function curve(finalValue,color,dash,width){
+    g.save();
+    g.beginPath();
+    for(let i=0;i<=140;i++){
+      const tt=i/4;
+      const px=x(tt),py=y(conversion(finalValue,tt));
+      if(!i)g.moveTo(px,py);else g.lineTo(px,py);
+    }
+    g.lineWidth=width;g.lineJoin="round";g.lineCap="round";g.strokeStyle=color;
+    g.setLineDash(dash);g.stroke();g.restore();
+  }
+  curve(69.2,C.green,[],2.8);
+  curve(10.4,"#a96443",[5,5],2.3);
+  curve(metrics().prod,C.blue,[1,5],2.8);
+  const values=chartValues(chartTime),cx=x(chartTime);
+  if(chartActive){
+    line(g,cx,top,cx,top+ph,"#6789a0",1,[3,3]);
+  }
+  [C.green,"#a96443",C.blue].forEach((color,i)=>{
+    circle(g,cx,y(values[i]),chartActive?4.5:3.6,color,"#ffffff",1.6);
+  });
+  g.restore();
+  updateReadout(values);
+  if(chartActive)positionTooltip();
+}
+function updateReadout(values){
+  const time=Number.isInteger(chartTime)?chartTime.toFixed(0):chartTime.toFixed(1);
+  const vals=values.map(v=>v.toFixed(1)+"%");
+  setText("timeReadout",time+" s");
+  setText("refReadout",vals[0]);
+  setText("dryReadout",vals[1]);
+  setText("liveReadout",vals[2]);
+  setText("tipTime",time+" s · "+(chartTime<20?"Zone 1":"Zone 2"));
+  setText("tipV3",vals[0]);setText("tipDry",vals[1]);setText("tipCurrent",vals[2]);
+  chartCanvas.setAttribute("aria-valuenow",String(chartTime));
+  chartCanvas.setAttribute("aria-valuetext",`${time} seconds. V3 reference ${vals[0]}, dry control ${vals[1]}, current inputs ${vals[2]}.`);
+}
+function positionTooltip(){
+  if(!chartGeom)return;
+  const tip=$("chartTooltip");
+  tip.hidden=false;
+  const cx=chartGeom.x(chartTime);
+  const width=tip.offsetWidth,height=tip.offsetHeight;
+  const ideal=cx+13+width<chartSize.w?cx+13:cx-width-13;
+  tip.style.left=clamp(ideal,4,Math.max(4,chartSize.w-width-4))+"px";
+  tip.style.top=clamp(chartGeom.top+5,4,Math.max(4,chartSize.h-height-5))+"px";
+}
+function inspectChart(event){
+  if(!chartGeom)return;
+  const rect=chartCanvas.getBoundingClientRect();
+  const t=(event.clientX-rect.left-chartGeom.left)/chartGeom.pw*35;
+  chartTime=Math.round(clamp(t,0,35)*10)/10;
+  chartActive=true;drawChart();
+}
+function hideTooltip(reset=false){
+  chartActive=false;$("chartTooltip").hidden=true;
+  if(reset)chartTime=35;
+  drawChart();
+}
+chartCanvas.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="touch"||e.buttons)inspectChart(e);
+});
+chartCanvas.addEventListener("pointerdown",inspectChart);
+chartCanvas.addEventListener("pointerleave",e=>{
+  if(e.pointerType!=="touch"&&document.activeElement!==chartCanvas)hideTooltip(true);
+});
+chartCanvas.addEventListener("focus",()=>{
+  chartActive=true;drawChart();
+});
+chartCanvas.addEventListener("blur",()=>hideTooltip(true));
+chartCanvas.addEventListener("keydown",e=>{
+  const keys=["ArrowRight","ArrowLeft","ArrowUp","ArrowDown","Home","End","Escape"];
+  if(!keys.includes(e.key))return;
+  e.preventDefault();
+  if(e.key==="Escape"){hideTooltip(true);return;}
+  if(e.key==="Home")chartTime=0;
+  else if(e.key==="End")chartTime=35;
+  else chartTime=clamp(chartTime+(["ArrowRight","ArrowUp"].includes(e.key)?1:-1)*(e.shiftKey?5:1),0,35);
+  chartTime=Math.round(chartTime*10)/10;
+  chartActive=true;drawChart();
+});
+document.addEventListener("pointerdown",e=>{
+  if(chartActive&&!$("chartArea").contains(e.target))hideTooltip(true);
+});
+
+function jumpDisplay(){
+  displayed={h:state.h,T:state.T,hard:state.hard};
+}
+function changedInputs(){
+  if(!state.playing||motion.matches)jumpDisplay();
+  syncInputs();drawStage();drawChart();announce();schedule();
+}
+regimeButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    state.regime=button.dataset.regime;
+    const p=presets[state.regime];
+    state.h=p.h;state.T=p.T;state.elapsed=0;
+    changedInputs();
+  });
+});
+stageButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    state.stage=Number(button.dataset.stage);state.elapsed=0;
+    syncStage();syncPlayback();drawStage();schedule();
+  });
+});
+sliders[0].addEventListener("input",e=>{state.h=Number(e.target.value);changedInputs();});
+sliders[1].addEventListener("input",e=>{state.T=Number(e.target.value);changedInputs();});
+sliders[2].addEventListener("input",e=>{state.hard=Number(e.target.value);changedInputs();});
+
+$("playButton").addEventListener("click",()=>{
+  state.playing=!state.playing;
+  if(!state.playing)jumpDisplay();
+  if(state.playing&&motion.matches&&!state.tour){
+    state.tour=true;state.elapsed=0;
+  }
+  lastTime=0;syncPlayback();drawStage();schedule();
+});
+$("tourButton").addEventListener("click",()=>{
+  state.tour=!state.tour;state.elapsed=0;
+  if(state.tour)state.playing=true;
+  else if(motion.matches)state.playing=false;
+  lastTime=0;syncPlayback();drawStage();schedule();
+});
+$("resetButton").addEventListener("click",()=>{
+  state=defaults();jumpDisplay();lastTime=0;
+  chartTime=35;chartActive=false;$("chartTooltip").hidden=true;
+  syncAll();schedule();
+  clearTimeout(annTimer);
+  setText("modelAnnouncement","Simulation reset to single-pass, two-zone cure. Water vapor 0.40 atmospheres, temperature 135 degrees Celsius, hardness 150 ppm.");
+});
+function onMotionChange(){
+  if(motion.matches){state.playing=false;state.tour=false;state.elapsed=0;}
+  jumpDisplay();lastTime=0;syncPlayback();drawStage();schedule();
+}
+if(motion.addEventListener)motion.addEventListener("change",onMotionChange);
+else if(motion.addListener)motion.addListener(onMotionChange);
+
+function schedule(){
+  if(raf||document.hidden||!state.playing)return;
+  if(!stageVisible&&!state.tour)return;
+  if(motion.matches&&!state.tour)return;
+  raf=requestAnimationFrame(animate);
+}
+function animate(ts){
+  raf=0;
+  if(!state.playing||document.hidden)return;
+  const dt=lastTime?Math.min(.08,(ts-lastTime)/1000):0;
+  lastTime=ts;
+  if(!motion.matches){
+    state.t+=dt;
+    const ease=1-Math.exp(-dt*9);
+    displayed.h=mix(displayed.h,state.h,ease);
+    displayed.T=mix(displayed.T,state.T,ease);
+    displayed.hard=mix(displayed.hard,state.hard,ease);
+  }
+  let change=false;
+  if(state.tour){
+    state.elapsed+=dt;
+    if(state.elapsed>=TOUR_SECONDS){
+      state.elapsed=0;state.stage=(state.stage+1)%5;syncStage();change=true;
+    }
+    if(!motion.matches)$("tourProgress").style.transform=`scaleX(${state.elapsed/TOUR_SECONDS})`;
+  }
+  if(stageVisible&&(!motion.matches||change))drawStage();
+  schedule();
+}
+if("IntersectionObserver" in window){
+  const visibility=new IntersectionObserver(entries=>{
+    stageVisible=entries[0].isIntersecting;
+    if(stageVisible){lastTime=0;drawStage();schedule();}
+  },{rootMargin:"100px"});
+  visibility.observe(stageCanvas);
+}
+document.addEventListener("visibilitychange",()=>{
+  lastTime=0;
+  if(!document.hidden){drawStage();schedule();}
+});
+let resizeFrame=0;
+function requestResize(){
+  if(resizeFrame)return;
+  resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize();});
+}
+if("ResizeObserver" in window){
+  const observer=new ResizeObserver(requestResize);
+  observer.observe(stageCanvas);observer.observe(chartCanvas);
+}
+window.addEventListener("resize",()=>{
+  if(window.innerWidth>880)closeMenu();
+  requestResize();
+},{passive:true});
+window.addEventListener("beforeprint",resize);
+window.addEventListener("afterprint",requestResize);
+
+resize();
+syncAll();
+schedule();
+})();
+</script>
 </body>
 </html>

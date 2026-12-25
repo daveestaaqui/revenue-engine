@@ -5,2467 +5,1350 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<title>SeparaTie™ — Coextrusion Delamination, APR Wash-Plant &amp; DAF Clarifier Engineering Workbench</title>
+<meta name="theme-color" content="#f5f8fa">
+<title>Patent #1 — SeparaTie™ | Interactive R&amp;D Workbench</title>
 <style>
-  :root {
-    --bg-deep: #040812;
-    --bg-surface: #0a1120;
-    --bg-card: #101b30;
-    --bg-elevated: #162440;
-    --border: #233657;
-    --border-bright: #3b598a;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --cyan: #38bdf8;
-    --cyan-glow: rgba(56, 189, 248, 0.22);
-    --emerald: #22c55e;
-    --emerald-glow: rgba(34, 197, 94, 0.22);
-    --amber: #f59e0b;
-    --amber-glow: rgba(245, 158, 11, 0.22);
-    --rose: #ef4444;
-    --rose-glow: rgba(239, 68, 68, 0.22);
-    --indigo: #818cf8;
-    --violet: #c084fc;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    background-color: var(--bg-deep);
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.09) 0%, transparent 45%),
-      radial-gradient(circle at 88% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 45%);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .app-shell {
-    max-width: 1580px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 16px 24px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex: 1;
-  }
-
-  /* ================= 1. TOP COMMAND BAR ================= */
-  .command-bar {
-    background: rgba(10, 17, 32, 0.92);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
-
-  .brand-identity {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .brand-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .brand-logo {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .brand-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan);
-  }
-
-  .pill-tag {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.01em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .pill-cyan {
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #7dd3fc;
-  }
-
-  .pill-violet {
-    background: rgba(192, 132, 252, 0.14);
-    border: 1px solid rgba(192, 132, 252, 0.42);
-    color: #e9d5ff;
-  }
-
-  .brand-subtitle {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-
-  .toolbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .seg-control {
-    display: inline-flex;
-    align-items: center;
-    background: #060b16;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 4px;
-    gap: 4px;
-  }
-
-  .seg-caption {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    padding: 0 8px;
-  }
-
-  .seg-btn {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid transparent;
-    border-radius: 7px;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    white-space: nowrap;
-  }
-
-  .seg-btn:hover {
-    color: #ffffff;
-    background: rgba(56, 189, 248, 0.09);
-  }
-
-  .seg-btn.active {
-    background: rgba(56, 189, 248, 0.2);
-    color: #ffffff;
-    border-color: var(--cyan);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
-  }
-
-  .seg-btn.bench-conv.active {
-    background: rgba(239, 68, 68, 0.22);
-    color: #fecaca;
-    border-color: var(--rose);
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
-  }
-
-  .cta-dossier-btn {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    color: #042412;
-    border: 1px solid #86efac;
-    border-radius: 10px;
-    padding: 8px 15px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    box-shadow: 0 0 16px rgba(34, 197, 94, 0.26);
-    transition: all 0.16s ease;
-    white-space: nowrap;
-  }
-
-  .cta-dossier-btn:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-  }
-
-  /* ================= 2. 5-STAGE INTERACTIVE STEPPER ================= */
-  .stepper-bar {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-  }
-
-  @media (max-width: 1120px) {
-    .stepper-bar {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  @media (max-width: 720px) {
-    .stepper-bar {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .step-card {
-    position: relative;
-    background: var(--bg-surface);
-    border: 1.5px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 14px 14px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    overflow: hidden;
-  }
-
-  .step-card:hover {
-    border-color: var(--border-bright);
-    background: var(--bg-card);
-  }
-
-  .step-card.active {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.20) 0%, rgba(16, 27, 48, 0.95) 100%);
-    border-color: var(--cyan);
-    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.18);
-  }
-
-  .step-num {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-bright);
-    color: var(--text-secondary);
-    font-weight: 800;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-  }
-
-  .step-card.active .step-num {
-    background: var(--cyan);
-    border-color: #bae6fd;
-    color: #040812;
-  }
-
-  .step-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .step-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--text-primary);
-    line-height: 1.25;
-  }
-
-  .step-sub {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    line-height: 1.25;
-  }
-
-  .step-card.active .step-sub {
-    color: #bae6fd;
-  }
-
-  .step-fill {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3.5px;
-    background: var(--cyan);
-    width: 0%;
-    transition: width 0.08s linear;
-  }
-
-  /* ================= 3. KPI TELEMETRY RIBBON (4 HARMONIOUS CARDS) ================= */
-  .telemetry-ribbon {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-  }
-
-  @media (max-width: 1180px) {
-    .telemetry-ribbon {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 680px) {
-    .telemetry-ribbon {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .kpi-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .kpi-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .kpi-title {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-  }
-
-  .kpi-badge {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .kpi-badge.locked {
-    background: rgba(56, 189, 248, 0.14);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.38);
-  }
-
-  .kpi-badge.melted {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fde68a;
-    border: 1px solid rgba(245, 158, 11, 0.45);
-  }
-
-  .kpi-badge.danger {
-    background: rgba(239, 68, 68, 0.18);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.45);
-  }
-
-  .kpi-badge.pass {
-    background: rgba(34, 197, 94, 0.16);
-    color: #86efac;
-    border: 1px solid rgba(34, 197, 94, 0.42);
-  }
-
-  .kpi-main-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .kpi-value {
-    font-size: 26px;
-    font-weight: 900;
-    color: #ffffff;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-  }
-
-  .kpi-secondary {
-    font-size: 13px;
-    font-weight: 700;
-    color: #7dd3fc;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Horizontal Thermal Regime Checkpoints (Replaces colliding vertical thermometer) */
-  .thermal-track-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .bar-track {
-    width: 100%;
-    height: 8px;
-    background: #050914;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid #1e2d4a;
-  }
-
-  .bar-fill {
-    height: 100%;
-    width: 25%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #38bdf8, #0284c7);
-    transition: width 0.08s linear;
-  }
-
-  .thermal-markers {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .t-mark {
-    text-align: center;
-    padding: 2px 4px;
-    border-radius: 4px;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(51, 65, 85, 0.5);
-  }
-
-  .t-mark.active-mark {
-    color: #ffffff;
-    border-color: var(--cyan);
-    background: rgba(56, 189, 248, 0.16);
-  }
-
-  .dual-stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .stat-cell {
-    background: #060b16;
-    border: 1px solid #1a2944;
-    border-radius: 8px;
-    padding: 7px 10px;
-  }
-
-  .stat-lbl {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  .stat-val {
-    font-size: 16px;
-    font-weight: 800;
-    color: #4ade80;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    margin-top: 2px;
-  }
-
-  .stat-sub {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-top: 1px;
-  }
-
-  /* ================= 4. SIMULATION STAGE & HTML HUD BARS ================= */
-  .stage-shell {
-    background: var(--bg-surface);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-  }
-
-  /* Top HTML HUD above Canvas: Zone A & Zone B Headers + Live Status Banner */
-  .stage-hud-top {
-    background: #070d19;
-    border-bottom: 1px solid var(--border);
-    padding: 13px 20px;
-    display: grid;
-    grid-template-columns: 62fr 38fr;
-    gap: 20px;
-    align-items: center;
-  }
-
-  @media (max-width: 980px) {
-    .stage-hud-top {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-  }
-
-  .hud-zone-block {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  .hud-zone-block.zone-b-block {
-    border-left: 1px solid var(--border);
-    padding-left: 18px;
-  }
-
-  @media (max-width: 980px) {
-    .hud-zone-block.zone-b-block {
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-left: 0;
-      padding-top: 8px;
-    }
-  }
-
-  .hud-zone-kicker {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .hud-zone-tag {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 2px 8px;
-    border-radius: 5px;
-    background: rgba(56, 189, 248, 0.16);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-  }
-
-  .hud-zone-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .hud-zone-sub {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    line-height: 1.38;
-  }
-
-  /* Canvas Viewport */
-  .canvas-viewport {
-    position: relative;
-    width: 100%;
-    height: 460px;
-    min-height: 420px;
-    background: #040914;
-  }
-
-  canvas#canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  /* Bottom HTML HUD below Canvas: Step Narrative + Reaction/DAF Telemetry + Playback */
-  .stage-hud-bottom {
-    background: #070d19;
-    border-top: 1px solid var(--border);
-    padding: 14px 20px;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 18px;
-    align-items: center;
-  }
-
-  @media (max-width: 1040px) {
-    .stage-hud-bottom {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .narrative-card {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .narrative-badges {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .step-pill {
-    background: var(--cyan);
-    color: #040812;
-    font-size: 12px;
-    font-weight: 900;
-    padding: 2px 9px;
-    border-radius: 5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .arch-pill {
-    background: rgba(245, 158, 11, 0.16);
-    border: 1px solid rgba(245, 158, 11, 0.48);
-    color: #fde68a;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 9px;
-    border-radius: 5px;
-  }
-
-  .story-title {
-    font-size: 16.5px;
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.3;
-  }
-
-  .story-desc {
-    font-size: 13.5px;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  .wastewater-box {
-    background: rgba(22, 163, 74, 0.12);
-    border: 1.5px solid #22c55e;
-    border-radius: 11px;
-    padding: 11px 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .wastewater-box.warn-mode {
-    background: rgba(239, 68, 68, 0.14);
-    border-color: #ef4444;
-  }
-
-  .ww-header {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #4ade80;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .wastewater-box.warn-mode .ww-header {
-    color: #fca5a5;
-  }
-
-  .ww-body {
-    font-size: 13px;
-    font-weight: 600;
-    color: #ecfdf5;
-    line-height: 1.4;
-  }
-
-  /* Playback & Legend Footer inside Stage Shell */
-  .stage-controls-bar {
-    background: #050912;
-    border-top: 1px solid var(--border);
-    padding: 11px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .legend-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    padding: 5px 11px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-  }
-
-  .leg-swatch {
-    width: 13px;
-    height: 13px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .playback-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    max-width: 640px;
-    min-width: 300px;
-  }
-
-  .ctrl-btn {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border-bright);
-    border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s;
-    flex-shrink: 0;
-  }
-
-  .ctrl-btn:hover {
-    background: #22355c;
-  }
-
-  .ctrl-btn.primary {
-    background: var(--cyan);
-    color: #040812;
-    border-color: #7dd3fc;
-    min-width: 92px;
-  }
-
-  .slider-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-  }
-
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--cyan);
-    height: 6px;
-    cursor: pointer;
-  }
-
-  .time-pill {
-    font-size: 13px;
-    font-weight: 800;
-    color: #bae6fd;
-    min-width: 128px;
-    text-align: right;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ================= 5. NATIVE <dialog> MODAL FOR APR DATA & 500g SOP ================= */
-  dialog#apr-modal {
-    margin: auto;
-    width: min(960px, 94vw);
-    max-height: 88vh;
-    background: #0b1322;
-    color: var(--text-primary);
-    border: 1.5px solid var(--cyan);
-    border-radius: 16px;
-    padding: 0;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.2);
-    overflow: hidden;
-  }
-
-  dialog#apr-modal[open] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  dialog#apr-modal::backdrop {
-    background: rgba(3, 7, 18, 0.78);
-    backdrop-filter: blur(5px);
-  }
-
-  .modal-header {
-    background: #070d19;
-    border-bottom: 1px solid var(--border);
-    padding: 16px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .modal-title {
-    font-size: 18.5px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .modal-subtitle {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-top: 3px;
-  }
-
-  .modal-close-btn {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border-bright);
-    border-radius: 8px;
-    padding: 7px 13px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .modal-body {
-    padding: 18px 22px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-
-  table.apr-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    text-align: left;
-    font-variant-numeric: tabular-nums;
-  }
-
-  table.apr-table th {
-    background: #111c30;
-    color: #bae6fd;
-    font-weight: 800;
-    padding: 10px 13px;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  table.apr-table td {
-    padding: 10px 13px;
-    border-bottom: 1px solid #1e293b;
-    color: #e2e8f0;
-    font-weight: 600;
-  }
-
-  table.apr-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  table.apr-table td.pass-cell {
-    color: #4ade80;
-    font-weight: 800;
-    background: rgba(22, 163, 74, 0.08);
-  }
-
-  table.apr-table td.fail-cell {
-    color: #fca5a5;
-    font-weight: 700;
-    background: rgba(239, 68, 68, 0.08);
-  }
-
-  .split-mb-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  @media (max-width: 720px) {
-    .split-mb-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .mb-card {
-    background: #111c30;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 13px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .mb-card-title {
-    font-size: 14px;
-    font-weight: 800;
-    color: #fde68a;
-  }
-
-  .mb-card-desc {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  .nda-cta-banner {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(22, 163, 74, 0.18) 100%);
-    border: 1.5px solid var(--cyan);
-    border-radius: 12px;
-    padding: 15px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .nda-cta-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-width: 560px;
-  }
-
-  .nda-cta-heading {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .nda-cta-sub {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.4;
-  }
-
-  .nda-btn-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .mailto-link-btn {
-    background: #22c55e;
-    color: #052e16;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 9px 15px;
-    border-radius: 8px;
-    text-decoration: none;
-    border: 1px solid #86efac;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .copy-email-btn {
-    background: var(--bg-elevated);
-    color: var(--text-primary);
-    border: 1px solid var(--border-bright);
-    font-weight: 700;
-    font-size: 13px;
-    padding: 9px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .doc-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);background:rgba(56,189,248,.08);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
-  .doc-pill:hover{background:rgba(56,189,248,.2)}
-  .doc-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-  .roi-card{border:1px solid var(--border);border-radius:12px;background:#070d19;padding:16px 18px;margin:18px 0}
-  .roi-title{font-size:15px;font-weight:800;margin-bottom:4px}
-  .roi-sub{font-size:12px;opacity:.75;margin-bottom:12px}
-  .roi-slider-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-  .roi-slider-row input[type=range]{flex:1;min-width:180px}
-  .roi-vol{font-weight:800;font-size:15px;color:var(--cyan);min-width:110px;text-align:right}
-  .roi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-  .roi-stat{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#0b1322}
-  .roi-stat .k{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
-  .roi-stat .v{font-size:19px;font-weight:800;margin:2px 0}
-  .roi-stat .d{font-size:11.5px;opacity:.75;line-height:1.35}
-  .roi-note{font-size:11px;opacity:.6;margin-top:10px}
+:root{
+  --bg:#f5f8fa;--paper:#ffffff;--ink:#102235;--muted:#52687b;
+  --blue:#087bb8;--blue-dark:#066596;--blue-soft:#eaf5fb;
+  --green:#087d62;--green-soft:#e9f6f1;--line:#dbe5ec;
+  --line-dark:#c5d5df;--amber:#98601d;--amber-soft:#fff5e6;
+  --violet:#6366a5;--red:#a34436;--shadow:0 4px 14px rgba(30,65,91,.035);
+  --radius:18px;--ease:cubic-bezier(.22,.68,.28,1);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);font-synthesis:none;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button,a,input{touch-action:manipulation}
+button,a{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+button{cursor:pointer;color:inherit}
+a{color:var(--blue-dark);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{
+  outline:3px solid #55aad8;outline-offset:4px
+}
+button:disabled{opacity:.42;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled:active{transform:none}
+button,summary{ -webkit-tap-highlight-color:transparent}
+button{border:0;background:none}
+svg{display:block;flex-shrink:0}
+button svg,a svg,.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+main,section,article,header,footer,div,nav,figure,aside{min-width:0}
+.num,output,.metric-value,.step-number,table,.time,.roi-value{font-variant-numeric:tabular-nums}
+.wrap{width:min(1280px,calc(100% - 80px));margin-inline:auto}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar-inner,.row,.actions,.brand,.legend,.controls,.segment,.badge,.stat-head,.doc,.play-group,.notice-title,.heading-row{
+  display:flex;align-items:center
+}
+.topbar-inner,.heading-row,.stat-head{justify-content:space-between;gap:16px}
+.topbar-inner{min-height:72px;padding:12px 0}
+.brand{gap:13px}
+.mark{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#edf6fb;border:1px solid #d0e6f2}
+.mark svg{width:27px;height:27px}
+.brand-name{font-size:19px;font-weight:730;letter-spacing:-.65px;line-height:1.15}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.06em}
+.actions{gap:9px;flex-wrap:wrap}
+.btn,.doc{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 15px;min-height:42px;border:1px solid var(--line-dark);
+  border-radius:9px;background:white;color:var(--ink);font-size:13px;
+  line-height:1.3;font-weight:620;text-decoration:none;text-align:center
+}
+.btn:hover:not(:disabled),.doc:hover{background:#f0f7fb;border-color:#99c7dd}
+.btn.primary,.doc.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.primary:hover,.doc.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.green{background:var(--green);color:white;border-color:var(--green)}
+.btn.green:hover{background:#05694f;border-color:#05694f}
+.pdf{font-size:10px;letter-spacing:.05em;color:var(--muted);font-weight:650}
+.primary .pdf{color:#d8effa}
+.hero{padding:37px 0 24px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);align-items:end;gap:36px}
+.eyebrow{font-size:11px;font-weight:720;letter-spacing:.13em;text-transform:uppercase;color:var(--blue-dark)}
+h1{font-size:clamp(34px,4.1vw,54px);line-height:1.12;letter-spacing:-.052em;font-weight:720;margin:9px 0 12px}
+h1 sup{font-size:.37em;vertical-align:super;letter-spacing:0;position:relative;top:-.25em}
+.hero p{font-size:16px;line-height:1.6;color:var(--muted);max-width:680px}
+.hero-meta{border-left:1px solid var(--line-dark);padding:3px 0 3px 24px;display:grid;gap:10px}
+.meta-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.meta-item dt{font-size:12px;color:var(--muted)}
+.meta-item dd{font-weight:620;font-size:13px}
+.notice{display:flex;align-items:flex-start;gap:14px;background:#edf6fb;border:1px solid #cde4f1;border-radius:14px;padding:17px 21px;margin-bottom:25px}
+.notice-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:#dceef8}
+.notice-title{gap:9px;flex-wrap:wrap;font-size:14px;font-weight:680;color:#164b69;margin-bottom:3px}
+.notice p{color:#365d75;line-height:1.55;font-size:13px}
+.notice a{font-weight:620}
+.badge{display:inline-flex;gap:6px;border-radius:6px;padding:4px 9px;background:var(--blue-soft);color:var(--blue-dark);font-size:11px;font-weight:650;line-height:1.4}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.neutral{background:#eff3f6;color:#536979}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.section-head{margin:32px 0 15px}
+.section-head h2,.card h2{font-size:21px;letter-spacing:-.55px;font-weight:690;line-height:1.3}
+.section-head p,.sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55}
+.workbench{overflow:hidden}
+.work-head{padding:23px 25px 19px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.work-head h2{font-size:20px}
+.selector-wrap{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.label{display:block;font-size:11px;font-weight:650;color:var(--muted);margin-bottom:6px;letter-spacing:.025em}
+.segment{background:#f0f4f7;border:1px solid #e1e9ee;border-radius:10px;padding:3px;gap:3px}
+.segment button{flex:1;padding:8px 13px;font-size:12px;font-weight:630;line-height:1.3;border:1px solid transparent;border-radius:7px;color:var(--muted);white-space:nowrap;min-height:35px}
+.segment button:hover{color:var(--ink)}
+.segment button[aria-pressed=true]{background:white;color:var(--blue-dark);border-color:#d8e5ed;box-shadow:0 1px 3px #173f5e0a}
+#conventional[aria-pressed=true]{color:var(--amber)}
+.stage-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);background:#fbfcfd}
+.stage{position:relative;display:flex;align-items:center;gap:10px;text-align:left;padding:16px 16px 18px;min-width:0}
+.stage+.stage{border-left:1px solid var(--line)}
+.stage:hover{background:#f1f7fa}
+.stage[aria-current=step]{background:#edf7fc}
+.stage-number{width:26px;height:26px;border-radius:50%;border:1px solid var(--line-dark);background:white;display:grid;place-items:center;font-size:12px;font-weight:650;color:var(--muted);flex-shrink:0}
+.stage[aria-current=step] .stage-number{color:white;background:var(--blue);border-color:var(--blue)}
+.stage.done .stage-number{background:var(--green-soft);color:var(--green);border-color:#cee8df}
+.stage-text{min-width:0;display:grid;gap:2px}
+.stage-name{font-size:13px;font-weight:660;line-height:1.35}
+.stage-detail{font-size:11px;color:var(--muted);line-height:1.4}
+.stage[aria-current=step] .stage-name{color:var(--blue-dark)}
+.stage-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.stage.done .stage-progress{background:#80bdae}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:21px 0;border-bottom:1px solid var(--line)}
+.metric{padding:0 24px;display:flex;flex-direction:column;gap:7px}
+.metric+.metric{border-left:1px solid var(--line)}
+.stat-head{gap:6px;align-items:flex-start;flex-wrap:wrap}
+.metric-title{color:var(--muted);font-size:12px;font-weight:610}
+.metric-value{font-size:29px;font-weight:680;letter-spacing:-1px;line-height:1.2;overflow-wrap:anywhere}
+.unit{font-size:14px;letter-spacing:-.2px;color:var(--muted);font-weight:500}
+.metric-note{font-size:12px;color:var(--muted);line-height:1.45}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.track{height:5px;border-radius:6px;background:#e8eff3;position:relative;margin-top:3px}
+.track-fill{display:block;height:100%;background:var(--blue);border-radius:6px;transform-origin:left}
+.track-tick{position:absolute;top:-3px;height:11px;width:2px;background:#8d692c;left:88.333%}
+.visual-grid{display:grid;grid-template-columns:1.3fr 1fr;background:#fff}
+.zone{padding:22px 24px 18px}
+.zone+.zone{border-left:1px solid var(--line)}
+.zone-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.zone h3{font-size:15px;font-weight:670;letter-spacing:-.2px;line-height:1.4;margin-top:5px}
+.zone .eyebrow{font-size:10px}
+.drawing{position:relative;background-color:#f7fbfd;background-image:radial-gradient(#cedee94d .9px,transparent 1px);background-size:16px 16px;border:1px solid #dce8ef;border-radius:13px}
+canvas{display:block;width:100%;height:100%}
+.drawing canvas{height:280px}
+.legend{flex-wrap:wrap;gap:8px 17px;margin-top:13px;color:var(--muted);font-size:11.5px;font-weight:520}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.swatch{width:11px;height:11px;border-radius:3px;background:var(--swatch);flex-shrink:0}
+.zone-caption{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px}
+.zone-caption strong{font-weight:650;color:var(--ink)}
+.narrative{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:#f8fbfd;padding:20px 25px;border-block:1px solid var(--line)}
+.narrative h3{font-size:16px;line-height:1.4;font-weight:670;letter-spacing:-.3px;margin:7px 0 4px}
+.narrative p{font-size:13px;color:var(--muted);line-height:1.6}
+.impact{padding-left:22px;border-left:1px solid var(--line)}
+.impact h3{font-size:14px;color:var(--green)}
+.impact.benchmark h3{color:var(--amber)}
+.controls{padding:17px 24px;gap:22px;flex-wrap:wrap}
+.play-group{gap:7px}
+.controls .btn{padding:9px 12px;min-height:40px;gap:6px;font-size:12px}
+.controls .icon-btn{width:40px;padding:8px}
+#play{min-width:92px}
+#speed{min-width:58px}
+.timeline{flex:1;min-width:175px}
+input[type=range]{width:100%;margin:0;display:block;accent-color:var(--blue);height:28px;cursor:pointer;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--blue) 0 var(--fill,0%),#e0eaf0 var(--fill,0%) 100%);border-radius:10px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:white;border:5px solid var(--blue);margin-top:-6px;box-shadow:0 1px 4px #173c5820}
+input[type=range]{-webkit-appearance:none;appearance:none}
+input[type=range]::-moz-range-track{height:5px;background:#e0eaf0;border-radius:10px}
+input[type=range]::-moz-range-progress{height:5px;background:var(--blue);border-radius:10px}
+input[type=range]::-moz-range-thumb{width:8px;height:8px;background:white;border:5px solid var(--blue);border-radius:50%}
+.time{font-size:12px;color:var(--muted);text-align:right;line-height:1.5;min-width:126px}
+.time strong{display:block;color:var(--ink);font-weight:650;font-size:14px}
+.chart-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:20px}
+.chart-card,.outcomes{padding:24px}
+.chart-card h2,.outcomes h2{font-size:18px}
+.chart-shell{position:relative;height:233px;margin-top:15px}
+.chart-shell canvas{cursor:crosshair;touch-action:pan-y}
+.tooltip{position:absolute;z-index:3;background:#102b41;color:#fff;border:1px solid #24465e;border-radius:9px;padding:10px 13px;pointer-events:none;font-size:12px;line-height:1.65;box-shadow:0 7px 20px #1022351a;max-width:calc(100% - 12px);font-variant-numeric:tabular-nums}
+.tooltip strong{display:block;color:#bde8ff;font-size:11px;margin-bottom:3px}
+[hidden]{display:none!important}
+.chart-legend{margin-top:12px}
+.line-key{width:20px;border-top:3px solid var(--blue);border-radius:2px}
+.line-key.green{border-color:var(--green)}
+.line-key.amber{border-color:#a8712b;border-top-style:dashed}
+.hint{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.55}
+.outcome-list{margin-top:19px;display:grid;gap:0}
+.outcome-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.outcome-row:first-child{border-top:0;padding-top:0}
+.outcome-row dt{font-size:13px;font-weight:600}
+.outcome-row small{display:block;color:var(--muted);font-size:11.5px;font-weight:400;margin-top:3px}
+.outcome-row dd{font-size:16px;font-weight:670;text-align:right;letter-spacing:-.25px}
+.text-btn{display:inline-flex;align-items:center;gap:7px;color:var(--blue-dark);font-weight:630;font-size:13px;padding:6px 0;text-decoration:none}
+.text-btn:hover{text-decoration:underline}
+.roi{padding:26px 27px;margin-top:16px}
+.roi-top{display:grid;grid-template-columns:1fr 1.4fr;gap:55px;align-items:center}
+.volume-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.volume-head label{font-size:13px;font-weight:600}
+.volume-head output{font-size:21px;color:var(--blue-dark);font-weight:680;letter-spacing:-.5px}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.roi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.roi-stat{border:1px solid var(--line);border-radius:13px;padding:19px;background:#fbfcfd}
+.roi-stat.featured{background:#edf8f4;border-color:#cbe7dd}
+.roi-stat h3{font-size:13px;color:var(--muted);font-weight:600}
+.roi-value{font-size:clamp(24px,2.7vw,34px);letter-spacing:-1.1px;font-weight:680;line-height:1.3;margin:7px 0}
+.roi-stat p{color:var(--muted);font-size:12px;line-height:1.55}
+.roi-stat strong{color:var(--ink);font-weight:650}
+.roi-assumptions{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.roi-assumptions p{font-size:12px;color:var(--muted);line-height:1.65}
+.roi-assumptions strong{color:var(--ink)}
+.roi-note{font-size:12px;color:var(--muted);margin-top:15px}
+details{background:white;border:1px solid var(--line);border-radius:14px;margin-top:18px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;font-weight:650;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .plus{font-size:22px;line-height:1;color:var(--blue);font-weight:400;transition:transform .2s}
+details[open] summary .plus{transform:rotate(45deg)}
+.detail-content{padding:0 24px 24px}
+.detail-content p{color:var(--muted);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;text-align:left;table-layout:fixed;margin:18px 0}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;line-height:1.55}
+th{font-size:11px;letter-spacing:.02em;background:#f2f6f9;color:#445c70;font-weight:650}
+th:first-child{border-radius:8px 0 0 8px}
+th:last-child{border-radius:0 8px 8px 0}
+td:first-child{font-weight:610}
+td:nth-child(2){color:var(--green);font-weight:600}
+td:nth-child(3),td:nth-child(4){color:var(--muted)}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.arch-grid article{padding:17px;border-radius:11px;background:#f6f9fb;border:1px solid var(--line)}
+.arch-grid h3{font-size:14px;margin-bottom:6px}
+.contact{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding:29px;margin:24px 0 0;background:white;border:1px solid #cfe2e9;border-radius:var(--radius)}
+.contact h2{font-size:22px;letter-spacing:-.6px;line-height:1.35;margin:7px 0}
+.contact p{color:var(--muted);font-size:13px}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.contact-actions .actions{width:100%}
+.email{font-size:13px;font-weight:610;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:23px 0 35px;color:var(--muted);font-size:11.5px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.motion-note{display:none}
+@media(max-width:1100px){
+  .wrap{width:calc(100% - 48px)}
+  .hero{gap:24px}
+  .stage{padding:15px 11px;gap:7px}
+  .stage-name{font-size:12px}
+  .metric{padding:0 17px}
+  .metric-value{font-size:25px}
+  .zone{padding:19px 17px}
+  .drawing canvas{height:260px}
+  .work-head{padding:20px}
+  .selector-wrap{gap:12px}
+  .controls{gap:14px}
+  .chart-layout{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px 25px;border:0;padding:0}
+  .meta-item{gap:7px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+  .metric{padding:18px 20px}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .visual-grid{grid-template-columns:1fr}
+  .zone+.zone{border-left:0;border-top:1px solid var(--line)}
+  .drawing canvas{height:275px}
+  .stage{flex-direction:column;align-items:flex-start;gap:8px}
+  .chart-layout{grid-template-columns:1fr}
+  .roi-top{grid-template-columns:1fr;gap:24px}
+  .roi-stat{padding:15px}
+  .contact{grid-template-columns:1fr;gap:20px}
+  .topbar-inner{flex-wrap:wrap}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 30px)}
+  .topbar-inner{gap:14px;padding:15px 0}
+  .topbar .actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .doc{font-size:12px;padding:10px 8px;gap:6px}
+  .doc svg{width:15px;height:15px}
+  .brand-name{font-size:18px}
+  .hero{padding:28px 0 20px;gap:17px}
+  h1{font-size:37px}
+  .hero p{font-size:14px}
+  .hero-meta{display:grid;gap:7px}
+  .meta-item{justify-content:space-between}
+  .notice{padding:15px;gap:10px;margin-bottom:18px}
+  .notice-icon{width:23px;height:23px}
+  .notice-icon svg{width:15px;height:15px}
+  .notice-title{font-size:13px}
+  .notice p{font-size:12.5px}
+  .work-head{padding:18px 15px;gap:17px}
+  .work-head h2{font-size:19px}
+  .selector-wrap{display:grid;width:100%;grid-template-columns:1fr;gap:13px}
+  .segment button{font-size:12px;padding:9px 7px;white-space:normal}
+  .stage-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stage{padding:13px 2px 15px;align-items:center;gap:7px;text-align:center}
+  .stage-detail{display:none}
+  .stage-name{font-size:10.5px;font-weight:650;overflow-wrap:anywhere}
+  .stage-number{width:25px;height:25px}
+  .metric{padding:15px 13px;gap:6px}
+  .stat-head{gap:5px}
+  .metric-title{font-size:11px}
+  .metric-value{font-size:22px;letter-spacing:-.6px}
+  .unit{font-size:11px}
+  .metric-note{font-size:11px}
+  .badge{font-size:10.5px;padding:4px 7px}
+  .zone{padding:18px 14px}
+  .zone h3{font-size:14px}
+  .drawing canvas{height:248px}
+  .legend{gap:7px 12px;font-size:11px}
+  .zone-caption{font-size:12px}
+  .narrative{grid-template-columns:1fr;padding:18px 16px;gap:14px}
+  .impact{padding:13px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .narrative h3{font-size:15px}
+  .narrative p{font-size:12.5px}
+  .controls{padding:15px;display:grid;grid-template-columns:1fr auto;gap:12px 7px}
+  .play-group{grid-column:1/-1;justify-content:space-between;gap:5px}
+  .controls .btn{padding:9px 10px;min-height:40px}
+  .controls .icon-btn{width:36px}
+  #play{min-width:78px}
+  #speed{min-width:48px}
+  .timeline{min-width:0}
+  .time{min-width:108px;font-size:10.5px}
+  .time strong{font-size:12px}
+  .chart-layout{gap:14px;margin-top:15px}
+  .chart-card,.outcomes,.roi{padding:18px 16px}
+  .chart-shell{height:215px}
+  .chart-card h2,.outcomes h2,.roi h2{font-size:18px}
+  .section-head{margin:27px 0 12px}
+  .section-head h2{font-size:20px}
+  .section-head .heading-row{align-items:flex-start;flex-wrap:wrap;gap:9px}
+  .roi-grid,.roi-assumptions,.arch-grid{grid-template-columns:1fr;gap:11px}
+  .roi-grid{margin-top:20px}
+  .roi-value{font-size:28px}
+  .volume-head output{font-size:19px}
+  .volume-head label{font-size:12px}
+  .roi-stat{padding:17px}
+  summary{padding:17px 15px;font-size:13px}
+  .detail-content{padding:0 15px 18px}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  tr{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:12px}
+  td{padding:9px 0;border-bottom:1px solid #edf2f5;font-size:12px}
+  td:first-child{font-size:13px;padding-top:0}
+  td:last-child{border-bottom:0;padding-bottom:0}
+  td:not(:first-child)::before{content:attr(data-label);display:block;font-size:10px;font-weight:650;color:var(--muted);letter-spacing:.03em;margin-bottom:3px}
+  .contact{padding:21px 17px}
+  .contact h2{font-size:20px}
+  .contact-actions .actions{display:grid;grid-template-columns:1fr;width:100%}
+  .contact-actions .btn,.contact-actions .doc{width:100%}
+  .contact-actions .row{flex-wrap:wrap;gap:9px}
+  footer{display:grid;gap:7px}
+}
+@media(max-width:365px){
+  .wrap{width:calc(100% - 22px)}
+  .topbar .doc{font-size:11px}
+  .pdf{font-size:9px}
+  .stage-name{font-size:10px}
+  .metric-value{font-size:20px}
+  .controls .btn{padding:8px}
+  .controls .icon-btn{width:32px}
+  .play-group{gap:3px}
+  #play{min-width:70px}
+  .metric{padding:13px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .motion-note{display:block}
+}
+@media print{
+  body{background:white}
+  .wrap{width:100%}
+  .topbar,.controls,.selector-wrap,.contact-actions,.text-btn,.stage-nav{display:none}
+  .card,.notice,.contact,article{break-inside:avoid;box-shadow:none}
+  .hero{padding:15px 0}
+  .chart-layout{grid-template-columns:1fr}
+  details:not([open]) .detail-content{display:block}
+}
 </style>
 </head>
 <body>
-
-<div class="app-shell">
-  <!-- 1. TOP COMMAND BAR -->
-  <header class="command-bar">
-    <div class="brand-identity">
-      <div class="brand-title-row">
-        <div class="brand-logo">
-          <span class="brand-dot"></span>
-          <span>SeparaTie™ Hydro-Triggered Coextrusion Tie Layer</span>
-        </div>
-        <span class="pill-tag pill-cyan">APR PET-P-02 / PET-CG-01 &amp; DAF Wash-Plant Workbench</span>
-        <span class="pill-tag pill-violet">U.S. Patent-Pending (Priority Date: Nov 4, 2026) • ~$3.18/kg</span>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <path d="M3 9 16 3l13 6-13 6Z" fill="#087bb8"/>
+          <path d="m3 14 13 6 13-6" fill="none" stroke="#68afd1" stroke-width="2.7" stroke-linejoin="round"/>
+          <path d="m3 20 13 6 13-6" fill="none" stroke="#087d62" stroke-width="3.3" stroke-linejoin="round"/>
+        </svg>
       </div>
-      <div class="brand-subtitle">
-        Two-Part Split-Masterbatch Architecture (Sub-Tie A + Sub-Tie B) • 100% FDA 21 CFR / EU 10/2011 Commercial Polyolefins • Inventor: David Mahler
+      <div>
+        <div class="brand-name">SeparaTie™</div>
+        <div class="brand-sub">PATENT #1 &nbsp; / &nbsp; R&amp;D WORKBENCH</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="doc" href="docs/1_SeparaTie_Executive_Technology_Brief_NonConfidential.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>
+        Executive brief <span class="pdf">PDF</span>
+      </a>
+      <a class="doc primary" href="docs/2_Mutual_NDA_and_Technical_Evaluation_Agreement.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        Mutual NDA <span class="pdf">PDF</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <div class="eyebrow">Pre-NDA technology preview &nbsp; / &nbsp; Polymer engineering</div>
+      <h1 id="page-title">SeparaTie<sup>™</sup></h1>
+      <p>A hydro-triggered coextrusion tie layer designed to hold during service and release during a hot caustic wash. Explore the projected separation of multilayer packaging into recoverable material streams.</p>
+    </div>
+    <dl class="hero-meta">
+      <div class="meta-item"><dt>Inventor</dt><dd>David Mahler</dd></div>
+      <div class="meta-item"><dt>Architecture</dt><dd>Sub-Tie A + Sub-Tie B</dd></div>
+      <div class="meta-item"><dt>Evaluation reference</dt><dd>APR PET-P-02 / PET-CG-01</dd></div>
+      <div class="meta-item"><dt>Modeled resin cost</dt><dd>~$3.18/kg</dd></div>
+    </dl>
+  </section>
+
+  <aside class="notice" aria-labelledby="notice-heading">
+    <div class="notice-icon">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
+    </div>
+    <div>
+      <div class="notice-title" id="notice-heading">Pre-NDA epistemic notice <span class="badge">Computational projections</span></div>
+      <p>All performance metrics, benchmark comparisons and commercial returns are modeled predictions or illustrative assumptions. They have not been physically validated at bench, mill or commercial wash-plant scale and are not guaranteed. No APR certification or regulatory approval is implied. We invite <a href="#verification">independent partner verification under Mutual NDA</a>.</p>
+    </div>
+  </aside>
+
+  <section class="card workbench" aria-labelledby="simulation-heading">
+    <div class="work-head">
+      <div>
+        <h2 id="simulation-heading">Wash-plant simulation</h2>
+        <p class="sub">Explore five stages from package service to water recovery.</p>
+      </div>
+      <div class="selector-wrap">
+        <div>
+          <span class="label" id="structure-label">Packaging structure</span>
+          <div class="segment" role="group" aria-labelledby="structure-label">
+            <button id="tray" type="button" aria-pressed="true">APET / PE tray</button>
+            <button id="film" type="button" aria-pressed="false">PE / EVOH film</button>
+          </div>
+        </div>
+        <div>
+          <span class="label" id="benchmark-label">Tie-layer comparison</span>
+          <div class="segment" role="group" aria-labelledby="benchmark-label">
+            <button id="separatie" type="button" aria-pressed="true">SeparaTie™</button>
+            <button id="conventional" type="button" aria-pressed="false">Conventional</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="toolbar-actions">
-      <a class="doc-pill" href="docs/1_SeparaTie_Executive_Technology_Brief_NonConfidential.pdf" target="_blank" rel="noopener">📄 Executive Brief (PDF)</a>
-      <a class="doc-pill" href="docs/2_Mutual_NDA_and_Technical_Evaluation_Agreement.pdf" target="_blank" rel="noopener">✒️ 2-Page Mutual NDA (PDF)</a>
-      <!-- Structure Selector -->
-      <div class="seg-control" role="group" aria-label="Coextrusion Structure Selector">
-        <span class="seg-caption">Structure:</span>
-        <button type="button" class="seg-btn active" id="mode-tray-btn" onclick="setStructureMode('tray')">
-          APET / SeparaTie™ / PE Tray
-        </button>
-        <button type="button" class="seg-btn" id="mode-film-btn" onclick="setStructureMode('film')">
-          PE / SeparaTie™ / EVOH / SeparaTie™ / PE Film
-        </button>
-      </div>
-
-      <!-- Benchmark Selector -->
-      <div class="seg-control" role="group" aria-label="Benchmark Comparison Mode">
-        <span class="seg-caption">Benchmark:</span>
-        <button type="button" class="seg-btn active" id="bench-sep-btn" onclick="setBenchmarkMode('separatie')">
-          ✓ SeparaTie™ (&lt;4 min, Δb* +0.28)
-        </button>
-        <button type="button" class="seg-btn bench-conv" id="bench-conv-btn" onclick="setBenchmarkMode('conventional')">
-          ✕ Conventional MAH-g-LLDPE (0% Peel)
-        </button>
-      </div>
-
-      <!-- APR Validation Matrix & 500g SOP Modal CTA -->
-      <button type="button" class="cta-dossier-btn" onclick="openAprModal()">
-        📋 APR Validation Matrix &amp; 500g SOP
+    <nav class="stage-nav" aria-label="Select simulation stage">
+      <button class="stage" type="button" data-stage="0" aria-current="step" aria-label="Stage 1: Cold-chain service, 25 degrees Celsius">
+        <span class="stage-number">1</span>
+        <span class="stage-text"><span class="stage-name">Service</span><span class="stage-detail">25.0°C · Cold chain</span></span>
+        <span class="stage-progress"></span>
       </button>
-    </div>
-  </header>
+      <button class="stage" type="button" data-stage="1" aria-label="Stage 2: Hot-fill and storage, 60.8 degrees Celsius">
+        <span class="stage-number">2</span>
+        <span class="stage-text"><span class="stage-name">Hot-fill</span><span class="stage-detail">60.8°C · Vicat limit</span></span>
+        <span class="stage-progress"></span>
+      </button>
+      <button class="stage" type="button" data-stage="2" aria-label="Stage 3: Hot caustic wash, 85 degrees Celsius">
+        <span class="stage-number">3</span>
+        <span class="stage-text"><span class="stage-name">Wash</span><span class="stage-detail">85°C · Caustic bath</span></span>
+        <span class="stage-progress"></span>
+      </button>
+      <button class="stage" type="button" data-stage="3" aria-label="Stage 4: Sink–float separation">
+        <span class="stage-number">4</span>
+        <span class="stage-text"><span class="stage-name">Separate</span><span class="stage-detail">Sink–float recovery</span></span>
+        <span class="stage-progress"></span>
+      </button>
+      <button class="stage" type="button" data-stage="4" aria-label="Stage 5: Alum dissolved air flotation clarification">
+        <span class="stage-number">5</span>
+        <span class="stage-text"><span class="stage-name">Clarify</span><span class="stage-detail">Alum DAF loop</span></span>
+        <span class="stage-progress"></span>
+      </button>
+    </nav>
 
-  <!-- 2. 5-STAGE INTERACTIVE STEPPER -->
-  <nav class="stepper-bar" aria-label="Simulation Process Stages">
-    <div class="step-card active" id="tab-0" onclick="jumpToStep(0)">
-      <div class="step-num">1</div>
-      <div class="step-text">
-        <div class="step-title">Cold-Chain Service (25.0°C)</div>
-        <div class="step-sub">🔒 &gt;8.0 N/15 mm Locked Adhesion</div>
-      </div>
-      <div class="step-fill" id="fill-0"></div>
+    <div class="metrics" role="group" aria-label="Modeled process telemetry and projected endpoints">
+      <article class="metric">
+        <div class="stat-head"><span class="metric-title">Temperature</span><span class="badge" id="gate">Gate closed</span></div>
+        <div class="metric-value"><span id="temperature">25.0</span><span class="unit"> °C</span></div>
+        <div class="track" aria-hidden="true"><span class="track-fill" id="tempbar"></span><span class="track-tick"></span></div>
+        <div class="metric-note" id="tempnote">78°C activation threshold</div>
+      </article>
+      <article class="metric">
+        <div class="stat-head"><span class="metric-title">Peel strength</span><span class="badge" id="cleaved">0% released</span></div>
+        <div class="metric-value"><span id="peel">8.4</span><span class="unit"> N/15 mm</span></div>
+        <div class="track" aria-hidden="true"><span class="track-fill" id="peelbar"></span></div>
+        <div class="metric-note" id="peelnote">ASTM D1876 · Modeled</div>
+      </article>
+      <article class="metric">
+        <div class="stat-head"><span class="metric-title" id="purity-label">rPET residue</span><span class="badge green">Endpoint</span></div>
+        <div class="metric-value good" id="purity">&lt;12 <span class="unit">ppm</span></div>
+        <div class="metric-note" id="purity-note">210°C SSP · Δb* +0.28<br>Reference limit: &lt;50 ppm</div>
+      </article>
+      <article class="metric">
+        <div class="stat-head"><span class="metric-title">DAF effluent solids</span><span class="badge green">Endpoint</span></div>
+        <div class="metric-value good" id="effluent">&lt;0.50 <span class="unit">mg/L</span></div>
+        <div class="metric-note" id="effluent-note">0% dissolved polymer<br>Non-foaming projection</div>
+      </article>
     </div>
 
-    <div class="step-card" id="tab-1" onclick="jumpToStep(1)">
-      <div class="step-num">2</div>
-      <div class="step-text">
-        <div class="step-title">Hot-Fill &amp; Storage Limit (60.8°C)</div>
-        <div class="step-sub">🛡️ Vicat Safe • Gate Solid (&lt;78°C)</div>
-      </div>
-      <div class="step-fill" id="fill-1"></div>
-    </div>
-
-    <div class="step-card" id="tab-2" onclick="jumpToStep(2)">
-      <div class="step-num">3</div>
-      <div class="step-text">
-        <div class="step-title">Caustic Wash Delamination (85°C)</div>
-        <div class="step-sub">🔥 78°C Switch • &lt;4 min Cleavage</div>
-      </div>
-      <div class="step-fill" id="fill-2"></div>
-    </div>
-
-    <div class="step-card" id="tab-3" onclick="jumpToStep(3)">
-      <div class="step-num">4</div>
-      <div class="step-text">
-        <div class="step-title">Sink–Float Density Separation</div>
-        <div class="step-sub">⚖️ &lt;12 ppm rPET • SSP Δb* +0.28</div>
-      </div>
-      <div class="step-fill" id="fill-3"></div>
-    </div>
-
-    <div class="step-card" id="tab-4" onclick="jumpToStep(4)">
-      <div class="step-num">5</div>
-      <div class="step-text">
-        <div class="step-title">Alum DAF Wastewater Recovery</div>
-        <div class="step-sub">💧 &lt;0.50 mg/L Effluent • Non-Foaming</div>
-      </div>
-      <div class="step-fill" id="fill-4"></div>
-    </div>
-  </nav>
-
-  <!-- 3. KPI TELEMETRY RIBBON (4 SPACIOUS CARDS, ZERO OVERLAP) -->
-  <section class="telemetry-ribbon" aria-label="Real-Time Process Telemetry">
-    <!-- Card 1: Wash Bath Temperature & Thermal Regime -->
-    <div class="kpi-card">
-      <div class="kpi-header">
-        <span class="kpi-title">1. Wash Bath Thermal Regime</span>
-        <span class="kpi-badge locked" id="temp-badge">🔒 Gate Solid (&lt;78°C)</span>
-      </div>
-      <div class="kpi-main-row">
-        <div class="kpi-value" id="temp-readout">25.0°C</div>
-        <div class="kpi-secondary">1.0% NaOH / 0.3% Triton X-100</div>
-      </div>
-      <div class="thermal-track-wrap">
-        <div class="bar-track">
-          <div class="bar-fill" id="thermo-mercury"></div>
+    <div class="visual-grid">
+      <figure class="zone">
+        <div class="zone-header">
+          <div><div class="eyebrow">01 / Interfacial mechanics</div><h3 id="cross-title">APET / SeparaTie™ / PE tray</h3></div>
+          <span class="badge neutral" id="cross-badge">Bonded</span>
         </div>
-        <div class="thermal-markers">
-          <span class="t-mark active-mark" id="mark-25">25°C Serv.</span>
-          <span class="t-mark" id="mark-60">60.8°C Vicat</span>
-          <span class="t-mark" id="mark-78">78°C Switch</span>
-          <span class="t-mark" id="mark-85">85°C Wash</span>
+        <div class="drawing">
+          <canvas id="cross" role="img" aria-label="Animated cross-section of an APET tray and PE sealant connected by the tie layer."></canvas>
         </div>
+        <div class="legend" aria-label="Cross-section legend">
+          <span><i class="swatch" style="--swatch:#188b71"></i>PE skin</span>
+          <span><i class="swatch" id="tie-swatch" style="--swatch:#dba04b"></i><span id="tie-legend">Sub-Tie A + B</span></span>
+          <span><i class="swatch" id="core-swatch" style="--swatch:#367db2"></i><span id="core-legend">APET base</span></span>
+          <span><i class="swatch" style="--swatch:#52b6e5"></i>Caustic ingress</span>
+        </div>
+        <figcaption class="zone-caption"><strong>Wash conditions:</strong> 1.0% NaOH / 0.3% Triton X-100 at 85°C. Schematic geometry, not to scale.</figcaption>
+      </figure>
+      <figure class="zone">
+        <div class="zone-header">
+          <div><div class="eyebrow">02 / Plant-scale recovery</div><h3>Sink–float tank &amp; alum DAF</h3></div>
+          <span class="badge neutral" id="plant-badge">Standby</span>
+        </div>
+        <div class="drawing">
+          <canvas id="plant" role="img" aria-label="Sink–float vessel and dissolved air flotation clarifier with animated material and water streams."></canvas>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="--swatch:#188b71"></i>PE · 0.92 g/cm³</span>
+          <span><i class="swatch" id="sink-swatch" style="--swatch:#367db2"></i><span id="sink-label">APET · 1.34 g/cm³</span></span>
+          <span><i class="swatch" style="--swatch:#b0dcec;border:1px solid #78b8d4;border-radius:50%"></i>DAF air</span>
+        </div>
+        <figcaption class="zone-caption" id="plant-caption">Projected pathway: PE and attached tie float; dense APET flakes settle. DAF clarifies the wash-water stream.</figcaption>
+      </figure>
+    </div>
+
+    <div class="narrative" aria-live="polite" aria-atomic="true">
+      <div>
+        <span class="eyebrow" id="stage-label">Stage 01 / 05</span>
+        <h3 id="story-title">Adhesion during cold-chain service</h3>
+        <p id="story">The model predicts 8.4 N/15 mm adhesion below the 78°C activation threshold.</p>
+      </div>
+      <div class="impact" id="impact">
+        <span class="eyebrow">Engineering implication</span>
+        <h3 id="impact-title">Designed for package integrity</h3>
+        <p id="impact-text">The two-part architecture is intended to maintain adhesion until the wash stage.</p>
       </div>
     </div>
 
-    <!-- Card 2: Interfacial Peel Strength & Delamination Kinetics -->
-    <div class="kpi-card">
-      <div class="kpi-header">
-        <span class="kpi-title">2. Interfacial Peel Strength</span>
-        <span class="kpi-badge locked" id="mode-target-pill">APET / Tie Interface</span>
+    <div class="controls">
+      <div class="play-group" role="group" aria-label="Simulation playback controls">
+        <button class="btn icon-btn" id="prev" type="button" aria-label="Previous stage" title="Previous stage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7Z"/></svg>
+        </button>
+        <button class="btn primary" id="play" type="button" aria-label="Pause simulation">
+          <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>
+          <span id="play-label">Pause</span>
+        </button>
+        <button class="btn icon-btn" id="next" type="button" aria-label="Next stage" title="Next stage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg>
+        </button>
+        <button class="btn" id="reset" type="button" aria-label="Reset simulation to the beginning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          Reset
+        </button>
+        <button class="btn" id="speed" type="button" aria-label="Playback speed: 1 times. Switch to half speed">1×</button>
       </div>
-      <div class="kpi-main-row">
-        <div class="kpi-value" id="grip-readout">8.4 N/15 mm</div>
-        <div class="kpi-secondary" id="cleavage-readout">0% Cleaved</div>
+      <div class="timeline">
+        <label class="sr-only" for="scrubber">Simulation timeline</label>
+        <input type="range" id="scrubber" min="0" max="1000" step="1" value="0" aria-describedby="timeline-description">
       </div>
-      <div class="thermal-track-wrap">
-        <div class="bar-track">
-          <div class="bar-fill" id="grip-bar" style="width: 100%;"></div>
-        </div>
-        <div class="stat-sub">ASTM D1876 • Cleaves to 0.0 N/15 mm in &lt;4.0 min at 85°C</div>
-      </div>
+      <div class="time"><span>Model timeline</span><strong id="clock">0.0 / 4.0 min</strong></div>
     </div>
+  </section>
+  <p class="hint" id="timeline-description">Illustrative four-minute model timeline. Playback is accelerated; stage durations and intermediate curves are schematic, not measured residence times.</p>
+  <p class="hint motion-note">Reduced motion is enabled. The simulation starts paused; select a stage or press Play to advance.</p>
 
-    <!-- Card 3: APR PET-P-02 / PET-CG-01 Flake Purity & 210°C SSP -->
-    <div class="kpi-card">
-      <div class="kpi-header">
-        <span class="kpi-title">3. APR PET-P-02 / PET-CG-01</span>
-        <span class="kpi-badge pass" id="apr-status-pill">PASS • Grade A</span>
+  <section class="chart-layout" aria-label="Modeled performance analysis">
+    <article class="card chart-card">
+      <div class="heading-row">
+        <h2>Peel-strength response</h2>
+        <span class="badge">Modeled</span>
       </div>
-      <div class="dual-stat-grid">
-        <div class="stat-cell">
-          <div class="stat-lbl" id="sink-stream-lbl">Sinking rPET Residue</div>
-          <div class="stat-val" id="residue-readout">&lt;12 ppm</div>
-          <div class="stat-sub" id="residue-sub">APR Limit: &lt;50 ppm</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-lbl">210°C SSP Color (Δb*)</div>
-          <div class="stat-val" id="ssp-readout">Δb* = +0.28</div>
-          <div class="stat-sub" id="ssp-sub">Conv. Tie: Δb* &gt; 8.5</div>
-        </div>
+      <p class="sub">Interfacial adhesion across the simulated process cycle.</p>
+      <div class="chart-shell" id="chart-shell">
+        <canvas id="chart" tabindex="0" role="slider" aria-label="Inspect modeled adhesion at a point on the timeline" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-describedby="chart-help"></canvas>
+        <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
       </div>
+      <div class="legend chart-legend">
+        <span><i class="line-key green"></i>SeparaTie™</span>
+        <span><i class="line-key amber"></i>MAH-g-LLDPE</span>
+        <span><i class="line-key"></i>Current position</span>
+      </div>
+      <p class="hint" id="chart-help">Hover, tap or use the arrow keys to inspect the curves. Select a point to move the simulation. Values are interpolated model outputs.</p>
+    </article>
+    <article class="card outcomes">
+      <div class="heading-row"><h2>Projected recovery</h2><span class="badge green" id="outcome-badge">Tray · SeparaTie™</span></div>
+      <p class="sub" id="outcome-sub">End-of-cycle predictions for the selected structure.</p>
+      <dl class="outcome-list">
+        <div class="outcome-row"><dt>Wash delamination<small>85°C caustic wash</small></dt><dd id="out-release" class="good">&lt;4.0 min</dd></div>
+        <div class="outcome-row"><dt id="out-material">Sinking rPET<small>Polyolefin residue</small></dt><dd id="out-purity" class="good">&lt;12 ppm</dd></div>
+        <div class="outcome-row"><dt id="out-color-label">SSP color shift<small>210°C · Δb*</small></dt><dd id="out-color" class="good">+0.28</dd></div>
+        <div class="outcome-row"><dt>DAF effluent<small>Suspended solids</small></dt><dd id="out-daf" class="good">&lt;0.50 mg/L</dd></div>
+      </dl>
+      <button class="text-btn" id="open-matrix" type="button" aria-controls="matrix">Review the evaluation matrix
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </article>
+  </section>
+
+  <section aria-labelledby="roi-heading">
+    <div class="section-head">
+      <div class="heading-row"><h2 id="roi-heading">Commercial ROI calculator</h2><span class="badge">Illustrative economics</span></div>
+      <p>Explore the modeled annual impact of replacing a conventional tie resin.</p>
     </div>
-
-    <!-- Card 4: Alum DAF Clarifier & Split-Masterbatch Economics -->
-    <div class="kpi-card" id="daf-card">
-      <div class="kpi-header">
-        <span class="kpi-title">4. Alum DAF &amp; Compounding</span>
-        <span class="kpi-badge pass" id="econ-pill">~$3.18/kg Resin</span>
-      </div>
-      <div class="dual-stat-grid">
-        <div class="stat-cell">
-          <div class="stat-lbl">DAF Effluent Solids</div>
-          <div class="stat-val" id="daf-title">&lt;0.50 mg/L</div>
-          <div class="stat-sub">0% Dissolved Polymer</div>
+    <div class="card roi">
+      <div class="roi-top">
+        <div>
+          <h2>Converter / brand scenario</h2>
+          <p class="sub">Adjust annual multilayer packaging production. Unit economics remain fixed in this illustrative scenario.</p>
         </div>
-        <div class="stat-cell">
-          <div class="stat-lbl">Split-Masterbatch</div>
-          <div class="stat-val" style="color: #fde68a;">Sub-Tie A+B</div>
-          <div class="stat-sub" id="daf-sub">300 ppm Ca²⁺ Immune</div>
+        <div>
+          <div class="volume-head">
+            <label for="volume">Annual production volume</label>
+            <output id="volume-output" for="volume">10,000 t/yr</output>
+          </div>
+          <input type="range" min="1000" max="50000" step="500" value="10000" id="volume" aria-describedby="roi-disclaimer">
+          <div class="range-labels"><span>1,000 t/yr</span><span>50,000 t/yr</span></div>
         </div>
       </div>
+      <div class="roi-grid" aria-live="polite" aria-atomic="true">
+        <article class="roi-stat">
+          <h3>Added tie-layer cost</h3>
+          <div class="roi-value" id="annual-cost">~$132K</div>
+          <p><strong>~$13.20/t</strong> of packaging, annually scaled to the selected production volume.</p>
+        </article>
+        <article class="roi-stat featured">
+          <h3>Projected annual gross benefit</h3>
+          <div class="roi-value good" id="annual-benefit">~$4.8M</div>
+          <p><strong>~$480/t</strong> in assumed avoided EPR penalties and recovered rPET value.</p>
+        </article>
+        <article class="roi-stat">
+          <h3>Benefit / incremental resin cost</h3>
+          <div class="roi-value good">&gt;35×</div>
+          <p>Projected gross benefit per $1 of added tie resin. Not a net profit or investment-return forecast.</p>
+        </article>
+      </div>
+      <div class="roi-assumptions">
+        <p><strong>Cost basis.</strong> SeparaTie™ at ~$3.18/kg versus conventional MAH-g-PE at ~$2.85/kg, assuming a 4% tie-layer mass fraction. Incremental cost is approximately $0.013/kg of packaging.</p>
+        <p><strong>Benefit basis.</strong> The $480/t scenario assumes potential EU PPWR / US EPR savings and rPET upgrading. Reference assumptions include €450–€800/t in penalties and landfill costs, and +$350/t for clean rPET.</p>
+      </div>
+      <p class="roi-note" id="roi-disclaimer">Modeled estimates only. Actual fees, market prices, regulatory eligibility, recovery yield and tie-layer loading vary. The rPET benefit scenario is illustrative for tray applications and is not a separate valuation of PE/EVOH film.</p>
     </div>
   </section>
 
-  <!-- 4. MAIN SIMULATION STAGE WITH DEDICATED HTML HUD BARS -->
-  <main class="stage-shell">
-    <!-- Top HTML HUD Bar (Moves Zone A & Zone B Titles/Subtitles out of Canvas!) -->
-    <div class="stage-hud-top">
-      <div class="hud-zone-block">
-        <div class="hud-zone-kicker">
-          <span class="hud-zone-tag">ZONE A • MICRO-SCALE INTERFACIAL KINETICS</span>
-          <span class="hud-zone-title" id="hud-zone-a-title">APET / SeparaTie™ / PE Thermoformed Tray Cross-Section</span>
-        </div>
-        <div class="hud-zone-sub" id="hud-zone-a-sub">
-          85°C Caustic Wash (1.0% NaOH / 0.3% Triton X-100): 78.0°C thermal gate opens capillary wicking channels &amp; hydrolyzes polar ester anchors in &lt;4.0 min.
-        </div>
-      </div>
-
-      <div class="hud-zone-block zone-b-block">
-        <div class="hud-zone-kicker">
-          <span class="hud-zone-tag">ZONE B • MACRO PLANT SEPARATION</span>
-          <span class="hud-zone-title" id="hud-zone-b-title">Sink–Float Tank &amp; Alum DAF Clarifier Loop</span>
-        </div>
-        <div class="hud-zone-sub" id="hud-zone-b-sub">
-          Pure PE + covalently anchored Sub-Tie B floats (0.92 g/cm³); clean rPET sinks (1.34 g/cm³, &lt;12 ppm) with &lt;0.50 mg/L DAF effluent solids.
-        </div>
-      </div>
-    </div>
-
-    <!-- High-Precision Scientific Canvas (Zero Long Sentence Overlaps) -->
-    <div class="canvas-viewport">
-      <canvas id="canvas"></canvas>
-    </div>
-
-    <!-- Bottom HTML HUD Bar (Step Engineering Callout + DAF / APR Impact) -->
-    <div class="stage-hud-bottom">
-      <div class="narrative-card">
-        <div class="narrative-badges">
-          <span class="step-pill" id="step-pill">STAGE 1 OF 5</span>
-          <span class="arch-pill" id="arch-pill">Two-Part Split-Masterbatch: Sub-Tie A + Sub-Tie B</span>
-        </div>
-        <div class="story-title" id="story-title">
-          Cold-Chain Service (25.0°C) — Locked Coextrusion Peel Strength &gt;8.0 N/15 mm
-        </div>
-        <div class="story-desc" id="story-desc">
-          Below the 78.0°C thermal activation switch, hydrophobic crystalline domains in SeparaTie™ seal internal capillary channels shut. Coextruded APET/PE trays maintain 8.4 N/15 mm peel adhesion across cold-chain transport and ambient shelf storage.
-        </div>
-      </div>
-
-      <div class="wastewater-box" id="ww-box">
-        <div class="ww-header" id="ww-header">
-          <span>💧 Alum DAF Clarifier &amp; APR rPET Impact</span>
-          <span id="ww-tag">&lt;0.50 mg/L Effluent</span>
-        </div>
-        <div class="ww-body" id="ww-text">
-          SeparaTie™ never dissolves into wash water — Sub-Tie B stays covalently anchored to the floating PE phase (&lt;0.50 mg/L DAF solids, zero COD spike).
-        </div>
-      </div>
-    </div>
-
-    <!-- Playback Scrubber & Material Swatch Legend -->
-    <div class="stage-controls-bar">
-      <div class="legend-bar">
-        <div class="legend-item">
-          <div class="leg-swatch" style="background: #38bdf8; border: 2px solid #e0f2fe;"></div>
-          <span>🔒 78°C Gate (60.8°C Vicat Safe)</span>
-        </div>
-        <div class="legend-item">
-          <div class="leg-swatch" style="background: #0284c7; border: 2px solid #bae6fd;"></div>
-          <span>💧 85°C Caustic Wicking Stream</span>
-        </div>
-        <div class="legend-item">
-          <div class="leg-swatch" style="background: #7e22ce; border: 2px solid #e9d5ff; border-radius: 50%;"></div>
-          <span>🛡️ Sub-Tie A Ca²⁺ Chelator (&le;300 ppm)</span>
-        </div>
-        <div class="legend-item">
-          <div class="leg-swatch" style="background: #facc15; border: 2px solid #fef08a;"></div>
-          <span>⚓ Reversible Ester Anchor (&lt;4 min)</span>
-        </div>
-      </div>
-
-      <div class="playback-group">
-        <button type="button" class="ctrl-btn" onclick="stepPrev()" title="Previous Stage">⏮ Prev</button>
-        <button type="button" class="ctrl-btn primary" id="play-btn" onclick="togglePlay()">⏸ Pause</button>
-        <button type="button" class="ctrl-btn" onclick="stepNext()" title="Next Stage">Next ⏭</button>
-        <button type="button" class="ctrl-btn" id="speed-btn" onclick="toggleSpeed()">1× Speed</button>
-        <div class="slider-wrap">
-          <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Wash timeline scrubber" oninput="onScrub(this.value)">
-        </div>
-        <div class="time-pill" id="time-readout">Wash: 0.0 / 4.0 min</div>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- 5. SEMANTIC NATIVE <dialog> FOR APR VALIDATION MATRIX & 500g BENCHTOP SOP -->
-<dialog id="apr-modal" aria-labelledby="modal-title">
-  <div class="modal-header">
-    <div>
-      <div class="modal-title" id="modal-title">SeparaTie™ APR PET-P-02 / PET-CG-01 Validation Matrix &amp; 500g Benchtop SOP</div>
-      <div class="modal-subtitle">
-        Non-Confidential Technical Dossier • U.S. Patent-Pending (Priority Date: Nov 4, 2026) • Inventor: David Mahler, Inventor &amp; Patent Owner
-      </div>
-    </div>
-    <button type="button" class="modal-close-btn" onclick="closeAprModal()">✕ Close (Esc)</button>
-  </div>
-
-  <div class="modal-body">
-    <div class="table-scroll">
-      <table class="apr-table">
-        <thead>
-          <tr>
-            <th>Performance Parameter / APR Protocol</th>
-            <th>SeparaTie™ Split-Masterbatch (Sub-Tie A + B)</th>
-            <th>Conventional Tie (MAH-g-LLDPE)</th>
-            <th>APR PET-P-02 / PET-CG-01 Target</th>
-          </tr>
-        </thead>
+  <details id="matrix">
+    <summary>APR evaluation matrix &amp; technical assumptions <span class="plus" aria-hidden="true">+</span></summary>
+    <div class="detail-content">
+      <p>Pre-NDA comparison against the stated PET-P-02 / PET-CG-01 evaluation references. The values below are projections and design targets, not test results or independently verified protocol requirements.</p>
+      <table aria-label="Modeled technical comparison and proposed evaluation targets">
+        <thead><tr><th scope="col">Evaluation parameter</th><th scope="col">SeparaTie™ projection</th><th scope="col">Conventional MAH-g-LLDPE</th><th scope="col">Reference target</th></tr></thead>
         <tbody>
           <tr>
-            <td><b>Dry &amp; Hot-Fill Peel Strength (ASTM D1876)</b></td>
-            <td class="pass-cell">8.4 N/15 mm (&gt;8.0 N/15 mm Locked)</td>
-            <td>7.8 N/15 mm (Permanent)</td>
-            <td>&gt;5.0 N/15 mm Package Integrity</td>
+            <td>Dry and hot-fill peel strength<br>ASTM D1876</td>
+            <td data-label="SeparaTie™">8.4 N/15 mm<br>&gt;8.0 N/15 mm locked</td>
+            <td data-label="Conventional">7.8 N/15 mm, permanent</td>
+            <td data-label="Reference target">&gt;5.0 N/15 mm package integrity</td>
           </tr>
           <tr>
-            <td><b>Thermal Stability / Activation Threshold</b></td>
-            <td class="pass-cell">60.8°C Vicat Safe • 78.0°C Sharp Switch</td>
-            <td>No Hydro-Thermal Release Switch</td>
-            <td>Stable ≤60°C; Active at 85°C Wash</td>
+            <td>Thermal stability and activation</td>
+            <td data-label="SeparaTie™">60.8°C Vicat limit; 78.0°C switch</td>
+            <td data-label="Conventional">No hydrothermal release switch</td>
+            <td data-label="Reference target">Stable ≤60°C; active at 85°C</td>
           </tr>
           <tr>
-            <td><b>85°C Caustic Wash Delamination (1.0% NaOH / 0.3% Triton X-100)</b></td>
-            <td class="pass-cell">&lt;4.0 min (100% Clean Interfacial Cleavage)</td>
-            <td class="fail-cell">0% Delamination (Permanent Bond)</td>
-            <td>&lt;15 min Standard Hot Caustic Wash</td>
+            <td>85°C caustic wash<br>1.0% NaOH / 0.3% Triton X-100</td>
+            <td data-label="SeparaTie™">&lt;4.0 min; 100% interfacial cleavage</td>
+            <td data-label="Conventional">0% delamination</td>
+            <td data-label="Reference target">&lt;15 min hot caustic wash</td>
           </tr>
           <tr>
-            <td><b>Polyolefin Residue on Sinking rPET Flake</b></td>
-            <td class="pass-cell">&lt;12 ppm (Tie Remains Anchored to Floating PE)</td>
-            <td class="fail-cell">&gt;45,000 ppm (Attached PE + Tie Clumps)</td>
-            <td>&lt;50 ppm Polyolefin Carryover</td>
+            <td>Polyolefin residue on sinking rPET</td>
+            <td data-label="SeparaTie™">&lt;12 ppm</td>
+            <td data-label="Conventional">&gt;45,000 ppm</td>
+            <td data-label="Reference target">&lt;50 ppm carryover</td>
           </tr>
           <tr>
-            <td><b>210°C Solid-State Polycondensation (SSP) Color (Δb*)</b></td>
-            <td class="pass-cell">Δb* = +0.28 (Water-Clear Food-Grade rPET)</td>
-            <td class="fail-cell">Δb* &gt; 8.5 (Severe Polyolefin Char Yellowing)</td>
-            <td>Δb* &lt; 1.50 Post-SSP Color Shift</td>
+            <td>210°C solid-state polycondensation color</td>
+            <td data-label="SeparaTie™">Δb* = +0.28</td>
+            <td data-label="Conventional">Δb* &gt;8.5</td>
+            <td data-label="Reference target">Δb* &lt;1.50</td>
           </tr>
           <tr>
-            <td><b>Alum DAF Wastewater Effluent &amp; Microplastics</b></td>
-            <td class="pass-cell">&lt;0.50 mg/L Solids • Non-Foaming • 0% Dissolved</td>
-            <td>High Fines / Mechanical Shredding Sludge</td>
-            <td>Zero Emulsified Adhesive BOD/COD Spike</td>
+            <td>Alum DAF wastewater</td>
+            <td data-label="SeparaTie™">&lt;0.50 mg/L solids; non-foaming; 0% dissolved polymer</td>
+            <td data-label="Conventional">High fines / mechanical shredding sludge</td>
+            <td data-label="Reference target">No emulsified adhesive BOD/COD spike</td>
           </tr>
           <tr>
-            <td><b>Resin Economics &amp; Food-Contact Clearances</b></td>
-            <td class="pass-cell">~$3.18/kg • 100% FDA 21 CFR &amp; EU 10/2011</td>
-            <td>~$3.10–$3.60/kg (Triggers High EPR Penalty)</td>
-            <td>Drop-In Coextrusion Economics</td>
+            <td>Resin economics and material selection</td>
+            <td data-label="SeparaTie™">~$3.18/kg; 100% commercial polyolefin selection target</td>
+            <td data-label="Conventional">~$3.10–$3.60/kg reference range</td>
+            <td data-label="Reference target">Drop-in coextrusion economics</td>
           </tr>
         </tbody>
       </table>
+      <div class="arch-grid">
+        <article>
+          <h3>Sub-Tie A · Reversible interface</h3>
+          <p>The proposed architecture combines substrate adhesion with a 78°C permeability switch and divalent-cation chelation. The model assumes operation in hard wash water up to 300 ppm Ca²⁺.</p>
+        </article>
+        <article>
+          <h3>Sub-Tie B · PE anchoring</h3>
+          <p>The separate masterbatch is intended to retain the tie layer on the floating PE phase, limit premature melt cross-linking and avoid dissolved polymer in wash water.</p>
+        </article>
+      </div>
+      <p>Food-contact design basis: commercial polyolefins selected with FDA 21 CFR and EU 10/2011 requirements in mind. Actual material documentation, finished-article compliance, migration performance and recycling outcomes require independent review. The ROI scenario uses its own stated $2.85/kg benchmark assumption.</p>
     </div>
+  </details>
 
-    <div class="split-mb-grid">
-      <div class="mb-card">
-        <div class="mb-card-title">Sub-Tie A: Hydrophilic Ester / Ionic Compatibilizer Masterbatch</div>
-        <div class="mb-card-desc">
-          Provides reversible polar ester bonding to APET or EVOH substrates (&gt;8.0 N/15 mm), a sharp 78°C thermal permeability switch (above the 60.8°C Vicat softening point), and built-in divalent cation (Ca²⁺/Mg²⁺) chelation sites so hard wash water (up to 300 ppm Ca²⁺) never passivates the wicking seam.
-        </div>
-      </div>
-      <div class="mb-card">
-        <div class="mb-card-title">Sub-Tie B: Anhydride-Functionalized Polyolefin Anchor Masterbatch</div>
-        <div class="mb-card-desc">
-          Supplied as a separate pellet masterbatch and dry-blended with Sub-Tie A at the coextruder feed throat. Prevents premature ester/anhydride melt cross-linking during compounding while permanently anchoring the tie layer to the floating PE layer (0.92 g/cm³) so 0% polymer dissolves into plant water.
-        </div>
-      </div>
+  <section class="contact" id="verification" aria-labelledby="verification-title">
+    <div>
+      <div class="eyebrow">Independent verification</div>
+      <h2 id="verification-title">Evaluate SeparaTie™ on your line.</h2>
+      <p>Request the 500 g benchtop compounding and wash SOP under Mutual NDA. Sign the two-page agreement or send your standard corporate CDA to David Mahler to begin a technical evaluation.</p>
     </div>
-
-    <div class="roi-card" id="roi-card">
-      <div class="roi-title">Converter / Brand ROI Estimator</div>
-      <div class="roi-sub">Illustrative estimate. Slide your annual multilayer packaging volume.</div>
-      <div class="roi-slider-row">
-        <label for="roi-volume">Annual Multilayer Production Volume</label>
-        <input type="range" id="roi-volume" min="1000" max="50000" step="500" value="10000" oninput="updateRoi()">
-        <span class="roi-vol" id="roi-vol-label">10,000 t/yr</span>
+    <div class="contact-actions">
+      <div class="actions">
+        <a class="doc" href="docs/1_SeparaTie_Executive_Technology_Brief_NonConfidential.pdf" target="_blank" rel="noopener">Executive brief <span class="pdf">PDF</span></a>
+        <a class="doc" href="docs/2_Mutual_NDA_and_Technical_Evaluation_Agreement.pdf" target="_blank" rel="noopener">2-page Mutual NDA <span class="pdf">PDF</span></a>
       </div>
-      <div class="roi-grid">
-        <div class="roi-stat"><div class="k">Added Tie-Layer Cost</div><div class="v" id="roi-cost-t">~$13.20 / t</div><div class="d">SeparaTie™ ~$3.18/kg vs conventional MAH-g-PE ~$2.85/kg at a 4% tie-layer mass fraction ($0.013/kg of packaging). <b id="roi-cost-yr"></b> / yr.</div></div>
-        <div class="roi-stat"><div class="k">Avoided EU PPWR / US EPR Penalty + rPET Upgrade</div><div class="v" id="roi-save-t">~$480 / t</div><div class="d">Non-recyclable multilayer (€450–€800/t EPR penalty + landfill) becomes APR-compliant sinking rPET flake (+$350/t clean rPET value). <b id="roi-save-yr"></b> / yr.</div></div>
-        <div class="roi-stat"><div class="k">Return on Tie-Resin Cost</div><div class="v" id="roi-x">&gt;35×</div><div class="d">Benefit per $1 of incremental tie resin.</div></div>
-      </div>
-      <div class="roi-note">Estimates only; actual EPR fees, rPET prices and tie-layer loading vary by market and structure.</div>
-    </div>
-
-    <div class="nda-cta-banner">
-      <div class="nda-cta-text">
-        <div class="nda-cta-heading">Request the 500g Benchtop Compounding SOP under Mutual NDA</div>
-        <div class="doc-row">
-          <a class="doc-pill" href="docs/1_SeparaTie_Executive_Technology_Brief_NonConfidential.pdf" target="_blank" rel="noopener">📄 Executive Brief (PDF)</a>
-          <a class="doc-pill" href="docs/2_Mutual_NDA_and_Technical_Evaluation_Agreement.pdf" target="_blank" rel="noopener">✒️ 2-Page Mutual NDA (PDF)</a>
-        </div>
-        <div class="nda-cta-sub"><b>Fast-Track Option:</b> Sign the 2-page Mutual NDA (or send your standard corporate CDA to david@surplusdocket.com) to receive the turnkey 500g Benchtop Compounding Recipe &amp; Wash SOP.</div>
-        <div class="nda-cta-sub">
-          Evaluate SeparaTie™ directly on your twin-screw extruder and Lab-Cast / Blown coextrusion line using off-the-shelf FDA 21 CFR / EU 10/2011 cleared commercial polyolefins. Contact <b>David Mahler, Inventor &amp; Patent Owner</b> at <b>david@surplusdocket.com</b>.
-        </div>
-      </div>
-      <div class="nda-btn-group">
-        <a class="mailto-link-btn" href="mailto:david@surplusdocket.com?subject=SeparaTie%20500g%20Benchtop%20Compounding%20SOP%20%26%20Mutual%20NDA%20Request&amp;body=Hello%20David%2C%0A%0AWe%20reviewed%20the%20interactive%20SeparaTie%20wash-plant%20simulation%20and%20would%20like%20to%20request%20the%20Mutual%20NDA%20and%20500g%20Benchtop%20Compounding%20SOP%20(Sub-Tie%20A%20%2B%20Sub-Tie%20B%20split-masterbatch%20architecture).%0A%0ACompany%3A%20%0ARole%3A%20%0ATarget%20Application%20(APET%2FPE%20Tray%20or%20PE%2FEVOH%20Film)%3A%20">
-          ✉️ Request 500g SOP via Email (david@surplusdocket.com)
+      <div class="actions">
+        <a class="btn green" href="mailto:david@surplusdocket.com?subject=SeparaTie%20500g%20Benchtop%20SOP%20and%20Mutual%20NDA%20Request&amp;body=Hello%20David%2C%0A%0AWe%20would%20like%20to%20independently%20evaluate%20SeparaTie%20and%20request%20the%20Mutual%20NDA%20and%20500g%20benchtop%20SOP.%0A%0ACompany%3A%20%0ARole%3A%20%0ATarget%20application%3A%20">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Request 500 g SOP
         </a>
-        <button type="button" class="copy-email-btn" id="copy-email-btn" onclick="copyContactEmail()">
-          📋 Copy david@surplusdocket.com
+        <button class="btn" id="copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          <span id="copy-label" aria-live="polite">Copy email</span>
         </button>
       </div>
+      <a class="email" id="email" href="mailto:david@surplusdocket.com">david@surplusdocket.com</a>
     </div>
-  </div>
-</dialog>
-
+  </section>
+  <footer>
+    <span>SeparaTie™ &nbsp;·&nbsp; Patent #1 &nbsp;·&nbsp; David Mahler, inventor</span>
+    <span>Non-confidential preview &nbsp;·&nbsp; Modeling only &nbsp;·&nbsp; Independent validation pending</span>
+  </footer>
+</main>
 <script>
-function updateRoi(){
-  const v=+document.getElementById('roi-volume').value, f=n=>'$'+(n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':Math.round(n/1e3)+'K');
-  document.getElementById('roi-vol-label').textContent=v.toLocaleString('en-US')+' t/yr';
-  document.getElementById('roi-cost-yr').textContent='~'+f(v*13.2);
-  document.getElementById('roi-save-yr').textContent='~'+f(v*480);
-}
-document.addEventListener('DOMContentLoaded',updateRoi);
-</script>
-<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const stages = Array.from(document.querySelectorAll(".stage"));
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const limits = [0,.20,.40,.68,.86,1];
+  const jumps = [.05,.26,.50,.75,.92];
+  const stageNames = ["Cold-chain service","Hot-fill and storage","Caustic wash","Sink–float separation","DAF clarification"];
+  const state = {p:0,playing:!motion.matches,speed:1,film:false,conv:false,hover:null};
+  const colors = {ink:"#102235",muted:"#52687b",blue:"#087bb8",green:"#087d62",amber:"#a36b25",line:"#ccdde8",core:"#367db2",film:"#696bb0"};
+  const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+  const ease = (a,b,v) => {const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+  const stepIndex = p => p<.2?0:p<.4?1:p<.68?2:p<.86?3:4;
+  const temperature = p => 25+35.8*ease(.16,.24,p)+24.2*ease(.36,.44,p);
+  const release = p => ease(.48,.72,p);
+  const peel = p => 8.4*(1-release(p));
+  const text = (id,value) => {const el=$(id);if(el.textContent!==String(value))el.textContent=value};
+  const setHTML = (id,value) => {const el=$(id);if(el.dataset.value!==value){el.innerHTML=value;el.dataset.value=value}};
+  const number = new Intl.NumberFormat("en-US");
+  let lastStory = "", lastConfig = "", frame = 0, previous = 0;
+  let chartBounds = null;
 
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-const aprModal = document.getElementById('apr-modal');
+  function badge(id,label,kind=""){
+    text(id,label);
+    const cls="badge"+(kind?" "+kind:"");
+    if($(id).className!==cls)$(id).className=cls;
+  }
 
-aprModal.addEventListener('click', (e) => {
-  if (e.target === aprModal) aprModal.close();
-});
+  function getModel(){
+    const {p,conv,film}=state;
+    return {
+      p,conv,film,stage:stepIndex(p),temp:temperature(p),
+      peel:conv?7.8:peel(p),
+      released:conv?0:release(p),
+      wick:conv?0:ease(.40,.66,p),
+      capture:conv?0:ease(.42,.58,p),
+      separation:conv?0:ease(.68,.88,p),
+      active:ease(.40,.51,p),
+      daf:ease(.82,.96,p),
+      phase:motion.matches?0:p*26
+    };
+  }
 
-function openAprModal() {
-  if (typeof aprModal.showModal === 'function') aprModal.showModal();
-  else aprModal.setAttribute('open', '');
-}
+  function updateConfig(m){
+    const key=String(m.film)+m.conv;
+    if(lastConfig===key)return;
+    lastConfig=key;
+    const {film,conv}=m;
+    $("tray").setAttribute("aria-pressed",String(!film));
+    $("film").setAttribute("aria-pressed",String(film));
+    $("separatie").setAttribute("aria-pressed",String(!conv));
+    $("conventional").setAttribute("aria-pressed",String(conv));
+    const tie=conv?"MAH-g-LLDPE":"SeparaTie™";
+    text("cross-title",film?`PE / ${tie} / EVOH / ${tie} / PE`:`APET / ${tie} / PE tray`);
+    text("tie-legend",conv?"MAH-g-LLDPE":"Sub-Tie A + B");
+    text("core-legend",film?"EVOH core":"APET base");
+    text("sink-label",film?"EVOH · 1.19 g/cm³":"APET · 1.34 g/cm³");
+    $("core-swatch").style.setProperty("--swatch",film?colors.film:colors.core);
+    $("sink-swatch").style.setProperty("--swatch",film?colors.film:colors.core);
+    $("tie-swatch").style.setProperty("--swatch",conv?"#a97850":"#dba04b");
+    text("tempnote",conv?"No thermal release switch":"78°C activation threshold");
+    text("peelnote",conv?"Permanent MAH-g-LLDPE":film?"Dual interfaces · Modeled":"ASTM D1876 · Modeled");
+    text("purity-label",film?"Barrier separation":"rPET residue");
+    setHTML("purity",film?(conv?"Bonded":"Released"):(conv?'&gt;45,000 <span class="unit">ppm</span>':'&lt;12 <span class="unit">ppm</span>'));
+    setHTML("purity-note",film?(conv?"PE / EVOH clumps<br>0% delamination":"EVOH sinks · 1.19 g/cm³<br>PE floats · 0.92 g/cm³"):(conv?"210°C SSP · Δb* &gt;8.5<br>Reference limit: &lt;50 ppm":"210°C SSP · Δb* +0.28<br>Reference limit: &lt;50 ppm"));
+    setHTML("effluent",conv?"High fines":'&lt;0.50 <span class="unit">mg/L</span>');
+    setHTML("effluent-note",conv?"Mechanical sludge risk<br>Solids not quantified":"0% dissolved polymer<br>Non-foaming projection");
+    ["purity","effluent"].forEach(id=>$(id).className="metric-value "+(conv?"warn":"good"));
+    text("plant-caption",conv?"The model retains the bonded layers as mixed flakes. The conventional DAF solids concentration is not quantified.":film?"Projected pathway: PE skins and attached tie float; released EVOH settles. DAF clarifies wash water.":"Projected pathway: PE and attached tie float; dense APET flakes settle. DAF clarifies the wash-water stream.");
+    badge("outcome-badge",(film?"Film":"Tray")+" · "+(conv?"Conventional":"SeparaTie™"),conv?"amber":"green");
+    text("outcome-sub",conv?"Permanent-bond benchmark projections.":"End-of-cycle predictions for the selected structure.");
+    text("out-release",conv?"0% released":"<4.0 min");
+    setHTML("out-material",film?"Barrier core<small>EVOH separation</small>":"Sinking rPET<small>Polyolefin residue</small>");
+    text("out-purity",film?(conv?"Bonded":"1.19 g/cm³"):(conv?">45,000 ppm":"<12 ppm"));
+    setHTML("out-color-label",film?"PE recovery<small>Floating skin phase</small>":"SSP color shift<small>210°C · Δb*</small>");
+    text("out-color",film?(conv?"Mixed flakes":"0.92 g/cm³"):(conv?">8.5":"+0.28"));
+    text("out-daf",conv?"Not quantified":"<0.50 mg/L");
+    ["out-release","out-purity","out-color","out-daf"].forEach(id=>$(id).className=conv?"warn":"good");
+    $("impact").classList.toggle("benchmark",conv);
+  }
 
-function closeAprModal() {
-  if (typeof aprModal.close === 'function') aprModal.close();
-  else aprModal.removeAttribute('open', '');
-}
+  function updateStory(m){
+    const key=[m.stage,m.film,m.conv].join("-");
+    if(lastStory===key)return;
+    lastStory=key;
+    const mat=m.film?"EVOH":"APET";
+    const stories=[
+      ["Adhesion during cold-chain service",
+       m.film?"Both PE skins remain bonded to the EVOH oxygen-barrier core. The model predicts 8.4 N/15 mm peel strength at 25.0°C.":"The coextruded APET / PE interface remains bonded at 25.0°C, with a predicted peel strength of 8.4 N/15 mm.",
+       "Designed for package integrity",
+       "Below the 78.0°C switch, crystalline domains are intended to keep the capillary pathways closed."],
+      ["Thermal stability through hot-fill",
+       "At the 60.8°C Vicat limit, the model maintains adhesion above 8.0 N/15 mm with 0% premature edge lift.",
+       "17.2°C modeled thermal margin",
+       "The proposed activation threshold remains above the modeled hot-fill and storage limit."],
+      ["Caustic wash activates the interface",
+       `At 85°C, the proposed 78°C gate allows caustic ingress. ${m.film?"Both seams release the EVOH core":"The tie separates from APET"} in a projected <4.0 min.`,
+       "Hard-water tolerance",
+       "Sub-Tie A is designed to chelate divalent ions, maintaining wicking in water containing up to 300 ppm Ca²⁺."],
+      ["Density separates the released layers",
+       `PE with attached Sub-Tie B floats at 0.92 g/cm³. ${mat} settles at ${m.film?"1.19":"1.34"} g/cm³.`,
+       m.film?"Separated barrier phase":"Projected rPET quality",
+       m.film?"Removing EVOH is intended to reduce barrier-related defects in the recovered PE stream.":"The model projects <12 ppm polyolefin carryover and a +0.28 Δb* color shift after 210°C SSP."],
+      ["Alum DAF clarifies the wash water",
+       "The model keeps 100% of the tie on the PE phase and projects <0.50 mg/L suspended solids after dissolved air flotation.",
+       "Water-reuse hypothesis",
+       "The projected loop is non-foaming, with 0% dissolved polymer and no adhesive-related COD spike. Plant verification is required."]
+    ];
+    const conventional=[
+      ["Permanent adhesion during service","The conventional MAH-g-LLDPE interface is modeled at 7.8 N/15 mm peel strength.","Reference architecture","The permanent-bond benchmark does not include a hydrothermal release switch."],
+      ["Bond retained through hot-fill","The conventional tie remains bonded at the modeled 60.8°C storage and hot-fill limit.","No activation gate","The benchmark retains the same modeled 7.8 N/15 mm peel strength."],
+      ["No release in the caustic wash","The conventional hydrophobic interface resists caustic ingress at 85°C. Modeled delamination remains at 0%.","Permanent-bond benchmark","The projected wash cycle does not separate the multilayer structure."],
+      ["Bonded flakes remain mixed",m.film?"PE and EVOH remain connected, preventing clean recovery of the individual layers.":"The bonded PE and tie remain with the APET fraction, projecting more than 45,000 ppm residue.","Projected contamination",m.film?"The rPET-specific SSP color benchmark does not apply to this film structure.":"The model predicts severe yellowing during 210°C SSP, with Δb* above 8.5."],
+      ["Mechanical fines enter the water loop","The conventional scenario anticipates fines and shredding sludge rather than clean interfacial separation.","Unquantified effluent","The benchmark does not provide a numerical DAF effluent-solids prediction."]
+    ];
+    const row=(m.conv?conventional:stories)[m.stage];
+    text("stage-label",`Stage 0${m.stage+1} / 05 · ${stageNames[m.stage]}`);
+    ["story-title","story","impact-title","impact-text"].forEach((id,i)=>text(id,row[i]));
+    $("cross").setAttribute("aria-label",`${m.film?"Five-layer PE and EVOH film":"APET and PE tray"} with ${m.conv?"conventional permanent tie":"SeparaTie"}. ${row[0]}. ${row[1]}`);
+    $("plant").setAttribute("aria-label",`${stageNames[m.stage]}. ${$("plant-caption").textContent}`);
+  }
 
-function copyContactEmail() {
-  const email = 'david@surplusdocket.com';
-  const btn = document.getElementById('copy-email-btn');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(email).then(() => {
-      btn.textContent = '✓ Copied david@surplusdocket.com';
-      setTimeout(() => { btn.textContent = '📋 Copy david@surplusdocket.com'; }, 2400);
-    }).catch(() => {
-      btn.textContent = 'david@surplusdocket.com';
+  function updateUI(m){
+    updateConfig(m);
+    updateStory(m);
+    stages.forEach((el,i)=>{
+      if(i===m.stage)el.setAttribute("aria-current","step");
+      else el.removeAttribute("aria-current");
+      el.classList.toggle("done",i<m.stage);
+      el.querySelector(".stage-progress").style.transform=`scaleX(${clamp((m.p-limits[i])/(limits[i+1]-limits[i]))})`;
     });
-  } else {
-    btn.textContent = 'david@surplusdocket.com';
-  }
-}
-
-let progress = 0; // 0.0 to 1.0 (maps to 0.0 to 4.0 min wash cycle)
-let playing = true;
-let speedMult = 1.0;
-let structureMode = 'tray'; // 'tray' | 'film'
-let benchmarkMode = 'separatie'; // 'separatie' | 'conventional'
-let lastTime = performance.now();
-const BASE_DURATION = 26.0;
-
-const STEPS_TRAY = [
-  {
-    range: [0.00, 0.20],
-    pill: "STAGE 1 OF 5",
-    title: "Cold-Chain Service (25.0°C) — Locked Coextrusion Peel Strength >8.0 N/15 mm",
-    desc: "Below the 78.0°C thermal activation threshold, crystalline domains inside the SeparaTie™ tie layer seal the capillary channels shut. Coextruded APET/PE trays maintain 8.4 N/15 mm peel adhesion across refrigerated distribution.",
-    ww: "Zero shedding, zero leaching, and 100% FDA 21 CFR / EU 10/2011 food-contact compliance."
-  },
-  {
-    range: [0.20, 0.40],
-    pill: "STAGE 2 OF 5",
-    title: "Hot-Fill & Storage Limit (60.8°C Vicat) — Thermal Gate Remains Solid (<78.0°C)",
-    desc: "As package temperature rises to the 60.8°C Vicat softening limit during hot-fill packaging and warm warehouse storage, the 78.0°C thermal switch remains locked (>8.0 N/15 mm adhesion, 0% premature edge lift).",
-    ww: "Engineered 17.2°C thermal safety margin between 60.8°C Vicat hot-fill and 78.0°C wash activation."
-  },
-  {
-    range: [0.40, 0.68],
-    pill: "STAGE 3 OF 5",
-    title: "Caustic Wash Delamination (85.0°C, <4 min) — 78°C Gate Switch & Ca²⁺ Chelation",
-    desc: "In standard 85.0°C caustic wash (1.0% NaOH / 0.3% Triton X-100), the 78.0°C gate melts open. Sub-Tie A chelators sequester hard-water Ca²⁺ (≤300 ppm) while caustic solution hydrolyzes polar ester bonds in <4.0 min.",
-    ww: "Drops directly into existing APR hot caustic wash plants — full <4 min speed even in 300 ppm hard water."
-  },
-  {
-    range: [0.68, 0.86],
-    pill: "STAGE 4 OF 5",
-    title: "Sink–Float Density Separation — <12 ppm rPET Flake Purity & 210°C SSP Δb* = +0.28",
-    desc: "Sub-Tie B keeps 100% of the tie layer covalently anchored to the floating PE skin (0.92 g/cm³). Dense APET flakes (1.34 g/cm³) sink cleanly with <12 ppm polyolefin residue and pass 210°C SSP with Δb* = +0.28.",
-    ww: "Eliminates polyolefin carryover in sinking rPET flakes, unlocking APR PET-P-02 / PET-CG-01 Grade A."
-  },
-  {
-    range: [0.86, 1.00],
-    pill: "STAGE 5 OF 5",
-    title: "Alum DAF Wastewater Recovery — <0.50 mg/L Suspended Solids & Non-Foaming Loop",
-    desc: "Because SeparaTie™ cleaves strictly at the ester interface without dissolving into water, alum Dissolved Air Flotation (DAF) clarification achieves <0.50 mg/L suspended solids with zero foaming or COD spike.",
-    ww: "Closed-loop wash water recovery (<0.50 mg/L DAF solids) with zero emulsified adhesive sludge."
-  }
-];
-
-const STEPS_FILM = [
-  {
-    range: [0.00, 0.20],
-    pill: "STAGE 1 OF 5",
-    title: "Cold-Chain Service (25.0°C) — 5-Layer PE / SeparaTie™ / EVOH / SeparaTie™ / PE Film",
-    desc: "Dual SeparaTie™ tie layers lock the center EVOH oxygen-barrier core (1.19 g/cm³) between outer and inner PE skins (0.92 g/cm³) with 8.4 N/15 mm peel strength.",
-    ww: "Two-Part Split-Masterbatch (Sub-Tie A + Sub-Tie B) prevents premature melt cross-linking in twin-screw extrusion."
-  },
-  {
-    range: [0.20, 0.40],
-    pill: "STAGE 2 OF 5",
-    title: "Hot-Fill & Storage Limit (60.8°C Vicat) — Symmetric Dual-Seam Integrity",
-    desc: "Up to the 60.8°C Vicat thermal limit, both upper and lower SeparaTie™ tie layers remain hydrophobic and locked above 8.0 N/15 mm, preventing barrier delamination.",
-    ww: "Maintains high oxygen barrier and hermetic seal integrity through hot-fill packaging."
-  },
-  {
-    range: [0.40, 0.68],
-    pill: "STAGE 3 OF 5",
-    title: "Caustic Wash Delamination (85.0°C, <4 min) — Symmetric Dual-Interface Cleavage",
-    desc: "Above 78.0°C in the 85.0°C wash bath (1.0% NaOH / 0.3% Triton X-100), both SeparaTie™ layers wick caustic solution inward, chelating Ca²⁺ ions and releasing the center EVOH core in <4.0 min.",
-    ww: "Complete 5-layer film delamination in <4.0 min without organic solvents."
-  },
-  {
-    range: [0.68, 0.86],
-    pill: "STAGE 4 OF 5",
-    title: "Sink–Float Density Separation — Pure Floating PE (0.92 g/cm³) & Sinking EVOH (1.19 g/cm³)",
-    desc: "Released EVOH barrier flakes (1.19 g/cm³) sink cleanly to the bottom hopper while pure PE skins + covalently anchored Sub-Tie B (0.92 g/cm³) float to the top weir.",
-    ww: "Eliminates EVOH char specks and cross-linking defects in recycled flexible PE film streams."
-  },
-  {
-    range: [0.86, 1.00],
-    pill: "STAGE 5 OF 5",
-    title: "Alum DAF Wastewater Recovery — <0.50 mg/L Effluent Solids & Closed-Loop Water",
-    desc: "Both SeparaTie™ tie layers remain 100% solid on the floating PE skins. Alum DAF micro-bubble clarification maintains <0.50 mg/L effluent solids for continuous wash water reuse.",
-    ww: "Zero dissolved polymer in plant water (<0.50 mg/L DAF solids) • ~$3.18/kg resin economics."
-  }
-];
-
-function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-function smoothstep(a, b, x) {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-function getActiveStepIndex(p) {
-  for (let i = 0; i < STEPS_TRAY.length; i++) {
-    if (p >= STEPS_TRAY[i].range[0] && p <= STEPS_TRAY[i].range[1]) return i;
-  }
-  return STEPS_TRAY.length - 1;
-}
-
-function setStructureMode(mode) {
-  structureMode = mode;
-  document.getElementById('mode-tray-btn').classList.toggle('active', mode === 'tray');
-  document.getElementById('mode-film-btn').classList.toggle('active', mode === 'film');
-  document.getElementById('mode-target-pill').textContent = mode === 'tray' ? 'APET / Tie Interface' : 'Dual PE / EVOH Seams';
-  document.getElementById('sink-stream-lbl').textContent = mode === 'tray' ? 'Sinking rPET Residue' : 'Floating rPE Purity';
-  updateUI();
-}
-
-function setBenchmarkMode(mode) {
-  benchmarkMode = mode;
-  document.getElementById('bench-sep-btn').classList.toggle('active', mode === 'separatie');
-  document.getElementById('bench-conv-btn').classList.toggle('active', mode === 'conventional');
-  updateUI();
-}
-
-function jumpToStep(idx) {
-  const targetStarts = [0.05, 0.26, 0.50, 0.75, 0.92];
-  progress = targetStarts[clamp(idx, 0, 4)];
-  document.getElementById('scrubber').value = Math.round(progress * 1000);
-  updateUI();
-}
-
-function stepPrev() {
-  const cur = getActiveStepIndex(progress);
-  jumpToStep(Math.max(0, cur - 1));
-}
-
-function stepNext() {
-  const cur = getActiveStepIndex(progress);
-  jumpToStep(Math.min(4, cur + 1));
-}
-
-function togglePlay() {
-  playing = !playing;
-  document.getElementById('play-btn').textContent = playing ? '⏸ Pause' : '▶ Play';
-}
-
-function toggleSpeed() {
-  speedMult = speedMult === 1.0 ? 0.5 : 1.0;
-  document.getElementById('speed-btn').textContent = speedMult === 1.0 ? '1× Speed' : '0.5× Slow';
-}
-
-function onScrub(val) {
-  progress = val / 1000;
-  updateUI();
-}
-
-function updateUI() {
-  const stepIdx = getActiveStepIndex(progress);
-  const stepsArr = structureMode === 'tray' ? STEPS_TRAY : STEPS_FILM;
-  const isConv = benchmarkMode === 'conventional';
-
-  for (let i = 0; i < 5; i++) {
-    const tab = document.getElementById('tab-' + i);
-    const fill = document.getElementById('fill-' + i);
-    tab.classList.toggle('active', i === stepIdx);
-    const [r0, r1] = stepsArr[i].range;
-    const localP = clamp((progress - r0) / (r1 - r0), 0, 1);
-    fill.style.width = `${Math.round(localP * 100)}%`;
+    text("temperature",m.temp.toFixed(1));
+    text("peel",m.peel.toFixed(1));
+    badge("gate",m.conv?"No switch":m.temp>=78?"Gate open":"Gate closed",m.conv?"amber":m.temp>=78?"green":"");
+    badge("cleaved",Math.round(m.released*100)+"% released",m.conv?"amber":m.released>=.995?"green":"");
+    $("tempbar").style.transform=`scaleX(${Math.max(.035,(m.temp-25)/60)})`;
+    $("tempbar").style.background=m.temp>=78?colors.green:colors.blue;
+    $("peelbar").style.transform=`scaleX(${m.peel/8.4})`;
+    $("peelbar").style.background=m.conv?colors.amber:colors.blue;
+    badge("cross-badge",m.conv?"Permanent bond":m.released>.995?"Released":m.released>.001?"Cleaving":m.temp>=78?"Wicking":"Bonded",m.conv?"amber":m.released>.995?"green":"neutral");
+    badge("plant-badge",m.stage<2?"Standby":m.stage===2?"Feed":m.stage===3?"Separating":"Clarifying",m.stage<2?"neutral":m.conv?"amber":m.stage===4?"green":"");
+    $("scrubber").value=String(Math.round(1000*m.p));
+    $("scrubber").style.setProperty("--fill",(100*m.p)+"%");
+    $("scrubber").setAttribute("aria-valuetext",`${stageNames[m.stage]}, ${(m.p*4).toFixed(1)} of 4 minutes`);
+    text("clock",(m.p*4).toFixed(1)+" / 4.0 min");
+    $("prev").disabled=m.stage===0;
+    $("next").disabled=m.stage===4;
   }
 
-  // Update Top Stage HUD Titles
-  document.getElementById('hud-zone-a-title').textContent = structureMode === 'tray'
-    ? 'APET / SeparaTie™ / PE Thermoformed Tray Cross-Section'
-    : 'PE / SeparaTie™ / EVOH / SeparaTie™ / PE Barrier Film (5-Layer)';
-
-  document.getElementById('hud-zone-a-sub').textContent = isConv
-    ? 'Conventional MAH-g-LLDPE Mode: Hydrophobic tie blocks water at 85°C → 0% delamination & clumped contamination.'
-    : '85°C Caustic Wash (1.0% NaOH / 0.3% Triton X-100): 78.0°C switch opens capillary wicking & cleaves ester anchors in <4 min.';
-
-  document.getElementById('hud-zone-b-sub').textContent = isConv
-    ? 'Conventional Tie Failure: Unseparated multi-layer clumps sink into rPET (>45,000 ppm residue) and char in 210°C SSP (Δb* > 8.5).'
-    : (structureMode === 'tray'
-        ? 'Pure PE + anchored Sub-Tie B floats (0.92 g/cm³); clean rPET sinks (1.34 g/cm³, <12 ppm) with <0.50 mg/L Alum DAF water.'
-        : 'Pure PE + anchored Sub-Tie B floats (0.92 g/cm³); clean EVOH core sinks (1.19 g/cm³) with <0.50 mg/L Alum DAF water.');
-
-  // Update Bottom Stage HUD Narrative
-  document.getElementById('step-pill').textContent = stepsArr[stepIdx].pill;
-  const wwBox = document.getElementById('ww-box');
-  const wwTag = document.getElementById('ww-tag');
-
-  if (isConv) {
-    document.getElementById('arch-pill').textContent = 'Benchmark: Conventional Permanent MAH-g-LLDPE Tie';
-    document.getElementById('story-title').textContent =
-      'Conventional Permanent Tie (MAH-g-LLDPE) — 0% Delamination & Severe rPET Contamination';
-    document.getElementById('story-desc').textContent =
-      'Without SeparaTie™ Sub-Tie A thermal gates and hydrolysable ester links, 85°C caustic wash water cannot penetrate the hydrophobic tie layer. Peel strength stays locked (~7.8 N/15 mm), causing coextruded flakes to clump and yellow severely (Δb* > 8.5) in 210°C SSP.';
-    wwBox.classList.add('warn-mode');
-    wwTag.textContent = 'APR FAIL • Δb* > 8.5';
-    document.getElementById('ww-text').textContent =
-      'Unseparated PE + tie residue (>45,000 ppm) contaminates the sinking rPET stream and degrades into dark yellow char during 210°C SSP.';
-  } else {
-    document.getElementById('arch-pill').textContent = 'Two-Part Split-Masterbatch: Sub-Tie A + Sub-Tie B';
-    document.getElementById('story-title').textContent = stepsArr[stepIdx].title;
-    document.getElementById('story-desc').textContent = stepsArr[stepIdx].desc;
-    wwBox.classList.remove('warn-mode');
-    wwTag.textContent = '<0.50 mg/L Effluent';
-    document.getElementById('ww-text').textContent = stepsArr[stepIdx].ww;
+  function surface(id){
+    const canvas=$(id),rect=canvas.getBoundingClientRect();
+    const w=rect.width,h=rect.height,dpr=window.devicePixelRatio||1;
+    if(!w||!h)return null;
+    const pw=Math.max(1,Math.round(w*dpr)),ph=Math.max(1,Math.round(h*dpr));
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+    const c=canvas.getContext("2d");
+    c.setTransform(pw/w,0,0,ph/h,0,0);
+    c.clearRect(0,0,w,h);
+    c.lineCap="round";c.lineJoin="round";
+    return {c,w,h};
   }
-
-  // Temperature profile across the 5 stages:
-  // Stage 1 (0.00-0.20): 25.0°C
-  // Stage 2 (0.20-0.40): 60.8°C Vicat
-  // Stage 3-5 (0.40-1.00): 85.0°C Caustic Wash (crosses 78.0°C switch at p=0.42)
-  let tempC = 25.0;
-  if (progress < 0.16) tempC = 25.0;
-  else if (progress < 0.36) tempC = 25.0 + 35.8 * smoothstep(0.16, 0.24, progress);
-  else tempC = 60.8 + 24.2 * smoothstep(0.36, 0.44, progress);
-
-  const peelFrac = isConv ? 0 : smoothstep(0.48, 0.72, progress);
-  const bondN = isConv ? 7.8 : (8.4 * (1 - peelFrac));
-  const cleavagePct = Math.round(peelFrac * 100);
-
-  document.getElementById('temp-readout').textContent = `${tempC.toFixed(1)}°C`;
-  const badge = document.getElementById('temp-badge');
-  if (isConv) {
-    badge.textContent = '✕ No Thermal Switch';
-    badge.className = 'kpi-badge danger';
-  } else if (tempC >= 78.0) {
-    badge.textContent = '🔥 Gate Open (≥78°C)';
-    badge.className = 'kpi-badge melted';
-  } else {
-    badge.textContent = '🔒 Gate Solid (<78°C)';
-    badge.className = 'kpi-badge locked';
+  function box(c,x,y,w,h,r,fill,stroke,lw=1){
+    if(w<=0||h<=0)return;
+    r=Math.min(r,w/2,h/2);
+    c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
   }
-
-  const merc = document.getElementById('thermo-mercury');
-  merc.style.width = `${clamp(((tempC - 20) / 70) * 100, 10, 100)}%`;
-  merc.style.background = tempC >= 78.0
-    ? 'linear-gradient(90deg, #f59e0b, #ef4444)'
-    : (tempC >= 58.0 ? 'linear-gradient(90deg, #38bdf8, #f59e0b)' : 'linear-gradient(90deg, #38bdf8, #0284c7)');
-
-  document.getElementById('mark-25').classList.toggle('active-mark', tempC < 50);
-  document.getElementById('mark-60').classList.toggle('active-mark', tempC >= 50 && tempC < 75);
-  document.getElementById('mark-78').classList.toggle('active-mark', tempC >= 75 && tempC < 83);
-  document.getElementById('mark-85').classList.toggle('active-mark', tempC >= 83);
-
-  const gripEl = document.getElementById('grip-readout');
-  const cleavEl = document.getElementById('cleavage-readout');
-  const gripBar = document.getElementById('grip-bar');
-  if (isConv) {
-    gripEl.textContent = '7.8 N/15 mm';
-    gripEl.style.color = '#fca5a5';
-    cleavEl.textContent = '0% Cleaved (Stuck)';
-    cleavEl.style.color = '#fca5a5';
-    gripBar.style.width = '93%';
-    gripBar.style.background = 'linear-gradient(90deg, #ef4444, #b91c1c)';
-  } else if (cleavagePct === 100) {
-    gripEl.textContent = '0.0 N/15 mm';
-    gripEl.style.color = '#4ade80';
-    cleavEl.textContent = '100% Released (<4m)';
-    cleavEl.style.color = '#4ade80';
-    gripBar.style.width = '0%';
-  } else {
-    gripEl.textContent = `${bondN.toFixed(1)} N/15 mm`;
-    gripEl.style.color = '#ffffff';
-    cleavEl.textContent = `${cleavagePct}% Cleaved`;
-    cleavEl.style.color = '#7dd3fc';
-    gripBar.style.width = `${Math.round((1 - peelFrac) * 100)}%`;
-    gripBar.style.background = 'linear-gradient(90deg, #38bdf8, #2563eb)';
+  function line(c,x1,y1,x2,y2,stroke,width=1){
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=stroke;c.lineWidth=width;c.stroke();
   }
-
-  const aprPill = document.getElementById('apr-status-pill');
-  const resReadout = document.getElementById('residue-readout');
-  const resSub = document.getElementById('residue-sub');
-  const sspReadout = document.getElementById('ssp-readout');
-  const sspSub = document.getElementById('ssp-sub');
-
-  if (isConv) {
-    aprPill.textContent = 'FAIL • Clumped';
-    aprPill.className = 'kpi-badge danger';
-    resReadout.textContent = '>45,000 ppm';
-    resReadout.style.color = '#fca5a5';
-    resSub.textContent = 'PE/Tie Stuck to PET';
-    sspReadout.textContent = 'Δb* > 8.5';
-    sspReadout.style.color = '#fca5a5';
-    sspSub.textContent = 'Severe SSP Yellowing';
-  } else {
-    aprPill.textContent = 'PASS • Grade A';
-    aprPill.className = 'kpi-badge pass';
-    resReadout.textContent = '<12 ppm';
-    resReadout.style.color = '#4ade80';
-    resSub.textContent = 'APR Limit: <50 ppm';
-    sspReadout.textContent = 'Δb* = +0.28';
-    sspReadout.style.color = '#4ade80';
-    sspSub.textContent = '210°C SSP Water-Clear';
+  function circle(c,x,y,r,fill,stroke,width=1){
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
   }
-
-  const washMin = (progress * 4.0).toFixed(1);
-  document.getElementById('time-readout').textContent = `Wash: ${washMin} / 4.0 min`;
-}
-
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
-
-/**
- * Collision-Checked Bounded Pill Tag Renderer:
- * Measures text dynamically, clamps pill horizontally within [minX, maxX],
- * and checks against `placedBoxes` so two canvas pills NEVER overlap.
- */
-function drawBoundedPill(ctx, cx, cy, text, bg, border, fg, minX, maxX, placedBoxes, fontSize = 12) {
-  ctx.save();
-  ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-  const padX = 10;
-  const maxAllowedW = Math.max(80, maxX - minX - 12);
-  let displayStr = text;
-  while (ctx.measureText(displayStr).width + padX * 2 > maxAllowedW && displayStr.length > 8) {
-    displayStr = displayStr.slice(0, -2) + '…';
+  function label(c,value,x,y,maxWidth,options={}){
+    const {color=colors.ink,size=12,weight=600,align="center"}=options;
+    c.font=`${weight} ${size}px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif`;
+    c.textAlign=align;c.textBaseline="middle";c.fillStyle=color;
+    c.fillText(value,x,y,Math.max(1,maxWidth));
   }
-  const tw = Math.min(maxAllowedW, ctx.measureText(displayStr).width + padX * 2);
-  const th = fontSize + 11;
-
-  let x0 = clamp(cx - tw / 2, minX + 6, maxX - tw - 6);
-  let y0 = cy - th / 2;
-
-  // Resolve any vertical collision against already-placed pills in this frame
-  for (let pass = 0; pass < 4; pass++) {
-    for (const b of placedBoxes) {
-      const horizOverlap = !(x0 + tw + 6 < b.x || x0 - 6 > b.x + b.w);
-      const vertOverlap = !(y0 + th + 4 < b.y || y0 - 4 > b.y + b.h);
-      if (horizOverlap && vertOverlap) {
-        y0 = b.y + b.h + 6;
+  function gradient(c,y,h,a,b){
+    const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g;
+  }
+  function arrow(c,x1,y1,x2,y2,color,width=1.5,size=4){
+    const a=Math.atan2(y2-y1,x2-x1);
+    line(c,x1,y1,x2,y2,color,width);
+    line(c,x2,y2,x2-size*Math.cos(a-.58),y2-size*Math.sin(a-.58),color,width);
+    line(c,x2,y2,x2-size*Math.cos(a+.58),y2-size*Math.sin(a+.58),color,width);
+  }
+  function drawCross(m){
+    const s=surface("cross");if(!s)return;
+    const {c,w,h}=s;
+    const x=w*.085,sw=w-2*x,mid=w/2,compact=w<385;
+    const center=h*.51;
+    const coreH=m.film?30:43;
+    const coreTop=m.film?center-15:center+16+10*m.released;
+    const coreBottom=coreTop+coreH;
+    const tieH=m.film?14:24,skinH=m.film?23:34;
+    const coreColor=m.film?colors.film:colors.core;
+    const coreLight=m.film?"#8588c8":"#5599c8";
+    const water=clamp((m.temp-60.8)/24.2);
+    if(water>0){
+      c.save();c.globalAlpha=water;
+      box(c,6,34,w-12,h-69,10,gradient(c,34,h-69,"#eaf7fd","#dceff8"));
+      for(let i=0;i<16;i++){
+        const bx=13+((i*71.53)%(w-26));
+        const by=h-42-((i*29.23+m.phase*(5+i%4))%(h-82));
+        circle(c,bx,by,1.5+(i%3)*.7,"#ffffff95","#8ec8e388",.8);
       }
+      c.restore();
     }
-  }
-
-  placedBoxes.push({ x: x0, y: y0, w: tw, h: th });
-
-  ctx.fillStyle = bg;
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 1.5;
-  roundRect(ctx, x0, y0, tw, th, 6);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = fg;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(displayStr, x0 + tw / 2, y0 + th / 2 + 0.5);
-  ctx.restore();
-}
-
-function drawScene(p, nowSec) {
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.clientWidth;
-  const H = canvas.clientHeight;
-  if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-  }
-  ctx.save();
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, W, H);
-
-  const placedBoxes = [];
-
-  // Compute physical state variables
-  let tempC = 25.0;
-  if (p < 0.16) tempC = 25.0;
-  else if (p < 0.36) tempC = 25.0 + 35.8 * smoothstep(0.16, 0.24, p);
-  else tempC = 60.8 + 24.2 * smoothstep(0.36, 0.44, p);
-
-  const isConv = benchmarkMode === 'conventional';
-  const gateMelt = isConv ? 0 : smoothstep(0.38, 0.48, p);
-  const caCapture = isConv ? 0 : smoothstep(0.42, 0.58, p);
-  const waterWick = isConv ? 0.04 : smoothstep(0.40, 0.66, p);
-  const peelFrac = isConv ? 0 : smoothstep(0.48, 0.72, p);
-  const sepFrac = isConv ? 0 : smoothstep(0.68, 0.88, p);
-  const dafActive = smoothstep(0.82, 0.96, p);
-
-  // Split Canvas cleanly: Zone A (Left 62%) | Zone B (Right 38%)
-  const splitX = Math.floor(W * 0.62);
-
-  // Subtle CAD engineering grid background
-  ctx.strokeStyle = 'rgba(30, 48, 80, 0.28)';
-  ctx.lineWidth = 1;
-  const gridStep = 32;
-  for (let gx = gridStep; gx < W; gx += gridStep) {
-    ctx.beginPath();
-    ctx.moveTo(gx, 0);
-    ctx.lineTo(gx, H);
-    ctx.stroke();
-  }
-  for (let gy = gridStep; gy < H; gy += gridStep) {
-    ctx.beginPath();
-    ctx.moveTo(0, gy);
-    ctx.lineTo(W, gy);
-    ctx.stroke();
-  }
-
-  // Zone divider line
-  ctx.strokeStyle = '#233657';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(splitX, 0);
-  ctx.lineTo(splitX, H);
-  ctx.stroke();
-
-  // =========================================================================
-  // ZONE A: MICRO-SCALE COEXTRUDED FLAKE CHAMBER (16 .. splitX - 16)
-  // =========================================================================
-  const bathX = 18;
-  const bathY = 16;
-  const bathW = splitX - 36;
-  const bathH = H - 32;
-
-  const bathGrad = ctx.createLinearGradient(0, bathY, 0, bathY + bathH);
-  if (tempC >= 78) {
-    bathGrad.addColorStop(0, '#09223b');
-    bathGrad.addColorStop(1, '#051324');
-  } else {
-    bathGrad.addColorStop(0, '#081629');
-    bathGrad.addColorStop(1, '#040c18');
-  }
-  ctx.fillStyle = bathGrad;
-  ctx.strokeStyle = tempC >= 78 ? '#0284c7' : '#1e3a5f';
-  ctx.lineWidth = 2;
-  roundRect(ctx, bathX, bathY, bathW, bathH, 12);
-  ctx.fill();
-  ctx.stroke();
-
-  // Top-left & top-right chamber status pills (clamped inside bathX .. bathX+bathW)
-  const topPillY = bathY + 22;
-  drawBoundedPill(
-    ctx,
-    bathX + 125,
-    topPillY,
-    tempC >= 78 ? '85°C CAUSTIC (1% NaOH)' : `BATH TEMP: ${tempC.toFixed(1)}°C`,
-    'rgba(10, 22, 42, 0.92)',
-    tempC >= 78 ? '#38bdf8' : '#475569',
-    tempC >= 78 ? '#e0f2fe' : '#cbd5e1',
-    bathX + 6,
-    bathX + bathW * 0.48,
-    placedBoxes,
-    12
-  );
-
-  drawBoundedPill(
-    ctx,
-    bathX + bathW - 125,
-    topPillY,
-    isConv ? '✕ MAH-g-LLDPE: 0% WICKING' : (tempC >= 78 ? '✓ 78°C GATE OPEN • WICKING' : '🔒 78°C GATE SOLID (≤60.8°C)'),
-    'rgba(10, 22, 42, 0.92)',
-    isConv ? '#ef4444' : (tempC >= 78 ? '#22c55e' : '#38bdf8'),
-    isConv ? '#fecaca' : (tempC >= 78 ? '#dcfce7' : '#bae6fd'),
-    bathX + bathW * 0.52,
-    bathX + bathW - 6,
-    placedBoxes,
-    12
-  );
-
-  // Rising thermal micro-bubbles in Zone A
-  if (tempC >= 60) {
-    ctx.fillStyle = 'rgba(125, 211, 252, 0.14)';
-    ctx.strokeStyle = 'rgba(125, 211, 252, 0.3)';
-    ctx.lineWidth = 1;
-    for (let b = 0; b < 10; b++) {
-      const bx = bathX + 28 + ((b * 89) % Math.max(40, bathW - 56));
-      const speed = 24 + (b % 4) * 8;
-      const by = bathY + bathH - 18 - ((nowSec * speed + b * 41) % Math.max(40, bathH - 64));
-      const br = 3 + (b % 3) * 1.8;
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  const flakeX = bathX + Math.max(36, bathW * 0.08);
-  const flakeW = bathW - Math.max(72, bathW * 0.16);
-  const N = 48;
-  const dx = flakeW / N;
-
-  // Full-width smooth detachment physics (center lifts cleanly so gapH > 54px in Stage 4-5)
-  const fullDetachLift = smoothstep(0.58, 0.86, peelFrac) * 42 + sepFrac * 18;
-  const sinkOffset = sepFrac * 14;
-
-  function getPeelLift(i, scale = 1.0) {
-    const normX = i / N;
-    const distFromEdge = Math.min(normX, 1 - normX) * 2; // 0 at edge, 1 at center
-    const edgeWave = clamp((peelFrac * 1.25 - distFromEdge * 0.75) / 0.45, 0, 1);
-    const curl = Math.pow(1 - distFromEdge, 1.4) * 22 * Math.sin(peelFrac * Math.PI * 0.85);
-    return (edgeWave * 16 + curl + fullDetachLift) * scale;
-  }
-
-  if (structureMode === 'tray') {
-    // =======================================================================
-    // STRUCTURE MODE 1: APET / SeparaTie™ / PE THERMOFORMED TRAY
-    // =======================================================================
-    const seamY = bathY + bathH * 0.68;
-    const petH = 56;
-    const glueH = 66;
-    const peH = 44;
-
-    // 1. BOTTOM LAYER: Rigid APET Base (1.34 g/cm³)
-    const petY = seamY + sinkOffset;
-    const petGrad = ctx.createLinearGradient(0, petY, 0, petY + petH);
-    petGrad.addColorStop(0, '#2563eb');
-    petGrad.addColorStop(1, '#1d4ed8');
-    ctx.fillStyle = petGrad;
-    ctx.strokeStyle = '#93c5fd';
-    ctx.lineWidth = 2;
-    roundRect(ctx, flakeX, petY, flakeW, petH, 8);
-    ctx.fill();
-    ctx.stroke();
-
-    drawBoundedPill(
-      ctx,
-      flakeX + flakeW / 2,
-      petY + petH / 2,
-      peelFrac > 0.8
-        ? 'APET BASE (1.34 g/cm³) • <12 ppm • Δb* +0.28'
-        : 'APET TRAY BASE (Sinks • 1.34 g/cm³)',
-      'rgba(15, 23, 42, 0.88)',
-      '#93c5fd',
-      '#ffffff',
-      flakeX + 8,
-      flakeX + flakeW - 8,
-      placedBoxes,
-      12
-    );
-
-    // 2. MIDDLE LAYER: SeparaTie™ Split-Masterbatch (Sub-Tie A + Sub-Tie B)
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const x = flakeX + i * dx;
-      const y = seamY - getPeelLift(i);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    for (let i = N; i >= 0; i--) {
-      const x = flakeX + i * dx;
-      const y = seamY - glueH - getPeelLift(i);
-      ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    const glueGrad = ctx.createLinearGradient(0, seamY - glueH - fullDetachLift, 0, seamY);
-    if (isConv) {
-      glueGrad.addColorStop(0, '#78350f');
-      glueGrad.addColorStop(1, '#451a03');
-    } else {
-      glueGrad.addColorStop(0, '#f59e0b');
-      glueGrad.addColorStop(1, '#b45309');
-    }
-    ctx.fillStyle = glueGrad;
-    ctx.fill();
-    ctx.strokeStyle = isConv ? '#f87171' : '#fde047';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Capillary Wicking Micro-Channel inside Tie Layer (Pure graphics, no colliding text!)
-    const tunnelOff = glueH * 0.45;
-    const tunnelHalf = 12;
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const x = flakeX + i * dx;
-      const y = seamY - tunnelOff + tunnelHalf - getPeelLift(i);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    for (let i = N; i >= 0; i--) {
-      const x = flakeX + i * dx;
-      const y = seamY - tunnelOff - tunnelHalf - getPeelLift(i);
-      ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = '#2e1205';
-    ctx.fill();
-
-    // Wicking Water Streams from Left & Right Cut Edges
-    if (waterWick > 0.01) {
-      const wickSteps = Math.max(1, Math.floor((N / 2) * waterWick));
-      ctx.fillStyle = '#0284c7';
-      // Left stream
-      ctx.beginPath();
-      for (let i = 0; i <= wickSteps; i++) {
-        const x = flakeX + i * dx;
-        const y = seamY - tunnelOff + tunnelHalf - getPeelLift(i);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    const pad=12;
+    label(c,m.temp.toFixed(1)+"°C",pad,19,w*.32,{align:"left",size:12,color:colors.blue,weight:700});
+    label(c,m.conv?"Permanent interface":m.temp>=78?"78°C switch · open":"78°C switch · closed",w-pad,19,w*.62,{align:"right",size:compact?11:12,color:m.conv?colors.amber:m.temp>=78?colors.green:colors.muted});
+    c.save();
+    c.setLineDash([3,5]);
+    line(c,mid,36,mid,h-36,"#a9c7d67a",1);
+    c.restore();
+    const liftAt=(u)=>{
+      const edge=Math.pow(Math.abs(2*u-1),1.7);
+      const wave=ease(0,.85,m.released+edge*.23-.18);
+      return (m.film?27:48)*wave+(m.film?7:12)*edge*Math.sin(Math.PI*m.released);
+    };
+    const layer=(seam,dir,offset,thick,a,b,outline)=>{
+      const N=64;
+      c.beginPath();
+      for(let i=0;i<=N;i++){
+        const u=i/N,y=seam+dir*(liftAt(u)+offset);
+        if(i===0)c.moveTo(x,y);else c.lineTo(x+sw*u,y);
       }
-      for (let i = wickSteps; i >= 0; i--) {
-        const x = flakeX + i * dx;
-        const y = seamY - tunnelOff - tunnelHalf - getPeelLift(i);
-        ctx.lineTo(x, y);
+      for(let i=N;i>=0;i--){
+        const u=i/N;c.lineTo(x+sw*u,seam+dir*(liftAt(u)+offset+thick));
       }
-      ctx.closePath();
-      ctx.fill();
+      c.closePath();
+      const y0=seam+dir*(liftAt(.5)+offset);
+      c.fillStyle=gradient(c,Math.min(y0,y0+dir*thick),thick,a,b);
+      c.fill();c.strokeStyle=outline;c.lineWidth=.9;c.stroke();
+    };
+    box(c,x,coreTop,sw,coreH,4,gradient(c,coreTop,coreH,coreLight,coreColor),m.film?"#575c9b":"#286893");
+    line(c,x+5,coreTop+2,x+sw-5,coreTop+2,"#ffffff55",1);
+    label(c,m.film?"EVOH · 1.19 g/cm³":"APET · 1.34 g/cm³",mid,coreTop+coreH/2,sw-18,{size:compact?11:12,color:"white",weight:650});
 
-      // Right stream
-      ctx.beginPath();
-      for (let i = N - wickSteps; i <= N; i++) {
-        const x = flakeX + i * dx;
-        const y = seamY - tunnelOff + tunnelHalf - getPeelLift(i);
-        if (i === N - wickSteps) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      for (let i = N; i >= N - wickSteps; i--) {
-        const x = flakeX + i * dx;
-        const y = seamY - tunnelOff - tunnelHalf - getPeelLift(i);
-        ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    // Graphical Chelator Pockets & Ca²⁺ Spheres (pure vector graphics, zero micro-font clutter)
-    const chelatorIdx = [9, 17, 24, 31, 39];
-    chelatorIdx.forEach((idx, k) => {
-      const sx = flakeX + idx * dx;
-      const sy = seamY - tunnelOff - getPeelLift(idx);
-
-      ctx.beginPath();
-      ctx.arc(sx, sy, 8.5, 0, Math.PI * 2);
-      ctx.fillStyle = isConv ? '#334155' : '#6b21a8';
-      ctx.fill();
-      ctx.strokeStyle = isConv ? '#64748b' : '#e9d5ff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      if (p > 0.36 && !isConv) {
-        const offset = (1 - caCapture) * 18 * (k % 2 === 0 ? -1 : 1);
-        ctx.beginPath();
-        ctx.arc(sx + offset, sy, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#ef4444';
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      }
-    });
-
-    // Reversible Polar Ester Anchors along APET / Tie Seam
-    for (let i = 3; i <= N - 3; i += 3) {
-      const ax = flakeX + i * dx;
-      const lift = getPeelLift(i);
-      const ayTop = seamY - lift;
-      const isReleased = lift > 4.0;
-
-      ctx.strokeStyle = isReleased ? '#38bdf8' : '#fde047';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(ax, ayTop - 7);
-      ctx.lineTo(ax, isReleased ? ayTop + 3 : petY + 3);
-      ctx.stroke();
-    }
-
-    // 3. TOP LAYER: Polyethylene (PE) Lidding / Sealant (0.92 g/cm³)
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const x = flakeX + i * dx;
-      const y = seamY - glueH - getPeelLift(i);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    for (let i = N; i >= 0; i--) {
-      const x = flakeX + i * dx;
-      const y = seamY - glueH - peH - getPeelLift(i);
-      ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    const polyolefinGrad = ctx.createLinearGradient(0, seamY - glueH - peH - fullDetachLift, 0, seamY - glueH);
-    polyolefinGrad.addColorStop(0, '#22c55e');
-    polyolefinGrad.addColorStop(1, '#15803d');
-    ctx.fillStyle = polyolefinGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#86efac';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    const centerLift = getPeelLift(N / 2);
-    // Pill label above PE layer (moves smoothly with centerLift, clamped below top pills)
-    const peLabelY = Math.max(topPillY + 34, seamY - glueH - peH / 2 - centerLift);
-    drawBoundedPill(
-      ctx,
-      flakeX + flakeW / 2,
-      peLabelY,
-      'PE SEALANT + ANCHORED Sub-Tie B (Floats • 0.92 g/cm³)',
-      'rgba(6, 36, 18, 0.92)',
-      '#86efac',
-      '#ffffff',
-      flakeX + 8,
-      flakeX + flakeW - 8,
-      placedBoxes,
-      12
-    );
-
-    // Cleavage / Status Pill placed ONLY in verified open cleavage gap or below APET base
-    if (peelFrac > 0.72) {
-      const gapCenterY = (seamY - centerLift + petY) / 2;
-      drawBoundedPill(
-        ctx,
-        flakeX + flakeW / 2,
-        gapCenterY,
-        '✓ <4 MIN CLEAN CLEAVAGE • 0.0 N/15 mm',
-        'rgba(5, 46, 22, 0.95)',
-        '#4ade80',
-        '#dcfce7',
-        flakeX + 12,
-        flakeX + flakeW - 12,
-        placedBoxes,
-        12
-      );
-    } else {
-      drawBoundedPill(
-        ctx,
-        flakeX + flakeW / 2,
-        petY + petH + 22,
-        isConv
-          ? '✕ PERMANENT BOND (7.8 N/15 mm) • 0% PEEL'
-          : 'Sub-Tie A + Sub-Tie B • >8.0 N/15 mm Below 78°C',
-        'rgba(15, 23, 42, 0.92)',
-        isConv ? '#ef4444' : '#f59e0b',
-        isConv ? '#fecaca' : '#fde68a',
-        flakeX + 12,
-        flakeX + flakeW - 12,
-        placedBoxes,
-        12
-      );
-    }
-
-  } else {
-    // =======================================================================
-    // STRUCTURE MODE 2: PE / SeparaTie™ / EVOH / SeparaTie™ / PE BARRIER FILM
-    // =======================================================================
-    const centerY = bathY + bathH * 0.54;
-    const evohH = 42;
-    const tieH = 34;
-    const peSkinH = 32;
-
-    const evohTop = centerY - evohH / 2;
-    const evohGrad = ctx.createLinearGradient(0, evohTop, 0, evohTop + evohH);
-    evohGrad.addColorStop(0, '#6366f1');
-    evohGrad.addColorStop(1, '#4338ca');
-    ctx.fillStyle = evohGrad;
-    ctx.strokeStyle = '#c7d2fe';
-    ctx.lineWidth = 2;
-    roundRect(ctx, flakeX, evohTop, flakeW, evohH, 7);
-    ctx.fill();
-    ctx.stroke();
-
-    drawBoundedPill(
-      ctx,
-      flakeX + flakeW / 2,
-      centerY,
-      peelFrac > 0.75
-        ? '✓ EVOH CORE RELEASED (Sinks • 1.19 g/cm³)'
-        : 'EVOH BARRIER CORE (1.19 g/cm³)',
-      'rgba(15, 23, 42, 0.90)',
-      '#c7d2fe',
-      '#ffffff',
-      flakeX + 10,
-      flakeX + flakeW - 10,
-      placedBoxes,
-      12
-    );
-
-    [-1, 1].forEach((dir) => {
-      const seamBaseY = dir === -1 ? evohTop : (evohTop + evohH);
-
-      // Tie Layer polygon
-      ctx.beginPath();
-      for (let i = 0; i <= N; i++) {
-        const x = flakeX + i * dx;
-        const lift = getPeelLift(i, 0.52) * dir;
-        const y = seamBaseY + lift;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      for (let i = N; i >= 0; i--) {
-        const x = flakeX + i * dx;
-        const lift = getPeelLift(i, 0.52) * dir;
-        const y = seamBaseY + dir * tieH + lift;
-        ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = isConv ? '#78350f' : '#d97706';
-      ctx.fill();
-      ctx.strokeStyle = isConv ? '#f87171' : '#fde047';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      // Wicking channel inside each Tie Layer
-      if (waterWick > 0.01) {
-        const wickSteps = Math.max(1, Math.floor((N / 2) * waterWick));
-        ctx.fillStyle = '#0284c7';
-        for (let s = 0; s < wickSteps; s++) {
-          const xL = flakeX + s * dx;
-          const yL = seamBaseY + dir * (tieH * 0.5) + getPeelLift(s, 0.52) * dir;
-          ctx.fillRect(xL, yL - 4, dx + 1, 8);
-
-          const xR = flakeX + (N - 1 - s) * dx;
-          const yR = seamBaseY + dir * (tieH * 0.5) + getPeelLift(N - s, 0.52) * dir;
-          ctx.fillRect(xR, yR - 4, dx + 1, 8);
+    function skin(seam,dir){
+      layer(seam,dir,0,tieH,m.conv?"#c49a74":"#f0c675",m.conv?"#a4734a":"#dba04b",m.conv?"#93633c":"#c58a32");
+      layer(seam,dir,tieH,skinH,"#35a38b","#087d62","#0b735e");
+      const sy=seam+dir*(liftAt(.5)+tieH+skinH/2);
+      label(c,m.film?(dir<0?"Outer PE":"Inner PE"):"PE sealant · 0.92 g/cm³",mid,sy,sw-22,{size:compact?11:12,color:"#fff",weight:650});
+      const channelY=u=>seam+dir*(liftAt(u)+tieH*.5);
+      if(!m.conv){
+        c.beginPath();
+        for(let i=0;i<=60;i++){
+          const u=i/60;
+          if(!i)c.moveTo(x,channelY(0));else c.lineTo(x+sw*u,channelY(u));
         }
+        c.strokeStyle="#a57530";c.lineWidth=m.film?3:5;c.stroke();
+        for(const right of [false,true]){
+          const len=m.wick*.5;
+          if(len>.001){
+            c.beginPath();
+            for(let i=0;i<=32;i++){
+              const u=right?1-len*i/32:len*i/32;
+              if(i===0)c.moveTo(x+sw*u,channelY(u));else c.lineTo(x+sw*u,channelY(u));
+            }
+            c.strokeStyle="#4bb8e9";c.lineWidth=m.film?3:5;c.stroke();
+          }
+        }
+        const n=compact?7:11;
+        for(let i=1;i<n;i++){
+          const u=i/n,xx=x+sw*u,yy=seam+dir*liftAt(u);
+          line(c,xx,yy+dir*2,xx,yy-dir*(liftAt(u)>4?1:2),liftAt(u)>4?"#8ed3ec":"#9c6b26",1.5);
+        }
+        if(!m.film){
+          for(const u of [.16,.33,.5,.67,.84]){
+            const xx=x+sw*u,yy=channelY(u);
+            circle(c,xx,yy,4.2,"#f6e3b8","#8f6f42",1);
+            if(m.capture>0){
+              circle(c,xx+(1-m.capture)*8,yy,2.5,"#7166a5","#fff",.6);
+            }
+          }
+        }
+      }else if(!m.film){
+        label(c,"MAH-g-LLDPE",mid,channelY(.5),sw-20,{size:11,color:"#fff"});
       }
+      if(m.wick>.01){
+        const yy=channelY(0);
+        arrow(c,5,yy,x-3,yy,colors.blue,1.4,4);
+        arrow(c,w-5,yy,w-x+3,yy,colors.blue,1.4,4);
+      }
+    }
+    skin(m.film?coreTop:center+16,-1);
+    if(m.film)skin(coreBottom,1);
+    if(!m.film&&m.released>.75){
+      const gapY=(center+16-liftAt(.5)+coreTop)/2;
+      label(c,"Interfacial release",mid,gapY,sw-15,{color:colors.blue,size:11,weight:600});
+    }
+    const footer=m.conv?"Permanent tie · 0% delamination":m.released>.995?"Full release · 0.0 N/15 mm":m.temp>=78?"Caustic wicking · ester cleavage":"Sealed capillary pathways";
+    label(c,footer,mid,h-17,w-22,{size:compact?10.8:12,color:m.conv?colors.amber:m.released>.995?colors.green:colors.muted,weight:600});
+  }
 
-      // Outer / Inner PE Skin polygon
-      ctx.beginPath();
-      for (let i = 0; i <= N; i++) {
-        const x = flakeX + i * dx;
-        const lift = getPeelLift(i, 0.52) * dir;
-        const y = seamBaseY + dir * tieH + lift;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  function drawPlant(m){
+    const s=surface("plant");if(!s)return;
+    const {c,w,h}=s;
+    const small=w<365;
+    const margin=13,gap=small?22:31;
+    const tankW=(w-2*margin-gap)*.59;
+    const tankX=margin,tankR=tankX+tankW;
+    const dafX=tankR+gap,dafW=w-margin-dafX;
+    const top=46,bottom=h-46,cone=bottom-35;
+    const head=top+13,bodyH=bottom-top;
+    const densityColor=m.film?colors.film:colors.core;
+    const tmid=tankX+tankW/2,dmid=dafX+dafW/2;
+    label(c,"Sink–float",tmid,20,tankW,{size:small?11:12});
+    label(c,"Alum DAF",dmid,20,dafW,{size:small?11:12});
+    const tankPath=()=>{
+      c.beginPath();c.moveTo(tankX,top);c.lineTo(tankX,cone);
+      c.lineTo(tankX+tankW*.34,bottom);c.lineTo(tankX+tankW*.66,bottom);
+      c.lineTo(tankR,cone);c.lineTo(tankR,top);c.closePath();
+    };
+    c.save();
+    tankPath();c.clip();
+    c.fillStyle=gradient(c,head,bodyH,"#e1f3fb","#c7e6f3");
+    c.fillRect(tankX,head,tankW,bodyH);
+    c.fillStyle="#d3eee5";c.fillRect(tankX,head,tankW,21);
+    for(let i=0;i<9;i++){
+      const bx=tankX+7+(i*34.7)%(tankW-14);
+      const by=cone-5-((i*17.4+m.phase*4)%(cone-head-29));
+      circle(c,bx,by,1.8,"#ffffff90","#94c7dd",.6);
+    }
+    const n=small?5:7;
+    const group=ease(.4,.52,m.p);
+    for(let i=0;i<n;i++){
+      const u = (i+.5)/n;
+      const fx=tankX+8+u*(tankW-16);
+      const drift=Math.sin(i*1.6+m.phase*1.3)*3;
+      const base=head+31+(i%3)*12+drift;
+      const sep=m.conv?0:clamp((m.p-.52)/.30);
+      const fraction=sep*sep*(3-2*sep);
+      const peY=base+(head+8+(i%2)*5-base)*fraction;
+      const tarX=tmid+(u-.5)*tankW*.46;
+      const sinkX=fx+(tarX-fx)*fraction;
+      const sinkY=base+6+(bottom-25+(i%2)*7-base-6)*fraction;
+      const flakeW=Math.min(17,tankW/n*.65);
+      c.save();c.globalAlpha=.15+.85*group;
+      if(m.conv){
+        const yy=base+ease(.68,.88,m.p)*20;
+        box(c,fx-flakeW/2,yy-5,flakeW,4,1,"#188b71");
+        box(c,fx-flakeW/2,yy-1,flakeW,3,1,"#a97850");
+        box(c,fx-flakeW/2,yy+2,flakeW,4,1,densityColor);
+      }else{
+        box(c,fx-flakeW/2,peY-3,flakeW,4,1,"#188b71");
+        box(c,fx-flakeW/2,peY+1,flakeW,2,1,"#dba04b");
+        box(c,sinkX-flakeW/2,sinkY,flakeW,4,1,densityColor);
       }
-      for (let i = N; i >= 0; i--) {
-        const x = flakeX + i * dx;
-        const lift = getPeelLift(i, 0.52) * dir;
-        const y = seamBaseY + dir * (tieH + peSkinH) + lift;
-        ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = '#16a34a';
-      ctx.fill();
-      ctx.strokeStyle = '#86efac';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
+      c.restore();
+    }
+    c.restore();
+    tankPath();c.strokeStyle="#7797aa";c.lineWidth=1.6;c.stroke();
+    line(c,tankX+1,head,tankR-1,head,"#6fb6d4",1.4);
+    line(c,tankX-3,top,tankR+3,top,"#7797aa",2);
+    box(c,tmid-9,bottom,18,8,2,"#d4e2eb","#7797aa");
+    if(!m.conv&&m.separation>.02){
+      c.save();c.globalAlpha=m.separation;
+      arrow(c,tankX+tankW*.26,head+46,tankX+tankW*.26,head+25,colors.green,1.5,4);
+      arrow(c,tankX+tankW*.74,cone-31,tankX+tankW*.74,cone-9,colors.core,1.5,4);
+      c.restore();
+    }
+    const dafTop=top+17,dafBottom=bottom-12;
+    box(c,dafX,dafTop,dafW,dafBottom-dafTop,7,gradient(c,dafTop,dafBottom-dafTop,"#f0f9fd","#cdeaf5"),"#7797aa",1.6);
+    box(c,dafX+2,dafTop+3,dafW-4,12,3,m.conv?"#e3cdb6":"#d6ede5");
+    line(c,dafX+3,dafTop+16,dafX+dafW-3,dafTop+16,"#82b9c9");
+    line(c,dafX+6,dafBottom-13,dafX+dafW-6,dafBottom-13,"#7099b0",2);
+    for(let i=0;i<5;i++){
+      const bx=dafX+10+i*(dafW-20)/4;
+      circle(c,bx,dafBottom-13,1.7,"#3b8fb5");
+    }
+    c.save();
+    c.globalAlpha=.22+.78*m.daf;
+    for(let i=0;i<25;i++){
+      const bx=dafX+8+(i*27.19)%(dafW-16);
+      const dist=dafBottom-dafTop-42;
+      const by=dafBottom-18-((m.phase*(9+(i%4)*2)+i*17.43)%dist);
+      circle(c,bx,by,1.5+(i%3)*.55,"#ffffffc9","#76bad7",.8);
+      if(m.conv&&i%3===0)circle(c,bx+2,by-4,1.6,"#a47753");
+    }
+    c.restore();
+    const pipeY=top+bodyH*.55;
+    line(c,tankR,pipeY,dafX,pipeY,"#bccfda",6);
+    arrow(c,tankR+2,pipeY,dafX-2,pipeY,m.daf>.1?colors.blue:"#799bab",1.6,4);
+    if(m.daf>.01){
+      const flow=(m.phase*1.2)%1;
+      circle(c,tankR+4+flow*(gap-8),pipeY,2.2,colors.blue);
+    }
+    line(c,dmid,dafTop,dmid,dafTop-14,"#8da9b9",2);
+    box(c,dmid-6,dafTop-18,12,6,2,"#b6cad6","#7698ae");
+    line(c,dafX+dafW,dafBottom-25,w-5,dafBottom-25,"#789db2",2.5);
+    const outY=h-17;
+    label(c,m.conv?"Mixed flakes":m.film?"EVOH settles":"APET settles",tmid,outY,tankW+3,{size:small?10:11.5,color:m.conv?colors.amber:densityColor});
+    label(c,m.conv?"Fines risk":"<0.50 mg/L",dmid,outY,dafW+8,{size:small?10:11.5,color:m.conv?colors.amber:colors.green});
+  }
 
-      const midLift = getPeelLift(N / 2, 0.52) * dir;
-      const skinCenterY = clamp(
-        seamBaseY + dir * (tieH + peSkinH * 0.5) + midLift,
-        topPillY + 34,
-        bathY + bathH - 22
-      );
-      drawBoundedPill(
-        ctx,
-        flakeX + flakeW / 2,
-        skinCenterY,
-        dir === -1
-          ? 'OUTER PE + SeparaTie™ (Floats • 0.92 g/cm³)'
-          : 'INNER PE + SeparaTie™ (Floats • 0.92 g/cm³)',
-        'rgba(6, 36, 18, 0.90)',
-        '#86efac',
-        '#ffffff',
-        flakeX + 10,
-        flakeX + flakeW - 10,
-        placedBoxes,
-        12
-      );
+  function drawChart(m){
+    const s=surface("chart");if(!s)return;
+    const {c,w,h}=s;
+    const l=36,r=w-16,t=25,b=h-30;
+    const xx=p=>l+p*(r-l),yy=n=>b-n/9*(b-t);
+    chartBounds={l,r,b,t,w,h};
+    const compact=w<385;
+    const zones=[[0,.2,"Service"],[.2,.4,"Hot-fill"],[.4,.68,"Wash"],[.68,.86,"Split"],[.86,1,"DAF"]];
+    zones.forEach(([a,z,title],i)=>{
+      if(i===2)box(c,xx(a),t,xx(z)-xx(a),b-t,0,"#edf7fc");
+      if(i>0){
+        c.save();c.setLineDash([3,4]);line(c,xx(a),t,xx(a),b,"#cddde6");c.restore();
+      }
+      label(c,title,xx((a+z)/2),10,xx(z)-xx(a)-3,{size:compact?9:10.5,color:i===2?colors.blue:colors.muted,weight:550});
     });
+    [0,2,4,6,8].forEach(n=>{
+      const y=yy(n);line(c,l,y,r,y,"#e1e9ef",1);
+      label(c,String(n),l-9,y,22,{align:"right",size:11,color:colors.muted,weight:500});
+    });
+    for(let i=0;i<=4;i++){
+      label(c,i+"m",xx(i/4),b+17,32,{size:11,color:colors.muted,weight:500});
+    }
+    line(c,l,b,r,b,"#b5cbd9");
+    c.save();
+    c.beginPath();c.moveTo(l,b);
+    for(let i=0;i<=170;i++){const p=i/170;c.lineTo(xx(p),yy(peel(p)))}
+    c.lineTo(r,b);c.closePath();
+    c.fillStyle=gradient(c,t,b-t,"#087d6215","#087d6203");c.fill();c.restore();
+    c.save();c.setLineDash([6,5]);line(c,l,yy(7.8),r,yy(7.8),"#aa7538",m.conv?2.7:1.8);c.restore();
+    c.beginPath();
+    for(let i=0;i<=200;i++){
+      const p=i/200;
+      if(!i)c.moveTo(xx(p),yy(peel(p)));else c.lineTo(xx(p),yy(peel(p)));
+    }
+    c.lineWidth=m.conv?1.8:2.7;c.strokeStyle=colors.green;c.stroke();
+    const cursor=xx(m.p);
+    line(c,cursor,t,cursor,b,colors.blue,1.6);
+    circle(c,cursor,yy(m.peel),4.7,"white",colors.blue,2.5);
+    if(state.hover!==null){
+      const p=state.hover,x=xx(p);
+      c.save();c.setLineDash([3,3]);line(c,x,t,x,b,"#5c8298",1);c.restore();
+      circle(c,x,yy(peel(p)),4,"white",colors.green,2);
+      circle(c,x,yy(7.8),4,"white","#a8712b",2);
+      const tip=$("tooltip");
+      tip.hidden=false;
+      const html=`<strong>${(p*4).toFixed(2)} min · ${temperature(p).toFixed(1)}°C</strong>SeparaTie™ &nbsp; ${peel(p).toFixed(1)} N/15 mm<br>Conventional &nbsp; 7.8 N/15 mm`;
+      if(tip.innerHTML!==html)tip.innerHTML=html;
+      const tw=tip.offsetWidth,th=tip.offsetHeight;
+      tip.style.left=clamp(x+12+tw<w?x+12:x-tw-12,5,Math.max(5,w-tw-5))+"px";
+      tip.style.top=clamp(b-th-9,5,h-th-5)+"px";
+    }else $("tooltip").hidden=true;
+    const selected=state.hover===null?m.p:state.hover;
+    $("chart").setAttribute("aria-valuenow",(4*selected).toFixed(2));
+    $("chart").setAttribute("aria-valuetext",`${(selected*4).toFixed(2)} minutes. SeparaTie ${peel(selected).toFixed(1)}, conventional 7.8 newtons per 15 millimeters.`);
   }
 
-  // =========================================================================
-  // ZONE B: SINK–FLOAT TANK & ALUM DAF CLARIFIER (splitX + 16 .. W - 16)
-  // =========================================================================
-  const tkX = splitX + 20;
-  const tkY = 16;
-  const tkW = W - splitX - 38;
-  const tkH = H - 32;
-  const coneY = tkY + tkH * 0.70;
-
-  ctx.beginPath();
-  ctx.moveTo(tkX, tkY);
-  ctx.lineTo(tkX + tkW, tkY);
-  ctx.lineTo(tkX + tkW, coneY);
-  ctx.lineTo(tkX + tkW * 0.66, tkY + tkH);
-  ctx.lineTo(tkX + tkW * 0.34, tkY + tkH);
-  ctx.lineTo(tkX, coneY);
-  ctx.closePath();
-
-  const tkGrad = ctx.createLinearGradient(0, tkY, 0, tkY + tkH);
-  tkGrad.addColorStop(0, '#0a2640');
-  tkGrad.addColorStop(0.55, '#07192b');
-  tkGrad.addColorStop(1, '#040e1a');
-  ctx.fillStyle = tkGrad;
-  ctx.fill();
-  ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Top Skimmer Zone (Floating PE + Anchored Sub-Tie B)
-  const skimH = 64;
-  ctx.fillStyle = 'rgba(22, 163, 74, 0.20)';
-  ctx.fillRect(tkX + 2, tkY + 2, tkW - 4, skimH);
-
-  // Rising DAF Micro-Bubbles in Zone B during Stage 5
-  if (dafActive > 0.05 && !isConv) {
-    ctx.fillStyle = 'rgba(186, 230, 253, 0.30)';
-    for (let m = 0; m < 14; m++) {
-      const mx = tkX + 20 + ((m * 53) % Math.max(30, tkW - 40));
-      const my = coneY - ((nowSec * 38 + m * 29) % Math.max(40, coneY - tkY - 30));
-      ctx.beginPath();
-      ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
-      ctx.fill();
+  function render(){
+    const m=getModel();
+    updateUI(m);drawCross(m);drawPlant(m);drawChart(m);
+  }
+  function syncPlay(){
+    const playing=state.playing;
+    text("play-label",playing?"Pause":"Play");
+    $("play").setAttribute("aria-label",playing?"Pause simulation":"Play simulation");
+    $("play-icon").innerHTML=playing?'<path d="M8 5v14M16 5v14" stroke-width="3.2"/>':'<path d="M7 4v16l13-8Z" fill="currentColor" stroke="none"/>';
+    text("speed",state.speed===1?"1×":"0.5×");
+    $("speed").setAttribute("aria-label",state.speed===1?"Playback speed: 1 times. Switch to half speed":"Playback speed: half speed. Switch to normal speed");
+  }
+  function animate(now){
+    frame=0;
+    if(!state.playing||document.hidden)return;
+    if(!previous)previous=now;
+    const dt=Math.min((now-previous)/1000,.1);
+    previous=now;
+    state.p+=dt*state.speed/26;
+    if(state.p>1)state.p=0;
+    render();frame=requestAnimationFrame(animate);
+  }
+  function schedule(){
+    if(state.playing&&!document.hidden&&!frame){
+      previous=0;frame=requestAnimationFrame(animate);
     }
   }
-
-  // Animated Flakes inside Clarifier Tank (Positioned in dedicated bands so they NEVER cross pills)
-  const numFlakes = 7;
-  const separate = isConv ? 0 : clamp((p - 0.52) / 0.30, 0, 1);
-  const midBandY = tkY + (coneY - tkY) * 0.50;
-
-  for (let f = 0; f < numFlakes; f++) {
-    const seed = (f + 0.5) / numFlakes;
-    const fxBase = tkX + 24 + seed * (tkW - 48);
-    const swirlY = midBandY + 34 + Math.sin(f * 1.7 + nowSec * 2.1) * 10;
-
-    if (isConv) {
-      // Unseparated multi-layer clump
-      const clumpY = swirlY + (f % 2) * 10;
-      ctx.save();
-      ctx.translate(fxBase, clumpY);
-      ctx.fillStyle = '#22c55e';
-      roundRect(ctx, -11, -6, 22, 4, 1.5);
-      ctx.fill();
-      ctx.fillStyle = '#b45309';
-      roundRect(ctx, -11, -2, 22, 4, 1);
-      ctx.fill();
-      ctx.fillStyle = '#2563eb';
-      roundRect(ctx, -11, 2, 22, 5, 1.5);
-      ctx.fill();
-      ctx.restore();
-    } else {
-      // Floating PE + Golden SeparaTie™ (sits at y = tkY + 52)
-      const floatTargetY = tkY + 52 + (f % 2) * 6;
-      const peY = swirlY * (1 - separate) + floatTargetY * separate;
-      ctx.save();
-      ctx.translate(fxBase, peY);
-      ctx.fillStyle = '#22c55e';
-      roundRect(ctx, -11, -5, 22, 5, 1.5);
-      ctx.fill();
-      ctx.fillStyle = '#f59e0b';
-      roundRect(ctx, -11, 0, 22, 3.5, 1.5);
-      ctx.fill();
-      ctx.restore();
-
-      // Sinking Pure rPET or EVOH Flake (sits in lower cone above bottom pill)
-      const sinkTargetY = coneY + 26 + (f % 2) * 9;
-      const sinkTargetX = tkX + tkW * 0.36 + seed * (tkW * 0.28);
-      const petY = (swirlY + 8) * (1 - separate) + sinkTargetY * separate;
-      const petX = fxBase * (1 - separate) + sinkTargetX * separate;
-
-      ctx.save();
-      ctx.translate(petX, petY);
-      ctx.fillStyle = structureMode === 'tray' ? '#2563eb' : '#6366f1';
-      ctx.strokeStyle = '#93c5fd';
-      ctx.lineWidth = 1;
-      roundRect(ctx, -11, -3, 22, 6, 1.5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+  function play(on){
+    state.playing=on;
+    if(!on&&frame){cancelAnimationFrame(frame);frame=0}
+    if(on&&state.p>=1)state.p=0;
+    syncPlay();render();schedule();
+  }
+  function seek(p,pause=true){
+    state.p=clamp(p);
+    if(pause)play(false);else render();
+  }
+  function jump(i){seek(jumps[clamp(i,0,4)])}
+  $("tray").addEventListener("click",()=>{state.film=false;render()});
+  $("film").addEventListener("click",()=>{state.film=true;render()});
+  $("separatie").addEventListener("click",()=>{state.conv=false;render()});
+  $("conventional").addEventListener("click",()=>{state.conv=true;render()});
+  stages.forEach((el,i)=>el.addEventListener("click",()=>jump(i)));
+  $("prev").addEventListener("click",()=>jump(stepIndex(state.p)-1));
+  $("next").addEventListener("click",()=>jump(stepIndex(state.p)+1));
+  $("play").addEventListener("click",()=>play(!state.playing));
+  $("reset").addEventListener("click",()=>{
+    state.p=0;state.speed=1;state.hover=null;play(false);
+  });
+  $("speed").addEventListener("click",()=>{state.speed=state.speed===1?.5:1;syncPlay()});
+  $("scrubber").addEventListener("input",e=>seek(Number(e.target.value)/1000));
+  function pointerPosition(event){
+    if(!chartBounds)return 0;
+    const rect=$("chart").getBoundingClientRect();
+    return clamp((event.clientX-rect.left-chartBounds.l)/(chartBounds.r-chartBounds.l));
+  }
+  $("chart").addEventListener("pointermove",e=>{
+    state.hover=pointerPosition(e);drawChart(getModel());
+  });
+  $("chart").addEventListener("pointerleave",()=>{
+    state.hover=null;drawChart(getModel());
+  });
+  $("chart").addEventListener("click",e=>{
+    state.hover=pointerPosition(e);seek(state.hover);
+  });
+  $("chart").addEventListener("focus",()=>{
+    state.hover=state.p;drawChart(getModel());
+  });
+  $("chart").addEventListener("blur",()=>{
+    state.hover=null;drawChart(getModel());
+  });
+  $("chart").addEventListener("keydown",e=>{
+    let p=state.hover===null?state.p:state.hover;
+    switch(e.key){
+      case "ArrowRight":case "ArrowUp":p+=.01;break;
+      case "ArrowLeft":case "ArrowDown":p-=.01;break;
+      case "Home":p=0;break;
+      case "End":p=1;break;
+      case "Enter":case " ":break;
+      case "Escape":state.hover=null;drawChart(getModel());return;
+      default:return;
     }
+    e.preventDefault();state.hover=clamp(p);seek(state.hover);
+  });
+  $("open-matrix").addEventListener("click",()=>{
+    $("matrix").open=true;
+    $("matrix").querySelector("summary").focus({preventScroll:true});
+    $("matrix").scrollIntoView({behavior:motion.matches?"auto":"smooth",block:"start"});
+  });
+
+  function money(v){
+    return "~$"+(v>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":Math.round(v/1000)+"K");
   }
-
-  // 3 Bounded, Non-Overlapping Pill Tags in Zone B (Top Weir, Middle DAF Zone, Bottom Hopper)
-  drawBoundedPill(
-    ctx,
-    tkX + tkW / 2,
-    tkY + 22,
-    '▲ FLOATING PE + TIE (0.92 g/cm³)',
-    'rgba(6, 36, 18, 0.92)',
-    '#4ade80',
-    '#dcfce7',
-    tkX + 6,
-    tkX + tkW - 6,
-    placedBoxes,
-    12
-  );
-
-  drawBoundedPill(
-    ctx,
-    tkX + tkW / 2,
-    midBandY - 12,
-    isConv ? '✕ CLUMPED REJECTS (>45,000 ppm)' : '💧 ALUM DAF LOOP (<0.50 mg/L)',
-    'rgba(10, 22, 42, 0.92)',
-    isConv ? '#ef4444' : '#38bdf8',
-    isConv ? '#fecaca' : '#e0f2fe',
-    tkX + 8,
-    tkX + tkW - 8,
-    placedBoxes,
-    12
-  );
-
-  drawBoundedPill(
-    ctx,
-    tkX + tkW / 2,
-    tkY + tkH - 24,
-    isConv
-      ? '▼ CONTAMINATED rPET (Δb* > 8.5)'
-      : (structureMode === 'tray'
-          ? '▼ PURE rPET (<12 ppm • Δb* +0.28)'
-          : '▼ SINKING EVOH CORE (1.19 g/cm³)'),
-    'rgba(10, 22, 42, 0.94)',
-    isConv ? '#ef4444' : '#93c5fd',
-    isConv ? '#fecaca' : '#dbeafe',
-    tkX + 6,
-    tkX + tkW - 6,
-    placedBoxes,
-    12
-  );
-
-  ctx.restore();
-}
-
-function animate(now) {
-  const dt = (now - lastTime) / 1000;
-  lastTime = now;
-
-  if (playing) {
-    progress += (dt * speedMult) / BASE_DURATION;
-    if (progress > 1.0) progress = 0.0;
-    document.getElementById('scrubber').value = Math.round(progress * 1000);
-    updateUI();
+  function updateROI(){
+    const el=$("volume"),v=Number(el.value);
+    text("volume-output",number.format(v)+" t/yr");
+    text("annual-cost",money(v*13.2));
+    text("annual-benefit",money(v*480));
+    el.style.setProperty("--fill",((v-1000)/49000*100)+"%");
+    el.setAttribute("aria-valuetext",number.format(v)+" tonnes per year");
   }
-  drawScene(progress, now / 1000);
-  requestAnimationFrame(animate);
-}
+  $("volume").addEventListener("input",updateROI);
+  let copyTimer=0;
+  $("copy").addEventListener("click",async()=>{
+    const email="david@surplusdocket.com";
+    let copied=false;
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(email);copied=true;
+      }
+    }catch(e){copied=false}
+    if(!copied){
+      const range=document.createRange();
+      range.selectNodeContents($("email"));
+      const selection=window.getSelection();
+      if(selection){
+        selection.removeAllRanges();selection.addRange(range);
+        try{copied=document.execCommand("copy")}catch(e){copied=false}
+        if(copied)selection.removeAllRanges();
+      }
+    }
+    text("copy-label",copied?"Email copied":"Email selected");
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(()=>text("copy-label","Copy email"),3000);
+  });
 
-updateUI();
-requestAnimationFrame(animate);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      if(frame)cancelAnimationFrame(frame);
+      frame=0;previous=0;
+    }else{render();schedule()}
+  });
+  const reducedChange=()=>{if(motion.matches)play(false);else render()};
+  if(motion.addEventListener)motion.addEventListener("change",reducedChange);
+  else if(motion.addListener)motion.addListener(reducedChange);
+  let resizing=0;
+  function resize(){
+    if(resizing)return;
+    resizing=requestAnimationFrame(()=>{resizing=0;render()});
+  }
+  window.addEventListener("resize",resize,{passive:true});
+  if("ResizeObserver" in window){
+    const observer=new ResizeObserver(resize);
+    ["cross","plant","chart"].forEach(id=>observer.observe($(id).parentElement));
+  }
+  window.addEventListener("beforeprint",()=>{play(false);render()});
+  updateROI();syncPlay();render();schedule();
+})();
 </script>
 </body>
 </html>
